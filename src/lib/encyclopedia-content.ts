@@ -29,6 +29,7 @@ const categories = [
   { slug: "scientists", title: "Scientists", group: "Notable People", description: "Scientists, engineers, and researchers connected to Bangladesh.", sample: { id: 2, name_en: "Satyendra Nath Bose", field: "Physics" } },
   { slug: "artists", title: "Artists", group: "Notable People", description: "Artists and filmmakers connected to Bangladesh.", sample: { id: 1, name_en: "Zainul Abedin", medium: "painting" } },
   { slug: "freedom-fighters", title: "Freedom Fighters", group: "Notable People", description: "Freedom fighters and Liberation War figures.", sample: { id: 1, name_en: "M. A. G. Osmani", role: "Commander-in-Chief" } },
+  { slug: "health-facilities", title: "Health Facilities", group: "Health", description: "Search health facilities listed by the DGHS Facility Registry. Use location and facility-type filters to narrow results. Imported records are unverified until reviewed.", filters: ["facility_type", "division_name", "district_name", "upazila_name", "is_private"], sample: { id: 1, facility_code: "10000010", name_en: "National Institute Of Mental Health (NIMH)", name_bn: "ন্যাশনাল ইনসস্টিউট অব মেণ্টাল হেলথ", facility_type: "Postgraduate Institute & Hospital", district_name: "Dhaka", verified: false } },
 ];
 
 const filterDescriptions: Record<string, string> = {
@@ -40,6 +41,11 @@ const filterDescriptions: Record<string, string> = {
   genre: "Filter by genre.",
   is_legend: "Use true or false.",
   is_blend: "Use true for masala blends and false for single spices or herbs.",
+  facility_type: "Filter by the registry's facility type, such as Community Clinic.",
+  division_name: "Filter by division name.",
+  district_name: "Filter by district name.",
+  upazila_name: "Filter by upazila name.",
+  is_private: "Filter with true for private facilities or false for public facilities.",
   language: "Filter by bengali, english, or both.",
   party_id: "Filter by political party id.",
   period_id: "Filter by historical period id.",
@@ -58,6 +64,11 @@ const filterExamples: Record<string, string> = {
   genre: "poetry",
   is_legend: "true",
   is_blend: "false",
+  facility_type: "Community Clinic",
+  division_name: "Dhaka",
+  district_name: "Dhaka",
+  upazila_name: "Dhamrai",
+  is_private: "false",
   language: "bengali",
   party_id: "1",
   period_id: "7",
@@ -274,6 +285,7 @@ export const categoryFieldsMap: Record<string, string[]> = {
   scientists: ["id", "name_en", "name_bn", "description_en", "description_bn", "verified", "needs_image", "born", "died", "field", "institutions", "achievements", "source", "created_at", "updated_at"],
   artists: ["id", "name_en", "name_bn", "description_en", "description_bn", "verified", "needs_image", "born", "died", "medium", "notable_works", "awards", "source", "created_at", "updated_at"],
   "freedom-fighters": ["id", "name_en", "name_bn", "description_en", "description_bn", "verified", "needs_image", "born", "died", "district", "role", "sector", "awarded_title", "source", "created_at", "updated_at"],
+  "health-facilities": ["id", "facility_code", "name_en", "name_bn", "facility_type", "is_private", "division_name", "district_name", "upazila_name", "source", "source_url", "source_checked_at", "verified", "created_at", "updated_at"],
 };
 
 export const encyclopediaEndpointDefinitions: EndpointDefinition[] = categories.flatMap((category) => {

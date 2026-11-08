@@ -7,6 +7,12 @@ const sources = [
     note: "Provides divisions, districts, upazilas, unions, and district coordinates.",
   },
   {
+    name: "Health facilities",
+    source: "DGHS Facility Registry public report",
+    cadence: "Manual snapshot import; source checked time is returned with each record.",
+    note: "Directory fields only; contact details are excluded. Imports remain unverified. The registry report does not state a reuse license, so confirm permission before public redistribution.",
+  },
+  {
     name: "Prayer times",
     source: "adhan-js calculation",
     cadence: "Calculated per request and cached for 1 hour.",

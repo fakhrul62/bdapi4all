@@ -21,6 +21,7 @@
 /build
 packages/ts-sdk/dist/
 packages/python-sdk/build/
+data/health-facilities.jsonl
 *.egg-info/
 __pycache__/
 *.py[cod]

@@ -59,6 +59,7 @@ export const encyclopediaCategories: EncyclopediaCategory[] = [
   { slug: "scientists", model: "scientist", title: "Scientists", group: "Notable People", description: "Scientists, engineers, and researchers connected to Bangladesh.", filters: baseFilters },
   { slug: "artists", model: "artist", title: "Artists", group: "Notable People", description: "Artists and filmmakers connected to Bangladesh.", filters: baseFilters },
   { slug: "freedom-fighters", model: "freedomFighter", title: "Freedom Fighters", group: "Notable People", description: "Freedom fighters and Liberation War figures.", filters: baseFilters },
+  { slug: "health-facilities", model: "healthFacility", title: "Health Facilities", group: "Health", description: "Search hospitals, clinics, community clinics, and other service facilities listed in the DGHS Facility Registry. Records are imported with source attribution and remain unverified until reviewed.", filters: [{ query: "facility_type", type: "string" }, { query: "division_name", type: "string" }, { query: "district_name", type: "string" }, { query: "upazila_name", type: "string" }, { query: "is_private", type: "boolean" }] },
 ];
 
 const categoryBySlug = new Map(encyclopediaCategories.map((category) => [category.slug, category]));

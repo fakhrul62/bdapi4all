@@ -11,6 +11,7 @@ BDApi4All aggregates public information about Bangladesh from primary and curate
 | [Wikipedia](https://en.wikipedia.org) | Encyclopedia | Encyclopedia categories (rivers, foods, people, sports, etc.) | Imported via MediaWiki API; always flagged `verified: false` until source-backed |
 | [Bangladesh Bank](https://www.bb.org.bd) | Government | Exchange rates | Daily reference rates via official publications |
 | Bangladesh Post Office | Government | Postcodes | 4-digit postal code directory |
+| [DGHS Facility Registry](https://hrm.dghs.gov.bd/index.php/public/facility-registry) | Government registry | Health facilities | Imported as unverified directory records; facility contacts are excluded. The public report does not state a reuse license, so confirm permission for redistribution before publishing imported data. |
 | [DPP / IMED](https://imed.portal.gov.bd) | Government | Development projects (future) | Planning & implementation tracking |
 
 ## How Verification Works

@@ -27,6 +27,8 @@
     "data:full-refresh": "npm run db:push && npm run db:seed && npm run data:seed-spices && npm run data:normalize && npm run data:bn-map && npm run data:quality",
     "test": "tsx --test tests/*.test.ts",
     "data:seed-postcodes": "tsx scripts/seed-postcodes.ts",
+    "data:download-health-facilities": "python scripts/download-health-facilities.py",
+    "data:import-health-facilities": "tsx scripts/import-health-facilities.ts",
     "data:repair": "tsx scripts/repair-data.ts"
   },
   "prisma": {

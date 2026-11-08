@@ -811,6 +811,35 @@ model Postcode {
   @@map("postcodes")
 }
 
+model HealthFacility {
+  id                Int      @id @default(autoincrement())
+  facility_code     String   @unique
+  name_en           String
+  name_bn           String   @default("")
+  description_en    String   @default("")
+  description_bn    String   @default("")
+  image_url         String?
+  source            String   @default("dghs_facility_registry")
+  source_url        String?
+  verified          Boolean  @default(false)
+  needs_image       Boolean  @default(true)
+  facility_type     String
+  division_name     String?
+  district_name     String?
+  upazila_name      String?
+  is_private        Boolean  @default(false)
+  source_checked_at DateTime @default(now())
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  @@index([name_en])
+  @@index([name_bn])
+  @@index([facility_type])
+  @@index([division_name, district_name, upazila_name])
+  @@index([is_private])
+  @@map("health_facilities")
+}
+
 model Holiday {
   id      Int      @id @default(autoincrement())
   date    DateTime
