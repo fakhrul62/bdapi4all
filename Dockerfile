@@ -22,7 +22,8 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG NEXT_PUBLIC_API_BASE_URL=https://bdapi4all.vercel.app/api/v1
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
-RUN npm run build
+# public/ may be empty (and so absent from git); the runtime stage copies it.
+RUN mkdir -p public && npm run build
 
 # Production runtime stage
 FROM base AS runner
