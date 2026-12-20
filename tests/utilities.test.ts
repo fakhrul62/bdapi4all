@@ -46,3 +46,11 @@ test("Dhaka date rolls over at 18:00 UTC", () => {
   assert.equal(dhakaDateString(new Date("2026-12-20T17:59:00Z")), "2026-12-20");
   assert.equal(dhakaDateString(new Date("2026-12-20T18:00:00Z")), "2026-12-21");
 });
+
+test("?lang adds localized fields without removing the originals", async () => {
+  const { localize } = await import("../src/lib/localize");
+  const out = localize([{ id: 1, name_en: "Dhaka", name_bn: "ঢাকা", division: { name_en: "Dhaka", name_bn: "" } }], "bn");
+  assert.equal(out[0].name, "ঢাকা");
+  assert.equal(out[0].name_en, "Dhaka");
+  assert.equal((out[0].division as { name: string }).name, "Dhaka");
+});

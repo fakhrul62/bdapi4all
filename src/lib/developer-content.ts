@@ -33,6 +33,7 @@ const paginationParameters: EndpointParameter[] = [
   { name: "limit", label: "Limit", type: "integer", location: "query", required: false, description: "Items per page, max 100 (default 20).", example: "20" },
   { name: "fields", label: "Fields", type: "string", location: "query", required: false, description: "Comma-separated sparse fieldset selection.", example: "id,name_en" },
   { name: "sort", label: "Sort", type: "string", location: "query", required: false, description: "Comma-separated sort fields, prefix with - for descending.", example: "-name_en" },
+  { name: "lang", label: "Language", type: "string", location: "query", required: false, description: "bn or en: adds name, title and description fields in that language (originals are kept).", example: "bn" },
 ];
 
 function listEndpointParameters(base: EndpointParameter[]): EndpointParameter[] {

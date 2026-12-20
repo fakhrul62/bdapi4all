@@ -61,15 +61,15 @@ export type LimitResult = {
   retryAfter: number;
 };
 
-function memoryLimit(key: string, limit: number, windowMs: number): LimitResult {
+function memoryLimit(key: string, limit: number, windowMs: number, weight = 1): LimitResult {
   const now = Date.now();
   const current = fallbackWindow.get(key);
   if (!current || current.resetAt <= now) {
-    rememberFallbackKey(key, { count: 1, resetAt: now + windowMs });
-    return { success: true, limit, remaining: limit - 1, reset: now + windowMs, retryAfter: Math.ceil(windowMs / 1000) };
+    rememberFallbackKey(key, { count: weight, resetAt: now + windowMs });
+    return { success: weight <= limit, limit, remaining: Math.max(0, limit - weight), reset: now + windowMs, retryAfter: Math.ceil(windowMs / 1000) };
   }
 
-  current.count += 1;
+  current.count += weight;
   rememberFallbackKey(key, current);
   return {
     success: current.count <= limit,
@@ -80,11 +80,12 @@ function memoryLimit(key: string, limit: number, windowMs: number): LimitResult 
   };
 }
 
-export async function checkKey(key: string, limit: number, windowMs = 60_000): Promise<LimitResult> {
+/** `weight` charges several requests at once (used for expensive GraphQL queries). */
+export async function checkKey(key: string, limit: number, windowMs = 60_000, weight = 1): Promise<LimitResult> {
   const limiter = upstashLimiter(limit, windowMs);
   if (limiter) {
     try {
-      const result = await limiter.limit(key);
+      const result = await limiter.limit(key, { rate: weight });
       return {
         success: result.success,
         limit,
@@ -96,7 +97,7 @@ export async function checkKey(key: string, limit: number, windowMs = 60_000): P
       // Redis outage: keep serving with the per-instance window instead of failing every request.
     }
   }
-  return memoryLimit(key, limit, windowMs);
+  return memoryLimit(key, limit, windowMs, weight);
 }
 
 function rememberFallbackKey(key: string, value: { count: number; resetAt: number }) {

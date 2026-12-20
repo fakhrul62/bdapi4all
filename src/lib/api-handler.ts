@@ -5,6 +5,7 @@ import { baseHeaders, createRequestId, errorResponse, etagMatches, successRespon
 import { recordUsage } from "@/lib/usage-log";
 import { checkApiKey, touchApiKey } from "@/lib/api-key";
 import { logger } from "@/lib/logger";
+import { localize, parseLang } from "@/lib/localize";
 
 type HandlerResult<T> = {
   data: T;
@@ -78,6 +79,8 @@ export async function handleApi<T>(
     }
 
     const result = await handler();
+    const lang = parseLang(new URL(request.url));
+    if (lang && !(result instanceof Response)) result.data = localize(result.data, lang);
 
     if (result instanceof Response) {
       baseHeaders({ cacheControl: result.headers.get("Cache-Control") ?? "private, no-store", requestId: result.headers.get("X-Request-ID") ?? requestId })
