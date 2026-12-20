@@ -643,6 +643,35 @@ const coreEndpointDefinitions: EndpointDefinition[] = [
     sampleResponse: { us_aqi: 155, category: { label_en: "Unhealthy", label_bn: "অস্বাস্থ্যকর" }, pollutants_ug_m3: { pm2_5: 73.6 } },
     recipes: ["Air quality alerts", "Health apps"],
   },
+  {
+    slug: "reverse-geocode",
+    group: "Geography",
+    title: "Reverse Geocode",
+    method: "GET",
+    path: "/reverse-geocode",
+    summary: "Find the division, district and upazila at a latitude/longitude.",
+    description: "Point-in-polygon lookup against official administrative boundaries (BBS / OCHA ROAP via geoBoundaries). Inside Dhaka and Chattogram cities the smallest area can be a city thana, which has no upazila id.",
+    cacheTtl: "30 days",
+    parameters: [
+      { name: "lat", label: "Latitude", type: "number", location: "query", required: true, description: "Latitude between 20 and 27.", example: "24.8949" },
+      { name: "lng", label: "Longitude", type: "number", location: "query", required: true, description: "Longitude between 88 and 93.", example: "91.8687" },
+    ],
+    sampleResponse: { point: { lat: 24.8949, lng: 91.8687 }, division: { id: 5, name_en: "Sylhet" }, district: { id: 36, name_en: "Sylhet" }, upazila: { id: 290, name_en: "Sylhet Sadar" } },
+    recipes: ["Fill an address form from GPS", "Tag records with their district"],
+  },
+  {
+    slug: "boundaries",
+    group: "Geography",
+    title: "Boundary GeoJSON",
+    method: "GET",
+    path: "/boundaries",
+    summary: "Download GeoJSON boundaries for divisions, districts and upazilas.",
+    description: "Returns links to CDN-hosted GeoJSON files. Each feature's properties.id matches the record id in /divisions, /districts or /upazilas. Attribution: BBS and OCHA ROAP via geoBoundaries (CC BY 3.0 IGO).",
+    cacheTtl: "7 days",
+    parameters: [],
+    sampleResponse: { levels: [{ level: "districts", url: "https://bdapi4all.vercel.app/geo/districts.geojson" }] },
+    recipes: ["Choropleth maps", "Map your own data by district"],
+  },
 ];
 
 export const endpointDefinitions: EndpointDefinition[] = [

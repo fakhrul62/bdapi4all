@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
   /* Keep database drivers and Prisma out of the bundled client layer. */
   serverExternalPackages: ["@prisma/client", "@prisma/adapter-pg", "pg"],
 
+  /* The reverse-geocode route reads its boundary index from disk at runtime. */
+  outputFileTracingIncludes: {
+    "/api/v1/reverse-geocode": ["./data/geo/boundary-index.json"],
+  },
+
   async headers() {
     return [
       {
@@ -47,6 +52,15 @@ const nextConfig: NextConfig = {
         // API responses are data: forbid rendering them as documents or framing them.
         source: "/api/:path*",
         headers: [...commonHeaders, { key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'none'" }],
+      },
+      {
+        // Boundary files are large and change rarely: cache hard at the edge, allow any origin.
+        source: "/geo/:file*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Content-Type", value: "application/geo+json" },
+        ],
       },
       {
         // Admin pages are never cached by shared caches and never framed.
