@@ -1,4 +1,24 @@
-import * as cheerio from "cheerio";
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+
+function decodeEntities(text: string) {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity: string) => {
+    if (entity[0] === "#") {
+      const code = entity[1]?.toLowerCase() === "x" ? Number.parseInt(entity.slice(2), 16) : Number(entity.slice(1));
+      return Number.isFinite(code) ? String.fromCodePoint(code) : match;
+    }
+    return ENTITIES[entity.toLowerCase()] ?? match;
+  });
+}
+
+/** Text of every <td> in every <tr>. Enough for Bangladesh Bank's plain rate table. */
+export function tableRows(html: string) {
+  const body = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "");
+  return [...body.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
+    [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) =>
+      decodeEntities(cell[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim(),
+    ),
+  );
+}
 
 export type ScrapedExchangeRate = {
   currency_code: string;
@@ -25,14 +45,9 @@ export async function scrapeBangladeshBankRates() {
     });
     if (!response.ok) throw new Error("Exchange-rate source is unavailable.");
     const html = await response.text();
-    const $ = cheerio.load(html);
     const rates: ScrapedExchangeRate[] = [];
 
-    $("table tr").each((_, row) => {
-      const cells = $(row)
-        .find("td")
-        .map((__, cell) => $(cell).text().replace(/\s+/g, " ").trim())
-        .get();
+    for (const cells of tableRows(html)) {
       const code = cells.find((cell) => /^[A-Z]{3}$/.test(cell));
       const numbers = cells
         .map((cell) => Number(cell.replace(/,/g, "")))
@@ -46,7 +61,7 @@ export async function scrapeBangladeshBankRates() {
           selling_rate: numbers[1],
         });
       }
-    });
+    }
 
     if (!rates.length) throw new Error("Exchange-rate source returned no usable rates; existing rates were preserved.");
     return rates;
