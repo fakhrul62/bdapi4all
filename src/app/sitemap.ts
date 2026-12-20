@@ -3,7 +3,7 @@ import { guideSlugs } from "@/components/developer/guide-page";
 import { endpointDefinitions } from "@/lib/developer-content";
 import { SITE_URL } from "@/lib/site";
 
-const PAGES = ["", "/docs", "/playground", "/cookbook", "/tools", "/data", "/sources", "/status", "/limits", "/changelog", "/roadmap", "/collections", "/dashboard"];
+const PAGES = ["", "/docs", "/playground", "/integrations", "/get-key", "/cookbook", "/tools", "/data", "/sources", "/status", "/limits", "/changelog", "/roadmap", "/collections", "/dashboard"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

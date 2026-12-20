@@ -47,6 +47,22 @@ export async function GET(request: Request) {
     );
 
     try {
+      // From November on, next year's holiday list should be loaded (data/holidays-<year>.json).
+      const now = new Date();
+      const nextYear = now.getUTCFullYear() + 1;
+      const holidaysNextYear = await prisma.holiday.count({ where: { date: { gte: new Date(Date.UTC(nextYear, 0, 1)), lt: new Date(Date.UTC(nextYear + 1, 0, 1)) } } });
+      const due = now.getUTCMonth() >= 10;
+      checks.push({
+        name: "holiday_data",
+        status: due && holidaysNextYear === 0 ? "degraded" : "healthy",
+        details: { next_year: nextYear, holidays_loaded: holidaysNextYear },
+        ...(due && holidaysNextYear === 0 ? { message: `No holidays loaded for ${nextYear}. Add data/holidays-${nextYear}.json and run npm run data:seed-holidays ${nextYear}.` } : {}),
+      });
+    } catch {
+      checks.push({ name: "holiday_data", status: "degraded", message: "Holiday data could not be checked." });
+    }
+
+    try {
       const jobs = await prisma.systemJob.findMany({ orderBy: { name: "asc" } });
       const dayAgo = Date.now() - 36 * 60 * 60 * 1000;
       const stale = jobs.filter((job) => job.name !== "maintenance" && (!job.last_finished_at || job.last_finished_at.getTime() < dayAgo));

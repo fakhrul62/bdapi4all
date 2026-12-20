@@ -63,6 +63,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Embeddable widgets: any site may load them.
+        source: "/widgets/:file*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+        ],
+      },
+      {
         // Admin pages are never cached by shared caches and never framed.
         source: "/admin/:path*",
         headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }],

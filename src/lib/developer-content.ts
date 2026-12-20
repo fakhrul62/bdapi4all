@@ -673,6 +673,19 @@ const coreEndpointDefinitions: EndpointDefinition[] = [
     sampleResponse: { levels: [{ level: "districts", url: "https://bdapi4all.vercel.app/geo/districts.geojson" }] },
     recipes: ["Choropleth maps", "Map your own data by district"],
   },
+  {
+    slug: "keys-me",
+    group: "Operations",
+    title: "Your API Key Usage",
+    method: "GET",
+    path: "/keys/me",
+    summary: "See your key's limit and last-24-hour usage.",
+    description: "Send your key in the X-API-Key header. Get a free key at /get-key (POST /api/v1/keys with a JSON body {\"name\": \"my app\"}). Requests answered from the CDN cache are not counted.",
+    cacheTtl: "no-store",
+    parameters: [],
+    sampleResponse: { name: "self-serve: my app", rate_limit_per_minute: 300, last_24_hours: { requests: 1250, errors: 3, endpoints: [{ endpoint: "/api/v1/districts", requests: 900 }] } },
+    recipes: ["Monitor your integration", "Check you are within your limit"],
+  },
 ];
 
 export const endpointDefinitions: EndpointDefinition[] = [

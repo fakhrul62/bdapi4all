@@ -1,0 +1,96 @@
+/**
+ * Tools exposed by the MCP endpoint. Each one maps to a public REST endpoint, so the
+ * MCP server shares the API's caching, limits and data.
+ */
+export type McpTool = {
+  name: string;
+  description: string;
+  inputSchema: { type: "object"; properties: Record<string, unknown>; required?: string[]; additionalProperties: false };
+  path: (args: Record<string, unknown>) => string;
+  query: (args: Record<string, unknown>) => Record<string, unknown>;
+};
+
+const str = (description: string) => ({ type: "string", description });
+const int = (description: string) => ({ type: "integer", description });
+const num = (description: string) => ({ type: "number", description });
+const pick = (...keys: string[]) => (args: Record<string, unknown>) => Object.fromEntries(keys.filter((key) => args[key] !== undefined).map((key) => [key, args[key]]));
+
+export const mcpTools: McpTool[] = [
+  {
+    name: "search_bangladesh",
+    description: "Search everything in BDApi4All (places, districts, upazilas, rivers, people, books, foods, festivals, history...). Returns ranked matches with their category and id.",
+    inputSchema: { type: "object", properties: { q: str("Search text in English or Bengali"), category: str("Optional category slug, e.g. rivers, districts, authors"), limit: int("Max results, 1-50") }, required: ["q"], additionalProperties: false },
+    path: () => "/search",
+    query: pick("q", "category", "limit"),
+  },
+  {
+    name: "list_districts",
+    description: "List Bangladesh districts with Bengali names, coordinates and 2022 census population and area. Filter by division_id.",
+    inputSchema: { type: "object", properties: { division_id: int("Division id (1-8)"), limit: int("1-100, default 100") }, additionalProperties: false },
+    path: () => "/districts",
+    query: (args) => ({ limit: 100, ...pick("division_id", "limit")(args) }),
+  },
+  {
+    name: "list_upazilas",
+    description: "List upazilas (sub-districts) of a district.",
+    inputSchema: { type: "object", properties: { district_id: int("District id"), limit: int("1-100") }, required: ["district_id"], additionalProperties: false },
+    path: () => "/upazilas",
+    query: (args) => ({ limit: 100, ...pick("district_id", "limit")(args) }),
+  },
+  {
+    name: "reverse_geocode",
+    description: "Find the division, district and upazila containing a latitude/longitude in Bangladesh.",
+    inputSchema: { type: "object", properties: { lat: num("Latitude"), lng: num("Longitude") }, required: ["lat", "lng"], additionalProperties: false },
+    path: () => "/reverse-geocode",
+    query: pick("lat", "lng"),
+  },
+  {
+    name: "prayer_times",
+    description: "Daily prayer times for a district (Karachi method, Hanafi Asr, Asia/Dhaka).",
+    inputSchema: { type: "object", properties: { district_id: int("District id"), date: str("YYYY-MM-DD, default today in Dhaka") }, required: ["district_id"], additionalProperties: false },
+    path: () => "/prayer-times",
+    query: pick("district_id", "date"),
+  },
+  {
+    name: "public_holidays",
+    description: "Bangladesh public holidays for a year, with general/executive-order category and moon-sighting flags.",
+    inputSchema: { type: "object", properties: { year: int("Year, default current") }, additionalProperties: false },
+    path: () => "/holidays",
+    query: pick("year"),
+  },
+  {
+    name: "exchange_rates",
+    description: "Latest Bangladesh Bank BDT exchange rates.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    path: () => "/exchange-rates",
+    query: () => ({}),
+  },
+  {
+    name: "bangla_date",
+    description: "Convert a Gregorian date to the Bangla (Bongabdo) and Hijri calendars.",
+    inputSchema: { type: "object", properties: { date: str("YYYY-MM-DD, default today in Dhaka") }, additionalProperties: false },
+    path: () => "/bn/calendar",
+    query: pick("date"),
+  },
+  {
+    name: "taka_in_words",
+    description: "Write a taka amount in words (English and Bengali), as on cheques and invoices.",
+    inputSchema: { type: "object", properties: { amount: str("Amount, e.g. 120050.75") }, required: ["amount"], additionalProperties: false },
+    path: () => "/bn/taka-in-words",
+    query: pick("amount"),
+  },
+  {
+    name: "weather",
+    description: "Current weather and 7-day forecast for a district (Open-Meteo).",
+    inputSchema: { type: "object", properties: { district_id: int("District id") }, required: ["district_id"], additionalProperties: false },
+    path: () => "/weather",
+    query: pick("district_id"),
+  },
+  {
+    name: "get_record",
+    description: "Fetch one record by category and id, e.g. category=rivers id=1. Use after search_bangladesh.",
+    inputSchema: { type: "object", properties: { category: str("Category slug from a search result"), id: int("Record id") }, required: ["category", "id"], additionalProperties: false },
+    path: (args) => `/${encodeURIComponent(String(args.category))}/${Number(args.id)}`,
+    query: () => ({}),
+  },
+];

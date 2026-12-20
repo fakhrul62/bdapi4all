@@ -1,17 +1,20 @@
 const headers = [
-  { name: "X-RateLimit-Remaining", meaning: "Requests remaining in the current minute window." },
+  { name: "RateLimit-Limit / -Remaining / -Reset", meaning: "Your limit, what is left, and seconds until the window resets (also sent as X-RateLimit-*). Omitted on responses the CDN may cache." },
+  { name: "ETag", meaning: "Send it back as If-None-Match; an unchanged response comes back as 304 with no body." },
+  { name: "Cache-Control / CDN-Cache-Control", meaning: "How long browsers and the CDN may reuse the response." },
   { name: "X-Response-Time", meaning: "Server-side response time measured by BDApi4All." },
-  { name: "Cache-Control", meaning: "Recommended CDN/browser cache policy for the response." },
   { name: "Retry-After", meaning: "Seconds to wait after a 429 response." },
 ];
 
 const ttl = [
-  ["Geo data", "24 hours"],
-  ["Prayer times", "1 hour"],
-  ["Holidays", "24 hours"],
+  ["Geography and census", "24 hours"],
+  ["Encyclopedia and search", "24 hours"],
+  ["Holidays", "24 hours (\"next\" until Dhaka midnight)"],
+  ["Prayer times", "until Dhaka midnight (30 days with ?date=)"],
   ["Exchange rates", "1 hour"],
-  ["Validators", "10 minutes"],
-  ["Utilities", "1 hour"],
+  ["Weather and air quality", "30 minutes"],
+  ["Calendar and number utilities", "1 year (with explicit input)"],
+  ["Validators", "never cached"],
 ];
 
 export const metadata = { title: "Rate Limits & Caching" };
@@ -21,7 +24,7 @@ export default function LimitsPage() {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="font-heading text-4xl font-extrabold tracking-tight">Rate Limits & Caching</h1>
       <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-        BDApi4All is free and no-auth for basic use. The public limit is 100 requests per minute per IP.
+        BDApi4All is free and needs no key: anonymous clients get 100 requests per minute per IP, and a free key gets 300. Responses served from the CDN cache never reach the server and never count against your limit, so repeat requests for the same data are effectively unlimited.
       </p>
 
       <div className="mt-8 grid gap-5 md:grid-cols-2">

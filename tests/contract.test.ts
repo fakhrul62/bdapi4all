@@ -25,7 +25,8 @@ const expandedRoutes: Record<string, RegExp> = {
   "/{category}/{id}": /^\/[a-z-]+\/\{id\}$/,
   "/{category}/search": /^\/[a-z-]+\/search$/,
 };
-const internalRoutes = new Set(["/events"]);
+// /events is admin-only; POST /keys is documented on the /get-key page (the spec lists GET operations).
+const internalRoutes = new Set(["/events", "/keys"]);
 
 test("every public API route is documented in the OpenAPI spec", () => {
   const spec = createOpenApiDocument();

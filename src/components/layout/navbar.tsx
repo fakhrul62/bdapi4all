@@ -7,7 +7,7 @@ import { useState } from "react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 const links = [["Docs", "/docs"], ["Playground", "/playground"], ["Data", "/data"], ["Cookbook", "/cookbook"], ["Tools", "/tools"], ["Status", "/status"]];
-const moreLinks = [["Collections", "/collections"], ["Sources", "/sources"], ["Rate limits", "/limits"], ["Roadmap", "/roadmap"], ["Changelog", "/changelog"]];
+const moreLinks = [["Get an API key", "/get-key"], ["Integrations", "/integrations"], ["Collections", "/collections"], ["Sources", "/sources"], ["Rate limits", "/limits"], ["Roadmap", "/roadmap"], ["Changelog", "/changelog"]];
 
 export function Navbar() {
   const pathname = usePathname();

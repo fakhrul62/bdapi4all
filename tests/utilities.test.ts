@@ -49,8 +49,8 @@ test("Dhaka date rolls over at 18:00 UTC", () => {
 
 test("?lang adds localized fields without removing the originals", async () => {
   const { localize } = await import("../src/lib/localize");
-  const out = localize([{ id: 1, name_en: "Dhaka", name_bn: "ঢাকা", division: { name_en: "Dhaka", name_bn: "" } }], "bn");
+  const out = localize([{ id: 1, name_en: "Dhaka", name_bn: "ঢাকা", division: { name_en: "Dhaka", name_bn: "" } }], "bn") as unknown as Array<Record<string, unknown> & { division: Record<string, unknown> }>;
   assert.equal(out[0].name, "ঢাকা");
   assert.equal(out[0].name_en, "Dhaka");
-  assert.equal((out[0].division as { name: string }).name, "Dhaka");
+  assert.equal(out[0].division.name, "Dhaka");
 });
