@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { runEncyclopediaEnrichment } from "@/lib/encyclopedia-enrichment";
-import { successResponse } from "@/lib/response";
+import { runCronJob } from "@/lib/jobs";
 
-import { requireCronResponse } from "@/lib/cron-auth";
+export const runtime = "nodejs";
+export const maxDuration = 300;
 
 const querySchema = z.object({
   category: z.string().optional(),
@@ -10,15 +11,9 @@ const querySchema = z.object({
 });
 
 export async function GET(request: Request) {
-  const url = new URL(request.url);
-  const unauthorized = requireCronResponse(request);
-  if (unauthorized) return unauthorized;
-
-  const query = querySchema.parse(Object.fromEntries(url.searchParams));
-  const result = await runEncyclopediaEnrichment({
-    category: query.category,
-    limit: query.limit,
-  });
-
-  return successResponse(result);
+  return runCronJob(request, "encyclopedia-enrichment", async () => {
+    const query = querySchema.parse(Object.fromEntries(new URL(request.url).searchParams));
+    // Leave a margin under maxDuration so the run always records its own result.
+    return runEncyclopediaEnrichment({ category: query.category, limit: query.limit, budgetMs: 240_000 });
+  }, { invalidatesCache: true, leaseMs: 6 * 60_000 });
 }

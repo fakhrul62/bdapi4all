@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { requireAdminResponse } from "@/lib/admin-auth";
+import { adminRoute } from "@/lib/admin-auth";
 import { runEncyclopediaEnrichment } from "@/lib/encyclopedia-enrichment";
 import { successResponse } from "@/lib/response";
 
@@ -9,9 +9,9 @@ const enrichSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const unauthorized = await requireAdminResponse(request);
-  if (unauthorized) return unauthorized;
-  const body = enrichSchema.parse(await request.json().catch(() => ({})));
-  const result = await runEncyclopediaEnrichment(body);
-  return successResponse(result);
+  return adminRoute(request, async () => {
+    const body = enrichSchema.parse(await request.json().catch(() => ({})));
+    const result = await runEncyclopediaEnrichment(body);
+    return successResponse(result);
+  }, { mutates: true });
 }

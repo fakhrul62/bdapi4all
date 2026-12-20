@@ -7,6 +7,17 @@ export type ScrapedExchangeRate = {
   selling_rate: number;
 };
 
+/** ISO 4217 names for the currencies Bangladesh Bank publishes. */
+export const CURRENCY_NAMES: Record<string, string> = {
+  USD: "US Dollar", EUR: "Euro", GBP: "Pound Sterling", JPY: "Japanese Yen", AUD: "Australian Dollar",
+  CAD: "Canadian Dollar", CHF: "Swiss Franc", CNY: "Chinese Yuan", CNH: "Chinese Yuan (Offshore)",
+  SGD: "Singapore Dollar", HKD: "Hong Kong Dollar", INR: "Indian Rupee", SEK: "Swedish Krona",
+  NOK: "Norwegian Krone", DKK: "Danish Krone", SAR: "Saudi Riyal", AED: "UAE Dirham", KWD: "Kuwaiti Dinar",
+  QAR: "Qatari Riyal", OMR: "Omani Rial", BHD: "Bahraini Dinar", MYR: "Malaysian Ringgit", KRW: "South Korean Won",
+  NZD: "New Zealand Dollar", THB: "Thai Baht", RUB: "Russian Ruble", PKR: "Pakistani Rupee", LKR: "Sri Lankan Rupee",
+  NPR: "Nepalese Rupee", BTN: "Bhutanese Ngultrum", MVR: "Maldivian Rufiyaa", ACU: "Asian Clearing Union Dollar",
+};
+
 export async function scrapeBangladeshBankRates() {
     const response = await fetch("https://www.bb.org.bd/en/index.php/econdata/exchangerate", {
       cache: "no-store",
@@ -30,7 +41,7 @@ export async function scrapeBangladeshBankRates() {
       if (code && numbers.length >= 2) {
         rates.push({
           currency_code: code,
-          currency_name: cells[0] ?? code,
+          currency_name: CURRENCY_NAMES[code] ?? (cells[0] && cells[0] !== code ? cells[0] : code),
           buying_rate: numbers[0],
           selling_rate: numbers[1],
         });

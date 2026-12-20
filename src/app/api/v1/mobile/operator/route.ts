@@ -20,7 +20,7 @@ export async function GET(request: Request) {
       throw errorResponse(
         "INVALID_PARAMETER",
         "The number must be a valid Bangladeshi mobile number.",
-        422,
+        400,
         { docsPath: "/docs/mobile" },
       );
     }

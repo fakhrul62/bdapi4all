@@ -1,0 +1,385 @@
+{
+  "source": {
+    "publisher": "Bangladesh Bureau of Statistics (BBS)",
+    "dataset": "Population and Housing Census 2022",
+    "retrieved_via": "https://en.wikipedia.org/wiki/Districts_of_Bangladesh and https://en.wikipedia.org/wiki/Divisions_of_Bangladesh (tables citing BBS)",
+    "retrieved_at": "2026-12-20",
+    "notes": "Population is the census enumerated count. Area is in square kilometres. Values are not yet checked against the BBS PDF tables, so records stay verified=false."
+  },
+  "divisions": [
+    {
+      "name_en": "Barisal",
+      "headquarters": "Barisal",
+      "area_km2": 13225.2,
+      "population_2022": 9100102
+    },
+    {
+      "name_en": "Chattogram",
+      "headquarters": "Chattogram",
+      "area_km2": 33908.55,
+      "population_2022": 33202326
+    },
+    {
+      "name_en": "Dhaka",
+      "headquarters": "Dhaka",
+      "area_km2": 20593.74,
+      "population_2022": 44215107
+    },
+    {
+      "name_en": "Khulna",
+      "headquarters": "Khulna",
+      "area_km2": 22284.22,
+      "population_2022": 17416645
+    },
+    {
+      "name_en": "Mymensingh",
+      "headquarters": "Mymensingh",
+      "area_km2": 10584.06,
+      "population_2022": 12225498
+    },
+    {
+      "name_en": "Rajshahi",
+      "headquarters": "Rajshahi",
+      "area_km2": 18153.08,
+      "population_2022": 20353119
+    },
+    {
+      "name_en": "Rangpur",
+      "headquarters": "Rangpur",
+      "area_km2": 16184.99,
+      "population_2022": 17610956
+    },
+    {
+      "name_en": "Sylhet",
+      "headquarters": "Sylhet",
+      "area_km2": 12635.22,
+      "population_2022": 11034863
+    }
+  ],
+  "districts": [
+    {
+      "name_en": "Dhaka",
+      "area_km2": 1464.0,
+      "population_2022": 14734701
+    },
+    {
+      "name_en": "Faridpur",
+      "area_km2": 2053.0,
+      "population_2022": 2162876
+    },
+    {
+      "name_en": "Tangail",
+      "area_km2": 3414.0,
+      "population_2022": 4037608
+    },
+    {
+      "name_en": "Gazipur",
+      "area_km2": 1806.0,
+      "population_2022": 5263474
+    },
+    {
+      "name_en": "Narayanganj",
+      "area_km2": 684.0,
+      "population_2022": 3909138
+    },
+    {
+      "name_en": "Kishoreganj",
+      "area_km2": 2689.0,
+      "population_2022": 3267630
+    },
+    {
+      "name_en": "Narsingdi",
+      "area_km2": 1150.0,
+      "population_2022": 2584452
+    },
+    {
+      "name_en": "Munshiganj",
+      "area_km2": 1004.0,
+      "population_2022": 1625418
+    },
+    {
+      "name_en": "Manikganj",
+      "area_km2": 1384.0,
+      "population_2022": 1558024
+    },
+    {
+      "name_en": "Gopalganj",
+      "area_km2": 1469.0,
+      "population_2022": 1295053
+    },
+    {
+      "name_en": "Shariatpur",
+      "area_km2": 1174.0,
+      "population_2022": 1294561
+    },
+    {
+      "name_en": "Madaripur",
+      "area_km2": 1125.0,
+      "population_2022": 1293027
+    },
+    {
+      "name_en": "Rajbari",
+      "area_km2": 1092.0,
+      "population_2022": 1189821
+    },
+    {
+      "name_en": "Chattogram",
+      "area_km2": 5283.0,
+      "population_2022": 9169464
+    },
+    {
+      "name_en": "Comilla",
+      "area_km2": 3146.0,
+      "population_2022": 6212216
+    },
+    {
+      "name_en": "Noakhali",
+      "area_km2": 3686.0,
+      "population_2022": 3625252
+    },
+    {
+      "name_en": "Rangamati",
+      "area_km2": 6116.0,
+      "population_2022": 647587
+    },
+    {
+      "name_en": "Bandarban",
+      "area_km2": 4479.0,
+      "population_2022": 481109
+    },
+    {
+      "name_en": "Khagrachhari",
+      "area_km2": 2749.0,
+      "population_2022": 714119
+    },
+    {
+      "name_en": "Brahmanbaria",
+      "area_km2": 1881.0,
+      "population_2022": 3306559
+    },
+    {
+      "name_en": "Cox's Bazar",
+      "area_km2": 2492.0,
+      "population_2022": 2823265
+    },
+    {
+      "name_en": "Chandpur",
+      "area_km2": 1645.0,
+      "population_2022": 2635748
+    },
+    {
+      "name_en": "Lakshmipur",
+      "area_km2": 1440.0,
+      "population_2022": 1938111
+    },
+    {
+      "name_en": "Feni",
+      "area_km2": 990.0,
+      "population_2022": 1648896
+    },
+    {
+      "name_en": "Rajshahi",
+      "area_km2": 2425.0,
+      "population_2022": 2915013
+    },
+    {
+      "name_en": "Bogura",
+      "area_km2": 2899.0,
+      "population_2022": 3734300
+    },
+    {
+      "name_en": "Pabna",
+      "area_km2": 2376.0,
+      "population_2022": 2909622
+    },
+    {
+      "name_en": "Joypurhat",
+      "area_km2": 1012.0,
+      "population_2022": 956430
+    },
+    {
+      "name_en": "Sirajganj",
+      "area_km2": 2402.0,
+      "population_2022": 3357708
+    },
+    {
+      "name_en": "Naogaon",
+      "area_km2": 3436.0,
+      "population_2022": 2784598
+    },
+    {
+      "name_en": "Natore",
+      "area_km2": 1900.0,
+      "population_2022": 1859921
+    },
+    {
+      "name_en": "Chapainawabganj",
+      "area_km2": 1703.0,
+      "population_2022": 1835527
+    },
+    {
+      "name_en": "Jashore",
+      "area_km2": 2607.0,
+      "population_2022": 3076849
+    },
+    {
+      "name_en": "Khulna",
+      "area_km2": 4394.0,
+      "population_2022": 2613385
+    },
+    {
+      "name_en": "Kushtia",
+      "area_km2": 1609.0,
+      "population_2022": 2149692
+    },
+    {
+      "name_en": "Satkhira",
+      "area_km2": 3817.0,
+      "population_2022": 2196581
+    },
+    {
+      "name_en": "Jhenaidah",
+      "area_km2": 1965.0,
+      "population_2022": 1771304
+    },
+    {
+      "name_en": "Bagerhat",
+      "area_km2": 3959.0,
+      "population_2022": 1613079
+    },
+    {
+      "name_en": "Chuadanga",
+      "area_km2": 1174.0,
+      "population_2022": 1234066
+    },
+    {
+      "name_en": "Magura",
+      "area_km2": 1039.0,
+      "population_2022": 1033115
+    },
+    {
+      "name_en": "Narail",
+      "area_km2": 968.0,
+      "population_2022": 788673
+    },
+    {
+      "name_en": "Meherpur",
+      "area_km2": 742.0,
+      "population_2022": 705356
+    },
+    {
+      "name_en": "Barisal",
+      "area_km2": 2785.0,
+      "population_2022": 2570450
+    },
+    {
+      "name_en": "Patuakhali",
+      "area_km2": 3221.0,
+      "population_2022": 1727254
+    },
+    {
+      "name_en": "Bhola",
+      "area_km2": 3403.0,
+      "population_2022": 1932514
+    },
+    {
+      "name_en": "Pirojpur",
+      "area_km2": 1278.0,
+      "population_2022": 1198193
+    },
+    {
+      "name_en": "Barguna",
+      "area_km2": 1831.0,
+      "population_2022": 1010530
+    },
+    {
+      "name_en": "Jhalakathi",
+      "area_km2": 707.0,
+      "population_2022": 661161
+    },
+    {
+      "name_en": "Sylhet",
+      "area_km2": 3452.0,
+      "population_2022": 3857037
+    },
+    {
+      "name_en": "Sunamganj",
+      "area_km2": 3747.0,
+      "population_2022": 2695495
+    },
+    {
+      "name_en": "Habiganj",
+      "area_km2": 2637.0,
+      "population_2022": 2358886
+    },
+    {
+      "name_en": "Moulvibazar",
+      "area_km2": 2799.0,
+      "population_2022": 2123445
+    },
+    {
+      "name_en": "Rangpur",
+      "area_km2": 2401.0,
+      "population_2022": 3169615
+    },
+    {
+      "name_en": "Nilphamari",
+      "area_km2": 1547.0,
+      "population_2022": 3092567
+    },
+    {
+      "name_en": "Dinajpur",
+      "area_km2": 3444.0,
+      "population_2022": 3315238
+    },
+    {
+      "name_en": "Thakurgaon",
+      "area_km2": 1781.0,
+      "population_2022": 1533894
+    },
+    {
+      "name_en": "Gaibandha",
+      "area_km2": 2115.0,
+      "population_2022": 2562232
+    },
+    {
+      "name_en": "Kurigram",
+      "area_km2": 2245.0,
+      "population_2022": 2329161
+    },
+    {
+      "name_en": "Lalmonirhat",
+      "area_km2": 1247.0,
+      "population_2022": 1428406
+    },
+    {
+      "name_en": "Panchagarh",
+      "area_km2": 1405.0,
+      "population_2022": 1179843
+    },
+    {
+      "name_en": "Mymensingh",
+      "area_km2": 4395.0,
+      "population_2022": 5899052
+    },
+    {
+      "name_en": "Jamalpur",
+      "area_km2": 2115.0,
+      "population_2022": 2499737
+    },
+    {
+      "name_en": "Netrokona",
+      "area_km2": 2794.0,
+      "population_2022": 2324856
+    },
+    {
+      "name_en": "Sherpur",
+      "area_km2": 1365.0,
+      "population_2022": 1501853
+    }
+  ],
+  "national": {
+    "area_km2": 147569.0,
+    "population_2022": 165158616
+  }
+}

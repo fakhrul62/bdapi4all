@@ -20,7 +20,7 @@ export async function GET(request: Request) {
   return handleApi(request, async () => {
     const query = parseSearchParams(request, querySchema);
     if (!query.district_id && (!query.lat || !query.lng)) {
-      throw errorResponse("INVALID_PARAMETER", "Provide district_id or both lat and lng.", 422, {
+      throw errorResponse("INVALID_PARAMETER", "Provide district_id or both lat and lng.", 400, {
         docsPath: "/docs/prayer-times",
       });
     }
@@ -73,7 +73,7 @@ export async function GET(request: Request) {
 
     return {
       data,
-      cacheControl: "public, s-maxage=3600, stale-while-revalidate=1800",
+      cacheControl: "public, s-maxage=2592000, stale-while-revalidate=86400",
     };
   });
 }

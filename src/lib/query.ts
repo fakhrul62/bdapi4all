@@ -33,7 +33,7 @@ export function parseSort(searchParams: URLSearchParams, allowedFields: Set<stri
         throw errorResponse(
           "INVALID_PARAMETER",
           `Unsupported sort field '${cleanField}'. Supported fields: ${Array.from(allowedFields).sort().join(", ")}.`,
-          422,
+          400,
         );
       }
 
@@ -41,7 +41,7 @@ export function parseSort(searchParams: URLSearchParams, allowedFields: Set<stri
     });
 
   if (selections.length === 0) {
-    throw errorResponse("INVALID_PARAMETER", "Sort must include at least one field.", 422);
+    throw errorResponse("INVALID_PARAMETER", "Sort must include at least one field.", 400);
   }
 
   return {
@@ -65,7 +65,7 @@ export function parseFields(searchParams: URLSearchParams) {
   );
 
   if (fields.length === 0) {
-    throw errorResponse("INVALID_PARAMETER", "Fields must include at least one field name.", 422);
+    throw errorResponse("INVALID_PARAMETER", "Fields must include at least one field name.", 400);
   }
 
   return fields;
@@ -93,7 +93,7 @@ export function projectItems<T>(items: T[], fields?: string[]) {
       throw errorResponse(
         "INVALID_PARAMETER",
         `Unsupported field selection: ${missing.join(", ")}.`,
-        422,
+        400,
       );
     }
   }
@@ -102,7 +102,7 @@ export function projectItems<T>(items: T[], fields?: string[]) {
 }
 
 const paginationSchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
+  page: z.coerce.number().int().min(1).max(1000, "page must be at most 1000; narrow the query with filters instead.").default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 

@@ -65,7 +65,7 @@ export const encyclopediaCategories: EncyclopediaCategory[] = [
 const categoryBySlug = new Map(encyclopediaCategories.map((category) => [category.slug, category]));
 
 const paginationSchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
+  page: z.coerce.number().int().min(1).max(1000, "page must be at most 1000; narrow the query with filters instead.").default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
@@ -94,13 +94,13 @@ export function getEncyclopediaDelegate(category: EncyclopediaCategory) {
 function parseBoolean(value: string) {
   if (value === "true") return true;
   if (value === "false") return false;
-  throw errorResponse("INVALID_PARAMETER", "Boolean filters must be 'true' or 'false'.", 422);
+  throw errorResponse("INVALID_PARAMETER", "Boolean filters must be 'true' or 'false'.", 400);
 }
 
 function parseInteger(value: string) {
   const parsed = Number(value);
   if (!Number.isInteger(parsed)) {
-    throw errorResponse("INVALID_PARAMETER", "Integer filters must be valid whole numbers.", 422);
+    throw errorResponse("INVALID_PARAMETER", "Integer filters must be valid whole numbers.", 400);
   }
   return parsed;
 }
@@ -246,7 +246,7 @@ export async function searchEncyclopediaRecords(category: EncyclopediaCategory, 
     throw errorResponse(
       "MISSING_SEARCH_QUERY",
       "Query parameter 'q' is required.",
-      422,
+      400,
       { docsPath: `/docs/${category.slug}` },
     );
   }

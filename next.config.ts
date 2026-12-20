@@ -1,11 +1,60 @@
 import type { NextConfig } from "next";
 
+/**
+ * Site pages: Next.js needs inline bootstrap scripts and styles, so script-src keeps
+ * 'unsafe-inline'; everything else is locked to this origin. Images may come from
+ * Wikipedia/Open Library covers used by encyclopedia records.
+ */
+const siteCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https:",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const commonHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
 const nextConfig: NextConfig = {
   /* Configuration for standalone server output (optimal for Docker). */
   output: "standalone",
+  poweredByHeader: false,
+  compress: true,
 
   /* Keep database drivers and Prisma out of the bundled client layer. */
   serverExternalPackages: ["@prisma/client", "@prisma/adapter-pg", "pg"],
+
+  async headers() {
+    return [
+      {
+        // Everything except the public JSON API gets the page policy.
+        source: "/((?!api/).*)",
+        headers: [...commonHeaders, { key: "Content-Security-Policy", value: siteCsp }, { key: "X-Frame-Options", value: "DENY" }],
+      },
+      {
+        // API responses are data: forbid rendering them as documents or framing them.
+        source: "/api/:path*",
+        headers: [...commonHeaders, { key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'none'" }],
+      },
+      {
+        // Admin pages are never cached by shared caches and never framed.
+        source: "/admin/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

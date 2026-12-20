@@ -29,7 +29,9 @@
     "data:seed-postcodes": "tsx scripts/seed-postcodes.ts",
     "data:download-health-facilities": "python scripts/download-health-facilities.py",
     "data:import-health-facilities": "tsx scripts/import-health-facilities.ts",
-    "data:repair": "tsx scripts/repair-data.ts"
+    "data:repair": "tsx scripts/repair-data.ts",
+    "data:seed-holidays": "tsx scripts/seed-holidays.ts",
+    "data:census": "tsx scripts/seed-geo-enrichment.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

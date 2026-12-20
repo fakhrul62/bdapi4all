@@ -10,7 +10,7 @@ import { prisma } from "@/lib/db";
 import { errorResponse } from "@/lib/response";
 
 const paginationSchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
+  page: z.coerce.number().int().min(1).max(1000, "page must be at most 1000; narrow the query with filters instead.").default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
@@ -70,7 +70,7 @@ export async function globalSearch(request: Request) {
   const url = new URL(request.url);
   const q = url.searchParams.get("q")?.trim();
   if (!q) {
-    throw errorResponse("MISSING_SEARCH_QUERY", "Query parameter 'q' is required.", 422, {
+    throw errorResponse("MISSING_SEARCH_QUERY", "Query parameter 'q' is required.", 400, {
       docsPath: "/docs/search",
     });
   }
@@ -126,7 +126,7 @@ export async function peopleSearchScoped(request: Request) {
   const url = new URL(request.url);
   const q = url.searchParams.get("q")?.trim();
   if (!q) {
-    throw errorResponse("MISSING_SEARCH_QUERY", "Query parameter 'q' is required.", 422, {
+    throw errorResponse("MISSING_SEARCH_QUERY", "Query parameter 'q' is required.", 400, {
       docsPath: "/docs/people-search",
     });
   }
@@ -172,7 +172,7 @@ export async function listHistoricalPlacesByDistrict(request: Request) {
   const districtId = url.searchParams.get("district_id");
   const districtName = url.searchParams.get("district")?.trim();
   if (!districtId && !districtName) {
-    throw errorResponse("MISSING_PARAMETER", "Provide district_id or district.", 422, {
+    throw errorResponse("MISSING_PARAMETER", "Provide district_id or district.", 400, {
       docsPath: "/docs/historical-places-by-district",
     });
   }
@@ -229,7 +229,7 @@ export async function listRiversByDistrict(request: Request) {
   const url = new URL(request.url);
   const district = url.searchParams.get("district")?.trim();
   if (!district) {
-    throw errorResponse("MISSING_PARAMETER", "Query parameter 'district' is required.", 422, {
+    throw errorResponse("MISSING_PARAMETER", "Query parameter 'district' is required.", 400, {
       docsPath: "/docs/rivers-by-district",
     });
   }
@@ -264,7 +264,7 @@ export async function listFoodsByRegion(request: Request) {
   const url = new URL(request.url);
   const region = url.searchParams.get("region")?.trim();
   if (!region) {
-    throw errorResponse("MISSING_PARAMETER", "Query parameter 'region' is required.", 422, {
+    throw errorResponse("MISSING_PARAMETER", "Query parameter 'region' is required.", 400, {
       docsPath: "/docs/foods-by-region",
     });
   }

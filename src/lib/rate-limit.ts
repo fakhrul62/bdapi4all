@@ -3,75 +3,100 @@ import { redis } from "@/lib/redis";
 
 const fallbackWindow = new Map<string, { count: number; resetAt: number }>();
 const FALLBACK_MAX_KEYS = 4096;
+export const DEFAULT_RATE_LIMIT = 100;
 
-const defaultRatelimit =
-  redis &&
-  new Ratelimit({
-    redis,
-    limiter: Ratelimit.slidingWindow(100, "1 m"),
-    analytics: true,
-    prefix: "bdapi4all:ratelimit",
-  });
+/** One Upstash limiter per (limit, window) pair, reused across requests. */
+const limiters = new Map<string, Ratelimit>();
 
-export function getClientIp(request: Request) {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
-
-  return (
-    request.headers.get("x-real-ip") ??
-    request.headers.get("cf-connecting-ip") ??
-    "unknown"
-  );
+function upstashLimiter(limit: number, windowMs: number) {
+  if (!redis) return null;
+  const id = `${limit}:${windowMs}`;
+  let instance = limiters.get(id);
+  if (!instance) {
+    instance = new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(limit, `${Math.round(windowMs / 1000)} s`),
+      prefix: "bdapi4all:ratelimit",
+      ephemeralCache: new Map(),
+    });
+    limiters.set(id, instance);
+  }
+  return instance;
 }
 
-type LimitResult = {
+/**
+ * The caller's IP, taken only from headers a trusted proxy sets.
+ * - On Vercel, `x-real-ip` is written by the platform and cannot be forged.
+ * - Behind your own proxy (Caddy, Nginx, Cloudflare), set TRUSTED_PROXY_HOPS to the
+ *   number of proxies in front of the app; the client is that many entries from the
+ *   right of X-Forwarded-For. Without it, X-Forwarded-For is ignored because clients
+ *   can send any value.
+ */
+export function getClientIp(request: Request) {
+  const headers = request.headers;
+  if (process.env.VERCEL) {
+    return headers.get("x-real-ip") ?? headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  }
+
+  const hops = Number.parseInt(process.env.TRUSTED_PROXY_HOPS ?? "0", 10);
+  if (hops > 0) {
+    if (process.env.TRUSTED_PROXY_HEADER) {
+      const value = headers.get(process.env.TRUSTED_PROXY_HEADER);
+      if (value) return value.split(",")[0]!.trim();
+    }
+    const forwarded = headers.get("x-forwarded-for")?.split(",").map((part) => part.trim()).filter(Boolean) ?? [];
+    const candidate = forwarded[forwarded.length - hops];
+    if (candidate) return candidate;
+    return headers.get("x-real-ip") ?? "unknown";
+  }
+
+  return "unknown";
+}
+
+export type LimitResult = {
   success: boolean;
+  limit: number;
   remaining: number;
   reset: number;
   retryAfter: number;
 };
 
-export async function checkKey(
-  key: string,
-  limit: number,
-  windowMs = 60_000,
-): Promise<LimitResult> {
-  if (redis) {
-    const instance = new Ratelimit({
-      redis,
-      limiter: Ratelimit.slidingWindow(limit, `${windowMs / 1000} s`),
-      prefix: "bdapi4all:ratelimit",
-    });
-    const result = await instance.limit(key);
-    return {
-      success: result.success,
-      remaining: result.remaining,
-      reset: result.reset,
-      retryAfter: Math.max(1, Math.ceil((result.reset - Date.now()) / 1000)),
-    };
-  }
-
+function memoryLimit(key: string, limit: number, windowMs: number): LimitResult {
   const now = Date.now();
   const current = fallbackWindow.get(key);
   if (!current || current.resetAt <= now) {
     rememberFallbackKey(key, { count: 1, resetAt: now + windowMs });
-    return {
-      success: true,
-      remaining: limit - 1,
-      reset: now + windowMs,
-      retryAfter: Math.ceil(windowMs / 1000),
-    };
+    return { success: true, limit, remaining: limit - 1, reset: now + windowMs, retryAfter: Math.ceil(windowMs / 1000) };
   }
 
   current.count += 1;
   rememberFallbackKey(key, current);
-  const remaining = Math.max(0, limit - current.count);
   return {
     success: current.count <= limit,
-    remaining,
+    limit,
+    remaining: Math.max(0, limit - current.count),
     reset: current.resetAt,
     retryAfter: Math.max(1, Math.ceil((current.resetAt - now) / 1000)),
   };
+}
+
+export async function checkKey(key: string, limit: number, windowMs = 60_000): Promise<LimitResult> {
+  const limiter = upstashLimiter(limit, windowMs);
+  if (limiter) {
+    try {
+      const result = await limiter.limit(key);
+      return {
+        success: result.success,
+        limit,
+        remaining: result.remaining,
+        reset: result.reset,
+        retryAfter: Math.max(1, Math.ceil((result.reset - Date.now()) / 1000)),
+      };
+    } catch {
+      // Redis outage: keep serving with the per-instance window instead of failing every request.
+    }
+  }
+  return memoryLimit(key, limit, windowMs);
 }
 
 function rememberFallbackKey(key: string, value: { count: number; resetAt: number }) {
@@ -83,18 +108,19 @@ function rememberFallbackKey(key: string, value: { count: number; resetAt: numbe
   fallbackWindow.set(key, value);
 }
 
-export async function checkRateLimit(request: Request, limit = 100) {
-  const ip = getClientIp(request);
+export async function checkRateLimit(request: Request, limit = DEFAULT_RATE_LIMIT) {
+  return checkKey(`ip:${getClientIp(request)}`, limit);
+}
 
-  if (defaultRatelimit) {
-    const result = await defaultRatelimit.limit(ip);
-    return {
-      success: result.success,
-      remaining: result.remaining,
-      reset: result.reset,
-      retryAfter: Math.max(1, Math.ceil((result.reset - Date.now()) / 1000)),
-    };
-  }
-
-  return checkKey(ip, limit);
+/** IETF draft RateLimit headers plus the legacy X-RateLimit-* names. */
+export function rateLimitHeaders(result: Pick<LimitResult, "limit" | "remaining" | "reset">) {
+  const resetSeconds = Math.max(0, Math.ceil((result.reset - Date.now()) / 1000));
+  return {
+    "RateLimit-Limit": String(result.limit),
+    "RateLimit-Remaining": String(result.remaining),
+    "RateLimit-Reset": String(resetSeconds),
+    "X-RateLimit-Limit": String(result.limit),
+    "X-RateLimit-Remaining": String(result.remaining),
+    "X-RateLimit-Reset": String(resetSeconds),
+  };
 }

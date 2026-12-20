@@ -1,0 +1,272 @@
+{
+  "year": 2027,
+  "source": {
+    "authority": "Ministry of Public Administration gazette notification, 5 November 2026 (cabinet approval 2 November 2026)",
+    "retrieved_via": "https://en.prothomalo.com/bangladesh/dv8n7bn17x",
+    "retrieved_at": "2026-12-20",
+    "notes": "Moon-dependent dates can move by a day once the moon is sighted; update them when the government announces the final date. Optional (religion-specific) holidays are not dated in the source and are not included."
+  },
+  "holidays": [
+    {
+      "date": "2027-01-24",
+      "name_en": "Shab-e-Barat",
+      "name_bn": "শবে বরাত",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-02-21",
+      "name_en": "Shaheed Day and International Mother Language Day",
+      "name_bn": "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",
+      "type": "national",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-03-05",
+      "name_en": "Jumatul Wida",
+      "name_bn": "জুমাতুল বিদা",
+      "type": "religious",
+      "category": "general",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-03-07",
+      "name_en": "Shab-e-Qadr",
+      "name_bn": "শবে কদর",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-03-08",
+      "name_en": "Eid-ul-Fitr holiday (2 days before)",
+      "name_bn": "ঈদুল ফিতরের ছুটি (আগের দুই দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-03-09",
+      "name_en": "Eid-ul-Fitr holiday (day before)",
+      "name_bn": "ঈদুল ফিতরের ছুটি (আগের দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-03-10",
+      "name_en": "Eid-ul-Fitr",
+      "name_bn": "ঈদুল ফিতর",
+      "type": "religious",
+      "category": "general",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-03-11",
+      "name_en": "Eid-ul-Fitr holiday (day after)",
+      "name_bn": "ঈদুল ফিতরের ছুটি (পরের দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-03-12",
+      "name_en": "Eid-ul-Fitr holiday (2 days after)",
+      "name_bn": "ঈদুল ফিতরের ছুটি (পরের দ্বিতীয় দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-03-26",
+      "name_en": "Independence and National Day",
+      "name_bn": "স্বাধীনতা ও জাতীয় দিবস",
+      "type": "national",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-04-13",
+      "name_en": "Chaitra Sankranti",
+      "name_bn": "চৈত্র সংক্রান্তি",
+      "type": "cultural",
+      "category": "general",
+      "moon_dependent": false,
+      "region": "Rangamati, Khagrachhari and Bandarban only"
+    },
+    {
+      "date": "2027-04-14",
+      "name_en": "Pahela Baishakh (Bengali New Year)",
+      "name_bn": "পহেলা বৈশাখ (বাংলা নববর্ষ)",
+      "type": "cultural",
+      "category": "executive_order",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-05-01",
+      "name_en": "May Day",
+      "name_bn": "মে দিবস",
+      "type": "national",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-05-15",
+      "name_en": "Eid-ul-Azha holiday (2 days before)",
+      "name_bn": "ঈদুল আজহার ছুটি (আগের দুই দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-05-16",
+      "name_en": "Eid-ul-Azha holiday (day before)",
+      "name_bn": "ঈদুল আজহার ছুটি (আগের দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-05-17",
+      "name_en": "Eid-ul-Azha",
+      "name_bn": "ঈদুল আজহা",
+      "type": "religious",
+      "category": "general",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-05-18",
+      "name_en": "Eid-ul-Azha holiday (day after)",
+      "name_bn": "ঈদুল আজহার ছুটি (পরের দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-05-19",
+      "name_en": "Eid-ul-Azha holiday (2 days after)",
+      "name_bn": "ঈদুল আজহার ছুটি (পরের দ্বিতীয় দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-05-20",
+      "name_en": "Eid-ul-Azha holiday (3 days after)",
+      "name_bn": "ঈদুল আজহার ছুটি (পরের তৃতীয় দিন)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-05-20",
+      "name_en": "Buddha Purnima",
+      "name_bn": "বুদ্ধ পূর্ণিমা",
+      "type": "religious",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-06-16",
+      "name_en": "Ashura",
+      "name_bn": "আশুরা",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-08-05",
+      "name_en": "July Mass Uprising Day",
+      "name_bn": "জুলাই গণঅভ্যুত্থান দিবস",
+      "type": "national",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-08-15",
+      "name_en": "Eid-e-Miladunnabi",
+      "name_bn": "ঈদে মিলাদুন্নবী (সা.)",
+      "type": "religious",
+      "category": "general",
+      "moon_dependent": true,
+      "region": null
+    },
+    {
+      "date": "2027-08-25",
+      "name_en": "Janmashtami",
+      "name_bn": "জন্মাষ্টমী",
+      "type": "religious",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-10-09",
+      "name_en": "Durga Puja (Nabami)",
+      "name_bn": "দুর্গাপূজা (নবমী)",
+      "type": "religious",
+      "category": "executive_order",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-10-10",
+      "name_en": "Durga Puja (Bijoya Dashami)",
+      "name_bn": "দুর্গাপূজা (বিজয়া দশমী)",
+      "type": "religious",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-11-07",
+      "name_en": "National Revolution and Solidarity Day",
+      "name_bn": "জাতীয় বিপ্লব ও সংহতি দিবস",
+      "type": "national",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-12-16",
+      "name_en": "Victory Day",
+      "name_bn": "মহান বিজয় দিবস",
+      "type": "national",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    },
+    {
+      "date": "2027-12-25",
+      "name_en": "Christmas Day",
+      "name_bn": "যিশু খ্রিস্টের জন্মদিন (বড়দিন)",
+      "type": "religious",
+      "category": "general",
+      "moon_dependent": false,
+      "region": null
+    }
+  ]
+}

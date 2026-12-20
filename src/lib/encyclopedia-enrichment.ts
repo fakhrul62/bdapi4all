@@ -47,8 +47,9 @@ async function fetchJson<T>(url: string) {
       Accept: "application/json",
     },
     cache: "no-store",
-  });
-  if (!response.ok) return null;
+    signal: AbortSignal.timeout(8_000),
+  }).catch(() => null);
+  if (!response?.ok) return null;
   return (await response.json()) as T;
 }
 
@@ -167,10 +168,21 @@ function updatePayload(categorySlug: string, record: Record<string, unknown>, ma
   return payload;
 }
 
+/** Runs left "running" by a killed function are closed as failed after this long. */
+const STALE_RUN_MS = 30 * 60_000;
+
 export async function runEncyclopediaEnrichment(options?: {
   category?: string;
   limit?: number;
+  /** Stop starting new lookups after this many milliseconds; the next run continues. */
+  budgetMs?: number;
 }) {
+  const deadline = Date.now() + (options?.budgetMs ?? 240_000);
+  await prisma.enrichmentRun.updateMany({
+    where: { status: "running", started_at: { lt: new Date(Date.now() - STALE_RUN_MS) } },
+    data: { status: "failed", finished_at: new Date(), errors: ["Marked failed: the run stopped without finishing (timeout or crash)."] },
+  });
+
   const categories = options?.category
     ? [getEncyclopediaCategory(options.category)].filter(Boolean)
     : encyclopediaCategories;
@@ -186,8 +198,10 @@ export async function runEncyclopediaEnrichment(options?: {
   const stats: EnrichmentStats = { processed: 0, verified: 0, images_found: 0, errors: [] };
 
   try {
+    let outOfTime = false;
     for (const category of categories) {
       if (!category) continue;
+      if (outOfTime) break;
       const model = delegate(category.model);
       const records = await model.findMany({
         where: { OR: [{ verified: false }, { source: "ai_generated" }, { needs_image: true }] },
@@ -196,6 +210,11 @@ export async function runEncyclopediaEnrichment(options?: {
       });
 
       for (const record of records) {
+        if (Date.now() > deadline) {
+          outOfTime = true;
+          stats.errors.push("Time budget reached; remaining records will be processed on the next run.");
+          break;
+        }
         stats.processed += 1;
         try {
           const match = await findMatch(category.slug, record);

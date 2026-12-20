@@ -2,14 +2,15 @@ import { CACHE_TTL, withCache } from "@/lib/cache";
 import { prisma } from "@/lib/db";
 import { handleApi } from "@/lib/api-handler";
 import { optionsResponse } from "@/lib/response";
+import { dhakaDateString, dhakaTodayUtcMidnight, secondsUntilDhakaMidnight } from "@/lib/dhaka-time";
 
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   return handleApi(request, async () => {
-    const today = new Date();
-    today.setUTCHours(0, 0, 0, 0);
-    const { data } = await withCache("holidays:next", CACHE_TTL.holidays, () =>
+    const today = dhakaTodayUtcMidnight();
+    const ttl = Math.min(CACHE_TTL.holidays, secondsUntilDhakaMidnight());
+    const { data } = await withCache(`holidays:next:${dhakaDateString()}`, ttl, () =>
       prisma.holiday.findFirst({
         where: { date: { gte: today } },
         orderBy: { date: "asc" },
@@ -18,7 +19,8 @@ export async function GET(request: Request) {
 
     return {
       data,
-      cacheControl: "public, s-maxage=86400, stale-while-revalidate=43200",
+      // "Next" changes at Dhaka midnight, so the CDN may only keep it until then.
+      cacheControl: `public, s-maxage=${ttl}, stale-while-revalidate=300`,
     };
   });
 }

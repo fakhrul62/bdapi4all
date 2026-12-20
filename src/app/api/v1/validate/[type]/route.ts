@@ -83,7 +83,8 @@ export async function GET(request: Request, ctx: RouteContext<"/api/v1/validate/
 
     return {
       data,
-      cacheControl: "public, s-maxage=600, stale-while-revalidate=300",
+      // Inputs can be personal identifiers: never store them in shared caches.
+      cacheControl: "private, no-store",
     };
   });
 }

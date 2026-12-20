@@ -87,14 +87,14 @@ const bodySchema = z.object({ query: z.string().min(1).max(10_000), variables: z
 export async function POST(request: Request) {
   return handleApi(request, async () => {
     const body = bodySchema.safeParse(await request.json().catch(() => null));
-    if (!body.success) return Response.json({ errors: [{ message: "Send a query string of at most 10,000 characters and an optional variables object." }] }, { status: 422 });
+    if (!body.success) return Response.json({ errors: [{ message: "Send a query string of at most 10,000 characters and an optional variables object." }] }, { status: 400 });
     try {
       const fields = parseReadQuery(body.data.query, body.data.variables, body.data.operationName);
       const data: Record<string, unknown> = Object.create(null);
       for (const field of fields) data[field.alias ?? field.name] = projectGraphQL(await resolveField(field), field.fields);
       return Response.json({ data }, { headers: { "Cache-Control": "no-store" } });
     } catch (error) {
-      if (error instanceof QueryError) return Response.json({ errors: [{ message: error.message }] }, { status: 422 });
+      if (error instanceof QueryError) return Response.json({ errors: [{ message: error.message }] }, { status: 400 });
       throw error;
     }
   });

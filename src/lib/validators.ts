@@ -4,7 +4,11 @@ export const idSchema = z.coerce.number().int().positive();
 export const optionalIdSchema = z.coerce.number().int().positive().optional();
 export const dateSchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD format.");
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD format.")
+  .refine((value) => {
+    const parsed = new Date(`${value}T00:00:00.000Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  }, "Not a real calendar date.");
 
 export function parseSearchParams<T extends z.ZodRawShape>(
   request: Request,

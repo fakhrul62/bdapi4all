@@ -108,7 +108,7 @@ export async function GET(request: Request) {
           docs: "https://bdapi4all.vercel.app/docs",
         },
       },
-      { status: 422 },
+      { status: 400 },
     );
   }
 
