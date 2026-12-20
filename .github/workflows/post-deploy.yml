@@ -1,0 +1,31 @@
+name: Post-deploy smoke test
+
+# Vercel reports each deployment back to GitHub. When a production deployment
+# succeeds, run the read-only smoke test against the live site. A failure here means
+# production is broken: roll back from the Vercel dashboard (Promote a previous
+# deployment) and check the run log for the failing endpoint.
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Smoke-test production
+        env:
+          SMOKE_BASE_URL: ${{ vars.API_BASE_URL || 'https://bdapi4all.vercel.app' }}
+          SMOKE_PRODUCTION_DATA: '1'
+        run: node scripts/smoke-test.mjs

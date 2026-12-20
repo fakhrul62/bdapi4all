@@ -31,7 +31,10 @@
     "data:import-health-facilities": "tsx scripts/import-health-facilities.ts",
     "data:repair": "tsx scripts/repair-data.ts",
     "data:seed-holidays": "tsx scripts/seed-holidays.ts",
-    "data:census": "tsx scripts/seed-geo-enrichment.ts"
+    "data:census": "tsx scripts/seed-geo-enrichment.ts",
+    "vercel-build": "node scripts/vercel-build.mjs",
+    "db:migrate": "prisma migrate deploy",
+    "smoke": "node scripts/smoke-test.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

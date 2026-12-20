@@ -2,7 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/ui/copy-button";
 import { GuidePage, guideSlugs } from "@/components/developer/guide-page";
-import { codeSamples, findEndpoint } from "@/lib/developer-content";
+import { codeSamples, endpointDefinitions, findEndpoint } from "@/lib/developer-content";
+
+/** Prerender every docs page at build time so they are served straight from the CDN. */
+export function generateStaticParams() {
+  return [...guideSlugs, ...endpointDefinitions.map((endpoint) => endpoint.slug)].map((slug) => ({ slug }));
+}
+
+export const dynamicParams = false;
 
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

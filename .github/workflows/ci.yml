@@ -55,6 +55,9 @@ jobs:
       - name: Apply database migrations
         run: npx prisma migrate deploy
 
+      - name: Check migrations match the Prisma schema
+        run: npx prisma migrate status
+
       - name: Run security and API regression tests
         run: npm test
 
@@ -110,3 +113,13 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           node scripts/smoke-test.mjs
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build the production image
+        run: docker build --tag bdapi4all:ci .

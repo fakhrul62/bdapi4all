@@ -38,6 +38,10 @@ services:
       ADMIN_SECRET: ${ADMIN_SECRET:?required}
       UPSTASH_REDIS_REST_URL: ${UPSTASH_REDIS_REST_URL:-}
       UPSTASH_REDIS_REST_TOKEN: ${UPSTASH_REDIS_REST_TOKEN:-}
+      # One reverse proxy (Caddy/Nginx) in front of the app: trust one X-Forwarded-For hop.
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+      IP_HASH_SALT: ${IP_HASH_SALT:-}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
     networks:
       - bdapi4all
 

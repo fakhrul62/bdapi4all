@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { createOpenApiDocument } from "@/lib/openapi";
 
 export function GET() {
