@@ -53,5 +53,5 @@ test("every documented path has a route handler", () => {
 test("the spec marks API keys optional and documents GraphQL POST", () => {
   const spec = createOpenApiDocument();
   assert.deepEqual(spec.security[0], {});
-  assert.ok((spec.paths["/graphql"] as Record<string, unknown>).post);
+  assert.ok((spec.paths as Record<string, Record<string, unknown>>)["/graphql"]?.post);
 });
