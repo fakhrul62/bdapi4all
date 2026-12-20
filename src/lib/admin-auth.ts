@@ -17,29 +17,76 @@ function sessionSigningKey(adminSecret: string) {
 
 const COOKIE_NAME = "bdapi4all_admin";
 
+const USER_COOKIE = "bdapi4all_admin_user";
+
+/**
+ * Admin accounts: ADMIN_SECRET is the shared "admin" login. ADMIN_USERS adds named
+ * logins as "alice:long-secret,bob:another-secret", so the audit log shows who did what
+ * and one person's access can be removed without rotating everyone's secret.
+ */
+function adminAccounts() {
+  const accounts: Array<{ name: string; secret: string }> = [];
+  if (process.env.ADMIN_SECRET) accounts.push({ name: "admin", secret: process.env.ADMIN_SECRET });
+  for (const entry of (process.env.ADMIN_USERS ?? "").split(",")) {
+    const index = entry.indexOf(":");
+    if (index > 0 && entry.slice(index + 1).trim().length >= 16) {
+      accounts.push({ name: entry.slice(0, index).trim(), secret: entry.slice(index + 1).trim() });
+    }
+  }
+  return accounts;
+}
+
+function signName(name: string, key: string) {
+  return createHmac("sha256", key).update(`admin-user:${name}`).digest("hex").slice(0, 32);
+}
+
 export async function createAdminSession(secret: string) {
   const configured = process.env.ADMIN_SECRET;
-  if (!configured || !secretMatches(secret, configured)) return false;
+  if (!configured) return false;
+  // Check every account so timing does not reveal which names exist.
+  const matches = adminAccounts().map((account) => ({ account, ok: secretMatches(secret, account.secret) }));
+  const account = matches.find((match) => match.ok)?.account;
+  if (!account) return false;
+  const key = sessionSigningKey(configured);
   const cookieStore = await cookies();
-  cookieStore.set(COOKIE_NAME, issueAdminToken(sessionSigningKey(configured)), {
+  const options = {
     httpOnly: true,
-    sameSite: "strict",
+    sameSite: "strict" as const,
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: ADMIN_SESSION_SECONDS,
-  });
+  };
+  cookieStore.set(COOKIE_NAME, issueAdminToken(key), options);
+  cookieStore.set(USER_COOKIE, `${encodeURIComponent(account.name)}.${signName(account.name, key)}`, options);
   return true;
 }
 
+/** Name of the signed-in admin for audit logs ("admin" for the shared secret or bearer access). */
+export async function currentAdminName() {
+  const configured = process.env.ADMIN_SECRET;
+  if (!configured) return null;
+  try {
+    const raw = (await cookies()).get(USER_COOKIE)?.value;
+    if (!raw) return "admin";
+    const split = raw.lastIndexOf(".");
+    const name = decodeURIComponent(raw.slice(0, split));
+    return signName(name, sessionSigningKey(configured)) === raw.slice(split + 1) ? name : "admin";
+  } catch {
+    return null;
+  }
+}
+
 export async function clearAdminSession() {
-  (await cookies()).delete(COOKIE_NAME);
+  const cookieStore = await cookies();
+  cookieStore.delete(COOKIE_NAME);
+  cookieStore.delete(USER_COOKIE);
 }
 
 export async function isAdminRequest(request?: Request) {
   const secret = process.env.ADMIN_SECRET;
   if (!secret) return false;
   const bearer = request?.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (bearer && secretMatches(bearer, secret)) return true;
+  if (bearer && adminAccounts().some((account) => secretMatches(bearer, account.secret))) return true;
   const token = (await cookies()).get(COOKIE_NAME)?.value;
   return !!token && validAdminToken(token, sessionSigningKey(secret));
 }
