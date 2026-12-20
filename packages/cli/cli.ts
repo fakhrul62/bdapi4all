@@ -1,4 +1,4 @@
-#!/usr/bin/env tsx
+#!/usr/bin/env node
 
 const BASE_URL = process.env.BDAPI_BASE_URL ?? "https://bdapi4all.vercel.app/api/v1";
 
@@ -9,8 +9,10 @@ async function api<T>(path: string, params?: Record<string, string>): Promise<T>
       if (value) url.searchParams.set(key, value);
     }
   }
-  const response = await fetch(url);
-  const payload = await response.json();
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (process.env.BDAPI_API_KEY) headers["X-API-Key"] = process.env.BDAPI_API_KEY;
+  const response = await fetch(url, { headers });
+  const payload = (await response.json()) as { success: boolean; data?: unknown; error?: { message?: string } };
   if (!payload.success) {
     throw new Error(payload.error?.message ?? "API error");
   }

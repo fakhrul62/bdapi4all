@@ -59,7 +59,7 @@ export function baseHeaders(init?: ApiResponseInit) {
   headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key, X-Request-ID, If-None-Match");
   headers.set("Access-Control-Max-Age", "86400");
   headers.set("X-Content-Type-Options", "nosniff");
-  headers.set("Access-Control-Expose-Headers", "X-Request-ID, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-Response-Time, Retry-After, Content-Disposition, ETag, Deprecation, Sunset, Link");
+  headers.set("Access-Control-Expose-Headers", "X-Request-ID, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-Response-Time, Retry-After, Content-Disposition, ETag, Deprecation, Sunset, Link, X-Truncated, X-Total-Returned");
   headers.set("X-Response-Time", `${init?.responseTimeMs ?? 0}ms`);
   if (init?.rateLimitRemaining !== undefined) {
     headers.set("X-RateLimit-Remaining", String(init.rateLimitRemaining));

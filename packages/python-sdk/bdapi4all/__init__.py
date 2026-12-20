@@ -47,8 +47,10 @@ class BdApiClient:
         cache: bool = True,
         cache_ttl: int = 3600,
         max_cache_entries: int = 1000,
+        api_key: Optional[str] = None,
     ):
-        self.base_url = base_url or self.DEFAULT_BASE_URL
+        self.base_url = (base_url or self.DEFAULT_BASE_URL).rstrip("/")
+        self.api_key = api_key
         self.timeout = timeout
         self.retries = retries
         self.retry_delay = retry_delay
@@ -90,38 +92,59 @@ class BdApiClient:
         self._cache.clear()
 
     def _request(self, path: str, params: Optional[Dict] = None) -> Any:
+        return self.request_with_meta(path, params)["data"]
+
+    def request_with_meta(self, path: str, params: Optional[Dict] = None) -> Dict[str, Any]:
+        """Return {"data": ..., "meta": ...}; meta carries pagination."""
         cache_key = self._cache_key(path, params)
         cached = self._get_cache(cache_key)
         if cached is not None:
             return cached
 
         url = self._build_url(path, params)
-        last_error = None
+        headers = {"Accept": "application/json", "User-Agent": "bdapi4all-python/1.1"}
+        if self.api_key:
+            headers["X-API-Key"] = self.api_key
+        last_error: Optional[Exception] = None
 
         for attempt in range(self.retries + 1):
+            wait = self.retry_delay * (2 ** attempt)
             try:
-                req = Request(url, headers={"Accept": "application/json"})
-                with urlopen(req, timeout=self.timeout) as response:
+                with urlopen(Request(url, headers=headers), timeout=self.timeout) as response:
                     payload = json.loads(response.read().decode("utf-8"))
-
-                if not payload.get("success"):
-                    err = payload.get("error", {})
-                    raise BdApiError(
-                        err.get("code", "UNKNOWN_ERROR"),
-                        err.get("message", "Unknown API error"),
-                        response.status,
-                        err.get("docs", ""),
-                    )
-
-                self._set_cache(cache_key, payload["data"])
-                return payload["data"]
-
-            except (URLError, HTTPError, BdApiError) as e:
+                result = {"data": payload["data"], "meta": payload.get("meta")}
+                self._set_cache(cache_key, result)
+                return result
+            except HTTPError as e:
+                try:
+                    err = json.loads(e.read().decode("utf-8")).get("error", {})
+                except Exception:
+                    err = {}
+                error = BdApiError(err.get("code", f"HTTP_{e.code}"), err.get("message", str(e)), e.code, err.get("docs", ""))
+                # Only rate limits and server errors are worth retrying.
+                if e.code != 429 and e.code < 500:
+                    raise error
+                retry_after = e.headers.get("Retry-After") if e.headers else None
+                if retry_after and retry_after.isdigit():
+                    wait = float(retry_after)
+                last_error = error
+            except URLError as e:
                 last_error = e
-                if attempt < self.retries:
-                    time.sleep(self.retry_delay * (2 ** attempt))
+            if attempt < self.retries:
+                time.sleep(wait)
 
-        raise last_error
+        raise last_error  # type: ignore[misc]
+
+    def paginate(self, path: str, page_size: int = 100, **params):
+        """Yield every item of a paginated list, fetching pages lazily."""
+        for page in range(1, 1001):
+            result = self.request_with_meta(path, {**params, "page": page, "limit": page_size})
+            data = result["data"] or []
+            for item in data:
+                yield item
+            pagination = (result.get("meta") or {}).get("pagination") or {}
+            if not data or not pagination.get("total_pages") or page >= pagination["total_pages"]:
+                return
 
     def _as_frame(self, data: Any, as_frame: bool = False):
         if not as_frame:
@@ -196,7 +219,8 @@ class BdApiClient:
         return self._request("/mobile/operators")
 
     def validate(self, type: str, value: str):
-        return self._request(f"/validate/{type}", {type: value})
+        # The mobile validator parameter is named `number`.
+        return self._request(f"/validate/{type}", {("number" if type == "mobile" else type): value})
 
     def to_bengali(self, text: str):
         return self._request("/bn/to-bengali", {"text": text})
