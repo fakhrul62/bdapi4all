@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { requireCronResponse } from "@/lib/cron-auth";
-import { invalidateCache } from "@/lib/cache";
+import { afterDataChange } from "@/lib/data-change";
 import { errorResponse, successResponse } from "@/lib/response";
 import { logger, sendAlert } from "@/lib/logger";
 
@@ -70,7 +70,7 @@ export async function runCronJob<T>(
 
   try {
     const result = await task();
-    if (options.invalidatesCache) await invalidateCache();
+    if (options.invalidatesCache) await afterDataChange();
     await finishJob(name, "success", startedAt);
     logger.info("job.completed", { job: name, durationMs: Date.now() - startedAt });
     return successResponse({ job: name, duration_ms: Date.now() - startedAt, result });

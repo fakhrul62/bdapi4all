@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { cookies } from "next/headers";
 import { ZodError } from "zod";
 import { ADMIN_SESSION_SECONDS, issueAdminToken, secretMatches, validAdminToken } from "@/lib/admin-token";
-import { invalidateCache } from "@/lib/cache";
+import { afterDataChange } from "@/lib/data-change";
 import { logger } from "@/lib/logger";
 import { errorResponse } from "@/lib/response";
 
@@ -70,7 +70,7 @@ export async function adminRoute(
   if (unauthorized) return unauthorized;
   try {
     const response = await handler();
-    if (options.mutates && response.ok) await invalidateCache();
+    if (options.mutates && response.ok) await afterDataChange();
     response.headers.set("Cache-Control", "private, no-store");
     return response;
   } catch (error) {

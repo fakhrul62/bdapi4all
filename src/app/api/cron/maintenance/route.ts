@@ -18,5 +18,5 @@ export async function GET(request: Request) {
       }),
     ]);
     return { usage_logs_deleted: usageLogs.count, stale_runs_closed: staleRuns.count, retention_days: USAGE_LOG_RETENTION_DAYS };
-  }, { leaseMs: 3 * 60_000 });
+  }, { leaseMs: 3 * 60_000, invalidatesCache: true });
 }
