@@ -1,0 +1,3901 @@
+{
+ "dataset": "railway-stations",
+ "title": "Railway stations in Bangladesh",
+ "source": {
+  "name": "Wikipedia: List of railway stations in Bangladesh",
+  "url": "https://en.wikipedia.org/wiki/List_of_railway_stations_in_Bangladesh",
+  "licence": "CC BY-SA 4.0",
+  "retrieved_at": "2026-12-21"
+ },
+ "notes": "Grouped by district and division as listed on the source page. Timetables are not included: Bangladesh Railway does not publish them as open data. Proposed stations have no district on the source page.",
+ "records": [
+  {
+   "id": 1,
+   "name": "Akhaura Junction railway station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 2,
+   "name": "Brahmanbaria railway station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 3,
+   "name": "Gangasagor Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 4,
+   "name": "Imambari Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 5,
+   "name": "Kosba Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 6,
+   "name": "Mondobag Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 7,
+   "name": "Montola Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 8,
+   "name": "Paghachang Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 9,
+   "name": "Shaldandi Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 10,
+   "name": "Shashidol Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 11,
+   "name": "Talshohor Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 12,
+   "name": "Vatshala Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 13,
+   "name": "Ashuganj Railway Station",
+   "district": "Brahmanbaria",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 14,
+   "name": "Balakhal Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 15,
+   "name": "Chandpur railway station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 16,
+   "name": "Chadpur Court railway station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 17,
+   "name": "Chtoshi Road Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 18,
+   "name": "Haziganj Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 19,
+   "name": "Meher Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 20,
+   "name": "Madhu Road Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 21,
+   "name": "Maishadi Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 22,
+   "name": "Shahrasti Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 23,
+   "name": "Shahtoli Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 24,
+   "name": "Waruk Railway Station",
+   "district": "Chandpur",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 25,
+   "name": "Barobokundo Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 26,
+   "name": "Baroiyadhala Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 27,
+   "name": "Bartakia Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 28,
+   "name": "Chinki Astana Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 29,
+   "name": "Chittagong Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 30,
+   "name": "Chittagong Junction Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 31,
+   "name": "Chittagong University railway station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 32,
+   "name": "Faujdarhat Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 33,
+   "name": "Kaibollo Dham Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 34,
+   "name": "Kumira Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 35,
+   "name": "Mastan Nagar Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 36,
+   "name": "Mirshorai Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 37,
+   "name": "Nijampur College Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 38,
+   "name": "Pahartoli Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 39,
+   "name": "Sitakundo Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 40,
+   "name": "Vatiari Railway Station",
+   "district": "Chittagong",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 41,
+   "name": "Alisshor Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 42,
+   "name": "Bipulashar Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 43,
+   "name": "Comilla railway station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 44,
+   "name": "Doulotganj Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 45,
+   "name": "Gunabati Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 46,
+   "name": "Hasanpur Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 47,
+   "name": "Khila Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 48,
+   "name": "Laksam Junction Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 49,
+   "name": "Lalmai Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 50,
+   "name": "Mainamati Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 51,
+   "name": "Nangolkott Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 52,
+   "name": "Naoti Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 53,
+   "name": "Nather Petua Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 54,
+   "name": "Rajapur Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 55,
+   "name": "Sadar Rosulpur Railway Station",
+   "district": "Comilla",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 56,
+   "name": "Anandapur Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 57,
+   "name": "Bandua Daulatpur Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 58,
+   "name": "Bilonia Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 59,
+   "name": "Chithlia Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 60,
+   "name": "Fazilpur Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 61,
+   "name": "Feni Junction railway station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 62,
+   "name": "Fulgachi Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 63,
+   "name": "Kalidoho Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 64,
+   "name": "Muhuriganj Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 65,
+   "name": "Munsirhat Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 66,
+   "name": "Parshuram Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 67,
+   "name": "Pirboxhat Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 68,
+   "name": "Sharshadi Railway Station",
+   "district": "Feni",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 69,
+   "name": "Bozra Railway Station",
+   "district": "Noakhali",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 70,
+   "name": "Choumuhoni Railway Station",
+   "district": "Noakhali",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 71,
+   "name": "Harinarayanpur Railway Station",
+   "district": "Noakhali",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 72,
+   "name": "Maizdi Court Railway Station",
+   "district": "Noakhali",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 73,
+   "name": "Maizdi Railway Station",
+   "district": "Noakhali",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 74,
+   "name": "Noakhali railway station",
+   "district": "Noakhali",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 75,
+   "name": "Shonaimuri Railway Station",
+   "district": "Noakhali",
+   "division": "Chittagong",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 76,
+   "name": "Banani railway station",
+   "district": "Dhaka",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 77,
+   "name": "Dhaka railway station",
+   "district": "Dhaka",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 78,
+   "name": "Dhaka Airport railway station",
+   "district": "Dhaka",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 79,
+   "name": "Dhaka Cantonment railway station",
+   "district": "Dhaka",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 80,
+   "name": "Gendaria railway station",
+   "district": "Dhaka",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 81,
+   "name": "Keraniganj railway station",
+   "district": "Dhaka",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 82,
+   "name": "Shyampur Baraitala railway station",
+   "district": "Dhaka",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 83,
+   "name": "Tejgaon railway station",
+   "district": "Dhaka",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 84,
+   "name": "Nimtala railway station",
+   "district": "Munshiganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 85,
+   "name": "Mawa railway station",
+   "district": "Munshiganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 86,
+   "name": "Sreenagar railway station",
+   "district": "Munshiganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 87,
+   "name": "Shibchar railway station",
+   "district": "Madaripur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 88,
+   "name": "Padma railway station",
+   "district": "Madaripur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 89,
+   "name": "Ambikapur Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 90,
+   "name": "Amirabad Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 91,
+   "name": "Bakhunda Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 92,
+   "name": "Boalmari Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 93,
+   "name": "Bhanga railway station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 94,
+   "name": "Bhanga Junction railway station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 95,
+   "name": "Faridpur College railway station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 96,
+   "name": "Faridpur railway station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 97,
+   "name": "Ghorakhali Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 98,
+   "name": "Kamarkhali Ghat Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 99,
+   "name": "Madhukhali Junction Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 100,
+   "name": "Nagarkanda railway station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 101,
+   "name": "Pukhuria Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 102,
+   "name": "Shahasrail Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 103,
+   "name": "Shatoir Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 104,
+   "name": "Talma Railway Station",
+   "district": "Faridpur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 105,
+   "name": "Bayspur railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 106,
+   "name": "Kashiani Junction railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 107,
+   "name": "Muksudpur railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 108,
+   "name": "Gopalganj railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 109,
+   "name": "Gobra railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 110,
+   "name": "Chandradhigdhalia railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 111,
+   "name": "Chapta railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 112,
+   "name": "Bhatiapara Ghat railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 113,
+   "name": "Choto Bahirbag railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 114,
+   "name": "Khatara railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 115,
+   "name": "Mahespur Railway station",
+   "district": "Gopalganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 116,
+   "name": "Rajbari railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 117,
+   "name": "Goalando Ghat railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 118,
+   "name": "Panksha Railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 119,
+   "name": "Kalukhali Junction railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 120,
+   "name": "Arkandi railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 121,
+   "name": "Khankhanapur railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 122,
+   "name": "Goalando Bazar railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 123,
+   "name": "Naliagram railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 124,
+   "name": "Pachuria Junction railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 125,
+   "name": "Bansantapur railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 126,
+   "name": "Baharpur railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 127,
+   "name": "Belghachi railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 128,
+   "name": "Machpara railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 129,
+   "name": "Ramdia railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 130,
+   "name": "Suryanagar railway station",
+   "district": "Rajbari",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 131,
+   "name": "Arikhola Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 132,
+   "name": "Kaliakoir Hi-Tech City railway station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 133,
+   "name": "Bhawal Gazipur Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 134,
+   "name": "Dhirashram railway station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 135,
+   "name": "Izzatpur Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 136,
+   "name": "Joydebpur Junction Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 137,
+   "name": "Kaoraid Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 138,
+   "name": "Mouchak Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 139,
+   "name": "Nalchata Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 140,
+   "name": "Pubail Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 141,
+   "name": "Rajendrapur Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 142,
+   "name": "Shat Khamair Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 143,
+   "name": "Sripur Railway Station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 144,
+   "name": "Tongi Junction railway station",
+   "district": "Gazipur",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 145,
+   "name": "Bajitpur Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 146,
+   "name": "Bhairab Bazar Junction railway station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 147,
+   "name": "Choyshuti Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 148,
+   "name": "Gochihata Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 149,
+   "name": "Halimpur Mokshud Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 150,
+   "name": "Joshodolpur Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 151,
+   "name": "Kalikaproshad Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 152,
+   "name": "Kishoreganj railway station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 153,
+   "name": "Kuliarchor Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 154,
+   "name": "Manikkhali Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 155,
+   "name": "Nilganj Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 156,
+   "name": "Shorarchor Railway Station",
+   "district": "Kishoreganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 157,
+   "name": "Chashara railway station",
+   "district": "Narayanganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 158,
+   "name": "Fatullah railway station",
+   "district": "Narayanganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 159,
+   "name": "Narayanganj railway station",
+   "district": "Narayanganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 160,
+   "name": "Pagla Halt railway station",
+   "district": "Narayanganj",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 161,
+   "name": "Amirgonj Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 162,
+   "name": "Doulatkandi Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 163,
+   "name": "Ghorashal Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 164,
+   "name": "Ghorashal Flag Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 165,
+   "name": "Jinarodi Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 166,
+   "name": "Hatuvanga Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 167,
+   "name": "Khanabari Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 168,
+   "name": "Methikanda Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 169,
+   "name": "Narsingdi railway station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 170,
+   "name": "Shrinidhi Railway Station",
+   "district": "Narsingdi",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 171,
+   "name": "Bhuiyanpur Railway Station",
+   "district": "Tangail",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 172,
+   "name": "Ibrahimabad railway Station",
+   "district": "Tangail",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 173,
+   "name": "Hemnagar Railway Station",
+   "district": "Tangail",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 174,
+   "name": "Korotia Railway Station",
+   "district": "Tangail",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 175,
+   "name": "Mirzapur Railway Station",
+   "district": "Tangail",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 176,
+   "name": "Mohera Railway Station",
+   "district": "Tangail",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 177,
+   "name": "Tangail Railway Station",
+   "district": "Tangail",
+   "division": "Dhaka",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 178,
+   "name": "Bhaga railway station",
+   "district": "Bagerhat",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 179,
+   "name": "Chulkati Bazar railway station",
+   "district": "Bagerhat",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 180,
+   "name": "Digraj railway station",
+   "district": "Bagerhat",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 181,
+   "name": "Katakhali railway station",
+   "district": "Bagerhat",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 182,
+   "name": "Mongla railway station",
+   "district": "Bagerhat",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 183,
+   "name": "Ansarbaria Railway Station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 184,
+   "name": "Alamdanga railway station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 185,
+   "name": "Chuadanga Railway Station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 186,
+   "name": "Darshana Junction railway station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 187,
+   "name": "Darshana Halt railway station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 188,
+   "name": "Darshana railway station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 189,
+   "name": "Gaidghat Railway Station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 190,
+   "name": "Joyrampur Railway Station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 191,
+   "name": "Mominpur Railway Station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 192,
+   "name": "Munsigonj Railway Station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 193,
+   "name": "Uthli Railway Station",
+   "district": "Chuadanga",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 194,
+   "name": "Benapole Railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 195,
+   "name": "Chengutia Railway Station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 196,
+   "name": "Jamdia railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 197,
+   "name": "Jashore Cantonment railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 198,
+   "name": "Jessore Junction Railway Station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 199,
+   "name": "Jhikargacha railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 200,
+   "name": "Meherullanagar railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 201,
+   "name": "Nabharan railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 202,
+   "name": "Noapara railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 203,
+   "name": "Godkhali Railway Station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 204,
+   "name": "Padmabila Junction railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 205,
+   "name": "Singia Junction railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 206,
+   "name": "Taltala railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 207,
+   "name": "Rupdia railway station",
+   "district": "Jessore",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 208,
+   "name": "Borobazar railway station",
+   "district": "Jhenaidah",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 209,
+   "name": "Kot Chandpur railway station",
+   "district": "Jhenaidah",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 210,
+   "name": "Mubarakganj railway station",
+   "district": "Jhenaidah",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 211,
+   "name": "Safdurpur railway station",
+   "district": "Jhenaidah",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 212,
+   "name": "Sunderpur railway station",
+   "district": "Jhenaidah",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 213,
+   "name": "Narail railway station",
+   "district": "Narail",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 214,
+   "name": "Lohagara railway station",
+   "district": "Narail",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 215,
+   "name": "Arongghata Railway Station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 216,
+   "name": "Bejerdanga Railway Station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 217,
+   "name": "Daulatpur College Railway Station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 218,
+   "name": "Daulatpur Railway Station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 219,
+   "name": "Phultala Railway Station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 220,
+   "name": "Mohammad Nagar railway station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 221,
+   "name": "Khulna Junction Railway Station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 222,
+   "name": "Khulna Railway Station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 223,
+   "name": "Shiromoni railway station",
+   "district": "Khulna",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 224,
+   "name": "Bheramara railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 225,
+   "name": "Choraikol railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 226,
+   "name": "Halsha railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 227,
+   "name": "Jagati railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 228,
+   "name": "Khoksha railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 229,
+   "name": "Kumarkhali railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 230,
+   "name": "Kushtia Court railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 231,
+   "name": "Kushtia railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 232,
+   "name": "Mirpur railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 233,
+   "name": "Poradah Junction railway station",
+   "district": "Kushtia",
+   "division": "Khulna",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 234,
+   "name": "Bahadurabad Ghat railway station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 235,
+   "name": "Bausi Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 236,
+   "name": "Boyra Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 237,
+   "name": "Dewangonj Bazar Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 238,
+   "name": "Durmuth Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 239,
+   "name": "Islampur Bazar Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 240,
+   "name": "Jaforshahi Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 241,
+   "name": "Jagannathganj Bazar railway station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 242,
+   "name": "Jagannathganj Ghat Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 243,
+   "name": "Jamalpur Court railway station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 244,
+   "name": "Jamalpur Town Junction railway station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 245,
+   "name": "Kendua Bazar Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 246,
+   "name": "Melandoho Bazar Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 247,
+   "name": "Mosharofganj Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 248,
+   "name": "Nandina Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 249,
+   "name": "Nurundi Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 250,
+   "name": "Piyarpur Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 251,
+   "name": "Shahid Nagar Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 252,
+   "name": "Sharishabari Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 253,
+   "name": "Tarakandi Railway Station",
+   "district": "Jamalpur",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 254,
+   "name": "Agriculture University Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 255,
+   "name": "Ahmadbari Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 256,
+   "name": "Atharbari Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 257,
+   "name": "Aulianagar Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 258,
+   "name": "Baigonbari Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 259,
+   "name": "Biddyaganj Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 260,
+   "name": "Bishka Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 261,
+   "name": "Bokainagar Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 262,
+   "name": "Dhola Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 263,
+   "name": "Fatemanagar Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 264,
+   "name": "Gafargaon railway station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 265,
+   "name": "Gouripur Junction railway station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 266,
+   "name": "Ishwarganj Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 267,
+   "name": "Nandail Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 268,
+   "name": "Nimtoli Bazar Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 269,
+   "name": "Moshakhali Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 270,
+   "name": "Moshiurnagar Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 271,
+   "name": "Mushuli Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 272,
+   "name": "Mymensingh Junction railway station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 273,
+   "name": "Mymensingh Road Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 274,
+   "name": "Shohagi Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 275,
+   "name": "Shomvuganj Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 276,
+   "name": "Shutiyakhali Railway Station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 277,
+   "name": "Shyamganj Junction railway station",
+   "district": "Mymensingh",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 278,
+   "name": "Bangla Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 279,
+   "name": "Barhatta Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 280,
+   "name": "Chollishanagar Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 281,
+   "name": "Hironpur Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 282,
+   "name": "Jalshuka Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 283,
+   "name": "Jaria Jhanjail Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 284,
+   "name": "Mohonganj Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 285,
+   "name": "Netrokona Court Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 286,
+   "name": "Netrokona railway station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 287,
+   "name": "Otitpur Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 288,
+   "name": "Purbadhola Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 289,
+   "name": "Thakurkona Railway Station",
+   "district": "Netrokona",
+   "division": "Mymensingh",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 290,
+   "name": "Altafnagar railway station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 291,
+   "name": "Bogra railway station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 292,
+   "name": "Chatian Gram railway station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 293,
+   "name": "Gabtali railway station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 294,
+   "name": "Helaliarhat railway station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 295,
+   "name": "Kahalu railway station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 296,
+   "name": "Nosrotpur Railway Station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 297,
+   "name": "Pachpir Majar Railway Station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 298,
+   "name": "Santahar Junction railway station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 299,
+   "name": "Sonatala Railway Station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 300,
+   "name": "Sukhanpulur Railway Station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 301,
+   "name": "Syed Ahmed College Railway Station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 302,
+   "name": "Talora Railway Station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 303,
+   "name": "Velurpara Railway Station",
+   "district": "Bogra",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 304,
+   "name": "Amnura Junction Railway Station",
+   "district": "Chapai Nawabganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 305,
+   "name": "Amnura Bypass Railway Station",
+   "district": "Chapai Nawabganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 306,
+   "name": "Golabari Railway Station",
+   "district": "Chapai Nawabganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 307,
+   "name": "Nachol Railway Station",
+   "district": "Chapai Nawabganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 308,
+   "name": "Nijampur Railway Station",
+   "district": "Chapai Nawabganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 309,
+   "name": "Chapainawabganj railway station",
+   "district": "Chapai Nawabganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 310,
+   "name": "Rohanpur Railway Station",
+   "district": "Chapai Nawabganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 311,
+   "name": "Akkelpur Railway Station",
+   "district": "Joypurhat",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 312,
+   "name": "Bagjana Railway Station",
+   "district": "Joypurhat",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 313,
+   "name": "Jafarpur Railway Station",
+   "district": "Joypurhat",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 314,
+   "name": "Jamalpur railway station",
+   "district": "Joypurhat",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 315,
+   "name": "Joypurhat Railway Station",
+   "district": "Joypurhat",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 316,
+   "name": "Panchbibi Railway Station",
+   "district": "Joypurhat",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 317,
+   "name": "Tilakpur Railway Station",
+   "district": "Joypurhat",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 318,
+   "name": "Ahsanganj Railway Station",
+   "district": "Naogaon",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 319,
+   "name": "Atrai Railway Station",
+   "district": "Naogaon",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 320,
+   "name": "Raninagar Railway Station",
+   "district": "Naogaon",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 321,
+   "name": "Shahagola Railway Station",
+   "district": "Naogaon",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 322,
+   "name": "Abdulpur Junction railway station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 323,
+   "name": "Azimnagar Railway Station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 324,
+   "name": "Basudebpur Railway Station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 325,
+   "name": "Birkutsha Railway Station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 326,
+   "name": "Ishwardi Bypass railway station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 327,
+   "name": "Lokmanpur Railway Station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 328,
+   "name": "Majhgram Junction railway station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 329,
+   "name": "Madhnagar Railway Station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 330,
+   "name": "Malanchi Railway Station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 331,
+   "name": "Natore railway station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 332,
+   "name": "Noldangarhat Railway Station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 333,
+   "name": "Yasinpur Railway Station",
+   "district": "Natore",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 334,
+   "name": "Badherhat Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 335,
+   "name": "Bhangura Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 336,
+   "name": "Boral Bridge Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 337,
+   "name": "Chatmohor Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 338,
+   "name": "Dashuria Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 339,
+   "name": "Dhalarchar railway station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 340,
+   "name": "Dilpashar Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 341,
+   "name": "Dublia Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 342,
+   "name": "Gofurabad Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 343,
+   "name": "Guakhora Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 344,
+   "name": "Ishwardi Junction railway station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 345,
+   "name": "Kashinathpur Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 346,
+   "name": "Muladuli Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 347,
+   "name": "Pabna Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 348,
+   "name": "Pakshi Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 349,
+   "name": "Raghobpur Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 350,
+   "name": "Rooppur Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 351,
+   "name": "Sathia Rajapur Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 352,
+   "name": "Shorotnagar Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 353,
+   "name": "Tatibondho Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 354,
+   "name": "Tebunia Railway Station",
+   "district": "Pabna",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 355,
+   "name": "Arani railway station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 356,
+   "name": "Belpukur Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 357,
+   "name": "Chobbishnagar Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 358,
+   "name": "Horiyan Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 359,
+   "name": "Kakonhat Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 360,
+   "name": "Lolitonagar Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 361,
+   "name": "Nandangachi Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 362,
+   "name": "Rajshahi Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 363,
+   "name": "Rajshahi Court Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 364,
+   "name": "Rajshahi University Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 365,
+   "name": "Sardah Road Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 366,
+   "name": "Shitlai Railway Station",
+   "district": "Rajshahi",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 367,
+   "name": "Bahirgola Railway Station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 368,
+   "name": "Saydabad Railway Station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 369,
+   "name": "Jamtoil Junction railway station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 370,
+   "name": "Kalia Horipur Railway Station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 371,
+   "name": "Lahiri Mohonpur Railway Station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 372,
+   "name": "Raipur Railway Station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 373,
+   "name": "Sadanandapur Railway Station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 374,
+   "name": "Sholop Railway Station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 375,
+   "name": "Sirajganj Bazar railway station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 376,
+   "name": "Ullapara Railway Station",
+   "district": "Sirajganj",
+   "division": "Rajshahi",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 377,
+   "name": "Bajnahar Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 378,
+   "name": "Bhabanipur Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 379,
+   "name": "Bilaichondi Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 380,
+   "name": "Birampur Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 381,
+   "name": "Biral Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 382,
+   "name": "Chirirbondor Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 383,
+   "name": "Dangapara Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 384,
+   "name": "Dinajpur Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 385,
+   "name": "Fulbari Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 386,
+   "name": "Hili Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 387,
+   "name": "Kanchon Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 388,
+   "name": "Kaugaon Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 389,
+   "name": "Kholahati Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 390,
+   "name": "Mollapara Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 391,
+   "name": "Mongolpur Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 392,
+   "name": "Monmothpur Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 393,
+   "name": "Parbatipur Junction Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 394,
+   "name": "Setabgonj Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 395,
+   "name": "Sultanpur School Railway Station",
+   "district": "Dinajpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 396,
+   "name": "Balabari Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 397,
+   "name": "Chilmari Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 398,
+   "name": "Kurigram railway station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 399,
+   "name": "Panchpir Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 400,
+   "name": "Puraton Kurigram Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 401,
+   "name": "Rajarhat Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 402,
+   "name": "Ramna Bazar Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 403,
+   "name": "Shinger Dabrihat Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 404,
+   "name": "Tograihat Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 405,
+   "name": "Ulipur Railway Station",
+   "district": "Kurigram",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 406,
+   "name": "Aditmari Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 407,
+   "name": "Alauddinnagar Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 408,
+   "name": "Baura Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 409,
+   "name": "Bhotmari Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 410,
+   "name": "Borokhata Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 411,
+   "name": "Burimari Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 412,
+   "name": "Hatibandha Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 413,
+   "name": "Kakina Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 414,
+   "name": "Lalmonirhat Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 415,
+   "name": "Mogalhat Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 416,
+   "name": "Mohendronagar Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 417,
+   "name": "Namurirhat Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 418,
+   "name": "Patgram Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 419,
+   "name": "Roishbag Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 420,
+   "name": "Shahid Borhannagar Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 421,
+   "name": "Tista Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 422,
+   "name": "Tushvandar Railway Station",
+   "district": "Lalmonirhat",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 423,
+   "name": "Chilahati Railway Station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 424,
+   "name": "Mirzaganj Railway Station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 425,
+   "name": "Domar Railway Station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 426,
+   "name": "Torunbari Railway Station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 427,
+   "name": "Nilphamari railway station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 428,
+   "name": "Nilphamari College Railway Station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 429,
+   "name": "Darowani Railway Station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 430,
+   "name": "Khoyratnagar Railway Station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 431,
+   "name": "Saidpur Railway Station",
+   "district": "Nilphamari",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 432,
+   "name": "Awliaganj Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 433,
+   "name": "Annadannagar Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 434,
+   "name": "Bodorganj Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 435,
+   "name": "Choudhurani Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 436,
+   "name": "Kaunia Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 437,
+   "name": "Mirbag Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 438,
+   "name": "Pirgacha Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 439,
+   "name": "Rangpur Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 440,
+   "name": "Shyampur Railway Station",
+   "district": "Rangpur",
+   "division": "Rangpur",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 441,
+   "name": "Loshkorpur Railway Station",
+   "district": "Habiganj",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 442,
+   "name": "Rashidpur Railway Station",
+   "district": "Habiganj",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 443,
+   "name": "Satiajuri Railway Station",
+   "district": "Habiganj",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 444,
+   "name": "Shaestagonj Railway Station",
+   "district": "Habiganj",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 445,
+   "name": "Shahzibazar Railway Station",
+   "district": "Habiganj",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 446,
+   "name": "Shutang Railway Station",
+   "district": "Habiganj",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 447,
+   "name": "Boromchal Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 448,
+   "name": "Chokapon Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 449,
+   "name": "Kulaura Junction Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": true
+  },
+  {
+   "id": 450,
+   "name": "Monu Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 451,
+   "name": "Longla Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 452,
+   "name": "Shamshernagar Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 453,
+   "name": "Shatgaon Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 454,
+   "name": "Srimangal Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 455,
+   "name": "Tilgaon Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 456,
+   "name": "Vanugach Railway Station",
+   "district": "Moulvibazar",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 457,
+   "name": "Afzalabad Railway Station",
+   "district": "Sunamganj",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 458,
+   "name": "Chhatak Bazar Railway Station",
+   "district": "Sunamganj",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 459,
+   "name": "Fenchugonj Railway Station",
+   "district": "Sylhet",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 460,
+   "name": "Khajanjigaon Railway Station",
+   "district": "Sylhet",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 461,
+   "name": "Maizgaon Railway Station",
+   "district": "Sylhet",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 462,
+   "name": "Moglabazar Railway Station",
+   "district": "Sylhet",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 463,
+   "name": "Shotpur Halt Railway Station",
+   "district": "Sylhet",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 464,
+   "name": "Sylhet Railway Station",
+   "district": "Sylhet",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 465,
+   "name": "Vatera Bazar Railway Station",
+   "district": "Sylhet",
+   "division": "Sylhet",
+   "status": "existing",
+   "junction": false
+  },
+  {
+   "id": 466,
+   "name": "Chandaikona Railway Station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 467,
+   "name": "Rayganj Railway Station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 468,
+   "name": "Chhonka Railway Station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 469,
+   "name": "Sherpur Railway Station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 470,
+   "name": "Aria Bazar Railway Station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 471,
+   "name": "Ranir Hat Railway Station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 472,
+   "name": "Magura railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 473,
+   "name": "Jhinaidah railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 474,
+   "name": "Satkhira Railway Station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 475,
+   "name": "Bag Anchra railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 476,
+   "name": "Kalaroa railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 477,
+   "name": "Bhomra railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 478,
+   "name": "Parulia railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 479,
+   "name": "Kaliganj railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 480,
+   "name": "Shymnagar railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 481,
+   "name": "Munsjiganj Forest Office railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 482,
+   "name": "Damurhuda railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 483,
+   "name": "Karpashdanga railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 484,
+   "name": "Mujibnagar railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 485,
+   "name": "Monakhali railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  },
+  {
+   "id": 486,
+   "name": "Meherpur railway station",
+   "district": null,
+   "division": null,
+   "status": "proposed",
+   "junction": false
+  }
+ ]
+}

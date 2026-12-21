@@ -88,10 +88,24 @@ export const mcpTools: McpTool[] = [
   },
   {
     name: "reference_data",
-    description: "Look up a reference dataset: airports, constituencies (300 parliament seats), universities, or fuel-prices (taka per litre).",
-    inputSchema: { type: "object", properties: { dataset: { type: "string", enum: ["airports", "constituencies", "universities", "fuel-prices"] }, q: str("Optional search text"), district: str("Constituencies: district name"), type: str("Universities: public/private; airports: large/medium/small") }, required: ["dataset"], additionalProperties: false },
-    path: (args) => `/${["airports", "constituencies", "universities", "fuel-prices"].includes(String(args.dataset)) ? String(args.dataset) : "airports"}`,
-    query: pick("q", "district", "type"),
+    description: "Look up a reference dataset: airports, constituencies (300 parliament seats), universities, fuel-prices (taka per litre), election-results (2018/2024/2026 by seat), or railway-stations.",
+    inputSchema: { type: "object", properties: { dataset: { type: "string", enum: ["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations"] }, q: str("Optional search text"), district: str("District name"), type: str("Universities: public/private; airports: large/medium/small"), election_year: int("Election results: 2018, 2024 or 2026") }, required: ["dataset"], additionalProperties: false },
+    path: (args) => `/${["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations"].includes(String(args.dataset)) ? String(args.dataset) : "airports"}`,
+    query: pick("q", "district", "type", "election_year"),
+  },
+  {
+    name: "bank_routing",
+    description: "Find a bank branch's 9-digit routing number, or the branch for a routing number. Pass routing to look one up, or q/bank_code/district to search.",
+    inputSchema: { type: "object", properties: { routing: str("9-digit routing number"), q: str("Branch or bank name"), bank_code: str("3-digit bank code"), district: str("District name") }, additionalProperties: false },
+    path: (args) => (args.routing ? `/bank-branches/${String(args.routing).replace(/\D/g, "")}` : "/bank-branches"),
+    query: (args) => (args.routing ? {} : { limit: 50, ...pick("q", "bank_code", "district")(args) }),
+  },
+  {
+    name: "dse_stock_prices",
+    description: "Latest Dhaka Stock Exchange prices. Pass code for one instrument (e.g. GP), or sort=-change_percent for top gainers.",
+    inputSchema: { type: "object", properties: { code: str("DSE trading code"), sort: str("code, ltp, -ltp, change_percent, -change_percent") }, additionalProperties: false },
+    path: (args) => (args.code ? `/stocks/${encodeURIComponent(String(args.code))}` : "/stocks"),
+    query: (args) => (args.code ? {} : pick("sort")(args)),
   },
   {
     name: "get_record",

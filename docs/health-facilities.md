@@ -26,8 +26,8 @@ duplicate registry codes before writing anything.
 The registry's documented bulk API requires credentials. The downloader uses
 the public report export, requests only directory fields, and filters out
 administrative offices and non-service organizations. The registry report does
-not specify a reuse license. Confirm permission for public redistribution
-before importing into a publicly accessible deployment. The source is always
+not specify a reuse license. The public deployment imported 27,901 records on 2026-12-21 at the
+project owner's direction; remove them if DGHS objects. The source is always
 included in API responses.
 
 ## API
