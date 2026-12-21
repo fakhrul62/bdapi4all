@@ -1,0 +1,8 @@
+name: bdapi4all
+description: Client for BDApi4All, the free Bangladesh REST API (Flutter and Dart).
+version: 1.0.0
+repository: https://github.com/fakhrul62/bdapi4all
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  http: ^1.2.0

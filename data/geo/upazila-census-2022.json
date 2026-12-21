@@ -1,0 +1,1738 @@
+{
+ "source": {
+  "name": "BBS Population and Housing Census 2022, via each upazila's Wikipedia infobox",
+  "url": "https://en.wikipedia.org/wiki/List_of_upazilas_of_Bangladesh",
+  "licence": "Facts from the census; Wikipedia CC BY-SA",
+  "checked": "In 28 of 31 fully covered districts the upazila totals equal the district census total exactly; the others contain city corporation areas that are not upazilas."
+ },
+ "upazilas": {
+  "1": {
+   "population_2022": 471927,
+   "area_km2": 238.36
+  },
+  "2": {
+   "population_2022": 456341,
+   "area_km2": 242.0
+  },
+  "3": {
+   "population_2022": 232628,
+   "area_km2": 128.9
+  },
+  "4": {
+   "population_2022": 394874,
+   "area_km2": 201.01
+  },
+  "5": {
+   "population_2022": 501815,
+   "area_km2": 271.73
+  },
+  "6": {
+   "population_2022": 406405,
+   "area_km2": 314.99
+  },
+  "7": {
+   "population_2022": 227534,
+   "area_km2": 142.78
+  },
+  "8": {
+   "population_2022": 333729,
+   "area_km2": 141.74
+  },
+  "9": {
+   "population_2022": 582950,
+   "area_km2": 340.73
+  },
+  "10": {
+   "population_2022": 427895,
+   "area_km2": 225.95
+  },
+  "11": {
+   "population_2022": 671865,
+   "area_km2": 142.72
+  },
+  "12": {
+   "population_2022": 118806,
+   "area_km2": 99.57
+  },
+  "13": {
+   "population_2022": 275715,
+   "area_km2": 166.5
+  },
+  "15": {
+   "population_2022": 203953,
+   "area_km2": 125.74
+  },
+  "16": {
+   "population_2022": 349633,
+   "area_km2": 163.76
+  },
+  "17": {
+   "population_2022": 215011,
+   "area_km2": 97.0
+  },
+  "18": {
+   "population_2022": 208232,
+   "area_km2": 139.59
+  },
+  "19": {
+   "population_2022": 634321,
+   "area_km2": 226.19
+  },
+  "20": {
+   "population_2022": 290667,
+   "area_km2": 284.9
+  },
+  "21": {
+   "population_2022": 125444,
+   "area_km2": 102.19
+  },
+  "22": {
+   "population_2022": 113317,
+   "area_km2": 95.76
+  },
+  "23": {
+   "population_2022": 276915,
+   "area_km2": 141.7
+  },
+  "24": {
+   "population_2022": 677243,
+   "area_km2": 237.34
+  },
+  "25": {
+   "population_2022": 357961,
+   "area_km2": 209.77
+  },
+  "26": {
+   "population_2022": 346774,
+   "area_km2": 311.66
+  },
+  "27": {
+   "population_2022": 364369,
+   "area_km2": 239.52
+  },
+  "28": {
+   "population_2022": 210356,
+   "area_km2": 67.59
+  },
+  "29": {
+   "population_2022": 168472,
+   "area_km2": 98.04
+  },
+  "30": {
+   "population_2022": 555839,
+   "area_km2": 353.66
+  },
+  "31": {
+   "population_2022": 335118,
+   "area_km2": 217.38
+  },
+  "32": {
+   "population_2022": 290431,
+   "area_km2": 221.17
+  },
+  "33": {
+   "population_2022": 146601,
+   "area_km2": 546.48
+  },
+  "34": {
+   "population_2022": 55410,
+   "area_km2": 258.99
+  },
+  "36": {
+   "population_2022": 106287,
+   "area_km2": 1931.25
+  },
+  "37": {
+   "population_2022": 49708,
+   "area_km2": 760.89
+  },
+  "38": {
+   "population_2022": 90408,
+   "area_km2": 388.49
+  },
+  "39": {
+   "population_2022": 27864,
+   "area_km2": 145.03
+  },
+  "42": {
+   "population_2022": 48523,
+   "area_km2": 393.67
+  },
+  "43": {
+   "population_2022": 642494,
+   "area_km2": 336.06
+  },
+  "45": {
+   "population_2022": 611106,
+   "area_km2": 238.37
+  },
+  "47": {
+   "population_2022": 355910,
+   "area_km2": 575.47
+  },
+  "48": {
+   "population_2022": 238736,
+   "area_km2": 185.25
+  },
+  "50": {
+   "population_2022": 258794,
+   "area_km2": 133.89
+  },
+  "52": {
+   "population_2022": 124833,
+   "area_km2": 134.16
+  },
+  "54": {
+   "population_2022": 254662,
+   "area_km2": 154.83
+  },
+  "55": {
+   "population_2022": 534599,
+   "area_km2": 308.77
+  },
+  "56": {
+   "population_2022": 226721,
+   "area_km2": 129.32
+  },
+  "57": {
+   "population_2022": 360367,
+   "area_km2": 189.9
+  },
+  "58": {
+   "population_2022": 295821,
+   "area_km2": 260.29
+  },
+  "60": {
+   "population_2022": 814847,
+   "area_km2": 480.35
+  },
+  "61": {
+   "population_2022": 217293,
+   "area_km2": 314.86
+  },
+  "62": {
+   "population_2022": 313659,
+   "area_km2": 195.98
+  },
+  "63": {
+   "population_2022": 278924,
+   "area_km2": 279.89
+  },
+  "64": {
+   "population_2022": 313225,
+   "area_km2": 169.31
+  },
+  "65": {
+   "population_2022": 392904,
+   "area_km2": 361.54
+  },
+  "66": {
+   "population_2022": 457396,
+   "area_km2": 483.97
+  },
+  "67": {
+   "population_2022": 472794,
+   "area_km2": 482.88
+  },
+  "68": {
+   "population_2022": 397679,
+   "area_km2": 156.34
+  },
+  "69": {
+   "population_2022": 327564,
+   "area_km2": 762.42
+  },
+  "70": {
+   "population_2022": 537593,
+   "area_km2": 376.9
+  },
+  "71": {
+   "population_2022": 258688,
+   "area_km2": 126.46
+  },
+  "72": {
+   "population_2022": 319482,
+   "area_km2": 164.13
+  },
+  "73": {
+   "population_2022": 252242,
+   "area_km2": 201.99
+  },
+  "74": {
+   "population_2022": 454062,
+   "area_km2": 280.99
+  },
+  "76": {
+   "population_2022": 498182,
+   "area_km2": 246.32
+  },
+  "77": {
+   "population_2022": 642089,
+   "area_km2": 773.13
+  },
+  "78": {
+   "population_2022": 396358,
+   "area_km2": 246.58
+  },
+  "81": {
+   "population_2022": 571280,
+   "area_km2": 503.83
+  },
+  "82": {
+   "population_2022": 143622,
+   "area_km2": 215.79
+  },
+  "84": {
+   "population_2022": 385510,
+   "area_km2": 362.18
+  },
+  "85": {
+   "population_2022": 214357,
+   "area_km2": 139.61
+  },
+  "86": {
+   "population_2022": 344545,
+   "area_km2": 391.71
+  },
+  "87": {
+   "population_2022": 333865,
+   "area_km2": 388.66
+  },
+  "88": {
+   "population_2022": 136141,
+   "area_km2": 297.91
+  },
+  "89": {
+   "population_2022": 115440,
+   "area_km2": 694.11
+  },
+  "94": {
+   "population_2022": 60741,
+   "area_km2": 199.83
+  },
+  "95": {
+   "population_2022": 126609,
+   "area_km2": 404.75
+  },
+  "96": {
+   "population_2022": 53258,
+   "area_km2": 243.46
+  },
+  "97": {
+   "population_2022": 111096,
+   "area_km2": 501.98
+  },
+  "98": {
+   "population_2022": 63800,
+   "area_km2": 885.77
+  },
+  "99": {
+   "population_2022": 76477,
+   "area_km2": 463.6
+  },
+  "100": {
+   "population_2022": 27721,
+   "area_km2": 442.88
+  },
+  "101": {
+   "population_2022": 139689,
+   "area_km2": 671.83
+  },
+  "102": {
+   "population_2022": 32533,
+   "area_km2": 492.09
+  },
+  "103": {
+   "population_2022": 29790,
+   "area_km2": 1020.82
+  },
+  "104": {
+   "population_2022": 401172,
+   "area_km2": 158.87
+  },
+  "105": {
+   "population_2022": 138061,
+   "area_km2": 210.39
+  },
+  "107": {
+   "population_2022": 281442,
+   "area_km2": 328.79
+  },
+  "109": {
+   "population_2022": 601633,
+   "area_km2": 324.15
+  },
+  "110": {
+   "population_2022": 631928,
+   "area_km2": 320.15
+  },
+  "111": {
+   "population_2022": 211853,
+   "area_km2": 300.07
+  },
+  "113": {
+   "population_2022": 305576,
+   "area_km2": 338.65
+  },
+  "115": {
+   "population_2022": 136576,
+   "area_km2": 138.36
+  },
+  "116": {
+   "population_2022": 711588,
+   "area_km2": 439.3
+  },
+  "117": {
+   "population_2022": 301494,
+   "area_km2": 243.43
+  },
+  "118": {
+   "population_2022": 178582,
+   "area_km2": 186.15
+  },
+  "119": {
+   "population_2022": 334240,
+   "area_km2": 310.1
+  },
+  "120": {
+   "population_2022": 410767,
+   "area_km2": 331.55
+  },
+  "121": {
+   "population_2022": 140399,
+   "area_km2": 137.67
+  },
+  "122": {
+   "population_2022": 234585,
+   "area_km2": 240.42
+  },
+  "123": {
+   "population_2022": 657790,
+   "area_km2": 176.58
+  },
+  "125": {
+   "population_2022": 333676,
+   "area_km2": 221.69
+  },
+  "126": {
+   "population_2022": 195075,
+   "area_km2": 162.44
+  },
+  "127": {
+   "population_2022": 206797,
+   "area_km2": 168.83
+  },
+  "129": {
+   "population_2022": 193463,
+   "area_km2": 156.75
+  },
+  "131": {
+   "population_2022": 344902,
+   "area_km2": 239.61
+  },
+  "132": {
+   "population_2022": 383539,
+   "area_km2": 295.93
+  },
+  "134": {
+   "population_2022": 368889,
+   "area_km2": 340.03
+  },
+  "137": {
+   "population_2022": 224845,
+   "area_km2": 164.5
+  },
+  "138": {
+   "population_2022": 224143,
+   "area_km2": 192.63
+  },
+  "139": {
+   "population_2022": 195888,
+   "area_km2": 185.16
+  },
+  "140": {
+   "population_2022": 376386,
+   "area_km2": 475.26
+  },
+  "141": {
+   "population_2022": 212983,
+   "area_km2": 295.4
+  },
+  "142": {
+   "population_2022": 373945,
+   "area_km2": 366.26
+  },
+  "143": {
+   "population_2022": 352967,
+   "area_km2": 226.73
+  },
+  "144": {
+   "population_2022": 381316,
+   "area_km2": 528.47
+  },
+  "145": {
+   "population_2022": 308923,
+   "area_km2": 299.6
+  },
+  "146": {
+   "population_2022": 140699,
+   "area_km2": 139.85
+  },
+  "147": {
+   "population_2022": 306357,
+   "area_km2": 327.92
+  },
+  "148": {
+   "population_2022": 234342,
+   "area_km2": 203.2
+  },
+  "149": {
+   "population_2022": 135318,
+   "area_km2": 174.39
+  },
+  "150": {
+   "population_2022": 144693,
+   "area_km2": 154.94
+  },
+  "151": {
+   "population_2022": 146055,
+   "area_km2": 166.29
+  },
+  "152": {
+   "population_2022": 110866,
+   "area_km2": 142.61
+  },
+  "153": {
+   "population_2022": 239612,
+   "area_km2": 311.77
+  },
+  "154": {
+   "population_2022": 315205,
+   "area_km2": 236.79
+  },
+  "155": {
+   "population_2022": 583475,
+   "area_km2": 451.8
+  },
+  "156": {
+   "population_2022": 304184,
+   "area_km2": 318.13
+  },
+  "157": {
+   "population_2022": 167678,
+   "area_km2": 283.67
+  },
+  "158": {
+   "population_2022": 113314,
+   "area_km2": 123.53
+  },
+  "160": {
+   "population_2022": 308666,
+   "area_km2": 397.66
+  },
+  "162": {
+   "population_2022": 250729,
+   "area_km2": 382.38
+  },
+  "163": {
+   "population_2022": 194181,
+   "area_km2": 300.79
+  },
+  "164": {
+   "population_2022": 270452,
+   "area_km2": 449.09
+  },
+  "165": {
+   "population_2022": 380588,
+   "area_km2": 375.93
+  },
+  "166": {
+   "population_2022": 201459,
+   "area_km2": 284.4
+  },
+  "167": {
+   "population_2022": 192226,
+   "area_km2": 258.32
+  },
+  "168": {
+   "population_2022": 447903,
+   "area_km2": 275.72
+  },
+  "169": {
+   "population_2022": 147021,
+   "area_km2": 252.83
+  },
+  "170": {
+   "population_2022": 184817,
+   "area_km2": 244.48
+  },
+  "171": {
+   "population_2022": 454541,
+   "area_km2": 444.2
+  },
+  "172": {
+   "population_2022": 290143,
+   "area_km2": 247.21
+  },
+  "173": {
+   "population_2022": 238106,
+   "area_km2": 308.29
+  },
+  "175": {
+   "population_2022": 331137,
+   "area_km2": 307.96
+  },
+  "176": {
+   "population_2022": 280932,
+   "area_km2": 259.3
+  },
+  "177": {
+   "population_2022": 844374,
+   "area_km2": 435.22
+  },
+  "178": {
+   "population_2022": 387631,
+   "area_km2": 336.28
+  },
+  "179": {
+   "population_2022": 281758,
+   "area_km2": 374.81
+  },
+  "180": {
+   "population_2022": 133014,
+   "area_km2": 173.21
+  },
+  "181": {
+   "population_2022": 261270,
+   "area_km2": 231.42
+  },
+  "182": {
+   "population_2022": 522964,
+   "area_km2": 398.57
+  },
+  "183": {
+   "population_2022": 365970,
+   "area_km2": 1968.23
+  },
+  "184": {
+   "population_2022": 326111,
+   "area_km2": 337.24
+  },
+  "186": {
+   "population_2022": 105752,
+   "area_km2": 112.68
+  },
+  "187": {
+   "population_2022": 276903,
+   "area_km2": 261.42
+  },
+  "188": {
+   "population_2022": 322701,
+   "area_km2": 341.98
+  },
+  "189": {
+   "population_2022": 297068,
+   "area_km2": 381.75
+  },
+  "191": {
+   "population_2022": 243166,
+   "area_km2": 301.32
+  },
+  "192": {
+   "population_2022": 350528,
+   "area_km2": 298.27
+  },
+  "193": {
+   "population_2022": 368189,
+   "area_km2": 364.66
+  },
+  "194": {
+   "population_2022": 317552,
+   "area_km2": 311.92
+  },
+  "195": {
+   "population_2022": 197785,
+   "area_km2": 199.25
+  },
+  "196": {
+   "population_2022": 560963,
+   "area_km2": 318.22
+  },
+  "197": {
+   "population_2022": 373752,
+   "area_km2": 258.18
+  },
+  "198": {
+   "population_2022": 143832,
+   "area_km2": 104.85
+  },
+  "199": {
+   "population_2022": 363106,
+   "area_km2": 305.06
+  },
+  "201": {
+   "population_2022": 225058,
+   "area_km2": 153.71
+  },
+  "202": {
+   "population_2022": 179666,
+   "area_km2": 228.65
+  },
+  "204": {
+   "population_2022": 426396,
+   "area_km2": 401.58
+  },
+  "205": {
+   "population_2022": 242808,
+   "area_km2": 233.7
+  },
+  "209": {
+   "population_2022": 206748,
+   "area_km2": 120.15
+  },
+  "210": {
+   "population_2022": 128925,
+   "area_km2": 189.49
+  },
+  "211": {
+   "population_2022": 343899,
+   "area_km2": 454.23
+  },
+  "214": {
+   "population_2022": 220092,
+   "area_km2": 1775.4
+  },
+  "215": {
+   "population_2022": 159019,
+   "area_km2": 160.68
+  },
+  "216": {
+   "population_2022": 288673,
+   "area_km2": 272.73
+  },
+  "217": {
+   "population_2022": 144615,
+   "area_km2": 187.88
+  },
+  "218": {
+   "population_2022": 120920,
+   "area_km2": 756.6
+  },
+  "219": {
+   "population_2022": 176058,
+   "area_km2": 335.45
+  },
+  "220": {
+   "population_2022": 304865,
+   "area_km2": 460.9
+  },
+  "222": {
+   "population_2022": 158470,
+   "area_km2": 1461.2
+  },
+  "223": {
+   "population_2022": 153033,
+   "area_km2": 191.99
+  },
+  "224": {
+   "population_2022": 543906,
+   "area_km2": 470.11
+  },
+  "225": {
+   "population_2022": 406744,
+   "area_km2": 373.43
+  },
+  "226": {
+   "population_2022": 218857,
+   "area_km2": 227.54
+  },
+  "228": {
+   "population_2022": 156545,
+   "area_km2": 165.63
+  },
+  "229": {
+   "population_2022": 371293,
+   "area_km2": 417.85
+  },
+  "231": {
+   "population_2022": 111663,
+   "area_km2": 152.08
+  },
+  "232": {
+   "population_2022": 186892,
+   "area_km2": 231.42
+  },
+  "233": {
+   "population_2022": 144681,
+   "area_km2": 164.59
+  },
+  "234": {
+   "population_2022": 327498,
+   "area_km2": 487.1
+  },
+  "235": {
+   "population_2022": 354816,
+   "area_km2": 362.46
+  },
+  "236": {
+   "population_2022": 81839,
+   "area_km2": 92.41
+  },
+  "237": {
+   "population_2022": 130402,
+   "area_km2": 351.87
+  },
+  "238": {
+   "population_2022": 286993,
+   "area_km2": 491.89
+  },
+  "239": {
+   "population_2022": 127111,
+   "area_km2": 167.18
+  },
+  "240": {
+   "population_2022": 300218,
+   "area_km2": 924.68
+  },
+  "241": {
+   "population_2022": 118377,
+   "area_km2": 343.69
+  },
+  "242": {
+   "population_2022": 181707,
+   "area_km2": 166.81
+  },
+  "243": {
+   "population_2022": 187991,
+   "area_km2": 228.69
+  },
+  "245": {
+   "population_2022": 85454,
+   "area_km2": 94.59
+  },
+  "246": {
+   "population_2022": 163654,
+   "area_km2": 163.56
+  },
+  "247": {
+   "population_2022": 277627,
+   "area_km2": 344.23
+  },
+  "248": {
+   "population_2022": 230976,
+   "area_km2": 200.33
+  },
+  "249": {
+   "population_2022": 237211,
+   "area_km2": 324.4
+  },
+  "250": {
+   "population_2022": 356022,
+   "area_km2": 411.36
+  },
+  "251": {
+   "population_2022": 154558,
+   "area_km2": 164.88
+  },
+  "252": {
+   "population_2022": 254506,
+   "area_km2": 248.35
+  },
+  "253": {
+   "population_2022": 169876,
+   "area_km2": 134.32
+  },
+  "254": {
+   "population_2022": 205878,
+   "area_km2": 144.18
+  },
+  "255": {
+   "population_2022": 156423,
+   "area_km2": 161.82
+  },
+  "256": {
+   "population_2022": 283890,
+   "area_km2": 435.79
+  },
+  "257": {
+   "population_2022": 181929,
+   "area_km2": 261.02
+  },
+  "258": {
+   "population_2022": 150669,
+   "area_km2": 515.36
+  },
+  "259": {
+   "population_2022": 444838,
+   "area_km2": 413.16
+  },
+  "263": {
+   "population_2022": 89745,
+   "area_km2": 373.18
+  },
+  "264": {
+   "population_2022": 134176,
+   "area_km2": 512.91
+  },
+  "265": {
+   "population_2022": 297692,
+   "area_km2": 396.24
+  },
+  "266": {
+   "population_2022": 214446,
+   "area_km2": 386.92
+  },
+  "267": {
+   "population_2022": 294375,
+   "area_km2": 454.38
+  },
+  "268": {
+   "population_2022": 125472,
+   "area_km2": 167.75
+  },
+  "269": {
+   "population_2022": 78942,
+   "area_km2": 101.05
+  },
+  "271": {
+   "population_2022": 119403,
+   "area_km2": 333.83
+  },
+  "272": {
+   "population_2022": 123352,
+   "area_km2": 151.21
+  },
+  "273": {
+   "population_2022": 260603,
+   "area_km2": 253.24
+  },
+  "274": {
+   "population_2022": 237213,
+   "area_km2": 213.16
+  },
+  "276": {
+   "population_2022": 114293,
+   "area_km2": 114.09
+  },
+  "277": {
+   "population_2022": 331358,
+   "area_km2": 278.33
+  },
+  "278": {
+   "population_2022": 355979,
+   "area_km2": 481.12
+  },
+  "279": {
+   "population_2022": 200128,
+   "area_km2": 258.69
+  },
+  "280": {
+   "population_2022": 317578,
+   "area_km2": 391.79
+  },
+  "281": {
+   "population_2022": 936237,
+   "area_km2": 301.8
+  },
+  "282": {
+   "population_2022": 267317,
+   "area_km2": 265.68
+  },
+  "284": {
+   "population_2022": 216412,
+   "area_km2": 224.54
+  },
+  "285": {
+   "population_2022": 282452,
+   "area_km2": 448.86
+  },
+  "286": {
+   "population_2022": 290108,
+   "area_km2": 485.26
+  },
+  "287": {
+   "population_2022": 397746,
+   "area_km2": 545.73
+  },
+  "288": {
+   "population_2022": 377962,
+   "area_km2": 344.32
+  },
+  "289": {
+   "population_2022": 250806,
+   "area_km2": 338.15
+  },
+  "290": {
+   "population_2022": 361801,
+   "area_km2": 450.73
+  },
+  "291": {
+   "population_2022": 162572,
+   "area_km2": 186.3
+  },
+  "292": {
+   "population_2022": 367385,
+   "area_km2": 439.61
+  },
+  "293": {
+   "population_2022": 219377,
+   "area_km2": 250.65
+  },
+  "294": {
+   "population_2022": 126324,
+   "area_km2": 223.98
+  },
+  "295": {
+   "population_2022": 356425,
+   "area_km2": 482.26
+  },
+  "296": {
+   "population_2022": 158717,
+   "area_km2": 196.54
+  },
+  "297": {
+   "population_2022": 342289,
+   "area_km2": 495.5
+  },
+  "298": {
+   "population_2022": 306718,
+   "area_km2": 214.22
+  },
+  "299": {
+   "population_2022": 384243,
+   "area_km2": 294.26
+  },
+  "300": {
+   "population_2022": 318099,
+   "area_km2": 290.71
+  },
+  "303": {
+   "population_2022": 445797,
+   "area_km2": 434.76
+  },
+  "304": {
+   "population_2022": 264198,
+   "area_km2": 368.11
+  },
+  "305": {
+   "population_2022": 260513,
+   "area_km2": 263.35
+  },
+  "306": {
+   "population_2022": 224853,
+   "area_km2": 315.33
+  },
+  "307": {
+   "population_2022": 133250,
+   "area_km2": 310.0
+  },
+  "308": {
+   "population_2022": 185866,
+   "area_km2": 309.38
+  },
+  "309": {
+   "population_2022": 117630,
+   "area_km2": 256.03
+  },
+  "310": {
+   "population_2022": 253705,
+   "area_km2": 420.93
+  },
+  "311": {
+   "population_2022": 213602,
+   "area_km2": 117.9
+  },
+  "312": {
+   "population_2022": 298609,
+   "area_km2": 193.87
+  },
+  "313": {
+   "population_2022": 852330,
+   "area_km2": 213.43
+  },
+  "314": {
+   "population_2022": 249156,
+   "area_km2": 94.43
+  },
+  "315": {
+   "population_2022": 610602,
+   "area_km2": 312.76
+  },
+  "316": {
+   "population_2022": 360153,
+   "area_km2": 217.71
+  },
+  "318": {
+   "population_2022": 694608,
+   "area_km2": 314.13
+  },
+  "319": {
+   "population_2022": 379107,
+   "area_km2": 356.98
+  },
+  "320": {
+   "population_2022": 3023516,
+   "area_km2": 457.67
+  },
+  "322": {
+   "population_2022": 239590,
+   "area_km2": 175.09
+  },
+  "323": {
+   "population_2022": 260240,
+   "area_km2": 203.58
+  },
+  "324": {
+   "population_2022": 217771,
+   "area_km2": 246.21
+  },
+  "325": {
+   "population_2022": 175016,
+   "area_km2": 196.72
+  },
+  "326": {
+   "population_2022": 278306,
+   "area_km2": 261.9
+  },
+  "327": {
+   "population_2022": 123639,
+   "area_km2": 90.54
+  },
+  "328": {
+   "population_2022": 467547,
+   "area_km2": 181.07
+  },
+  "329": {
+   "population_2022": 414019,
+   "area_km2": 54.39
+  },
+  "330": {
+   "population_2022": 1770734,
+   "area_km2": 100.74
+  },
+  "331": {
+   "population_2022": 704869,
+   "area_km2": 176.48
+  },
+  "332": {
+   "population_2022": 551841,
+   "area_km2": 171.67
+  },
+  "333": {
+   "population_2022": 188936,
+   "area_km2": 157.77
+  },
+  "334": {
+   "population_2022": 217327,
+   "area_km2": 225.0
+  },
+  "335": {
+   "population_2022": 218745,
+   "area_km2": 184.54
+  },
+  "336": {
+   "population_2022": 448742,
+   "area_km2": 451.3
+  },
+  "337": {
+   "population_2022": 270333,
+   "area_km2": 193.37
+  },
+  "338": {
+   "population_2022": 337393,
+   "area_km2": 366.92
+  },
+  "339": {
+   "population_2022": 474658,
+   "area_km2": 373.88
+  },
+  "340": {
+   "population_2022": 319296,
+   "area_km2": 262.7
+  },
+  "341": {
+   "population_2022": 322345,
+   "area_km2": 435.19
+  },
+  "342": {
+   "population_2022": 601227,
+   "area_km2": 334.26
+  },
+  "343": {
+   "population_2022": 449477,
+   "area_km2": 295.6
+  },
+  "344": {
+   "population_2022": 189129,
+   "area_km2": 133.75
+  },
+  "345": {
+   "population_2022": 168840,
+   "area_km2": 401.93
+  },
+  "346": {
+   "population_2022": 351466,
+   "area_km2": 219.21
+  },
+  "347": {
+   "population_2022": 362681,
+   "area_km2": 139.32
+  },
+  "348": {
+   "population_2022": 170085,
+   "area_km2": 141.43
+  },
+  "349": {
+   "population_2022": 201897,
+   "area_km2": 121.29
+  },
+  "351": {
+   "population_2022": 202477,
+   "area_km2": 104.01
+  },
+  "352": {
+   "population_2022": 506873,
+   "area_km2": 193.72
+  },
+  "354": {
+   "population_2022": 269756,
+   "area_km2": 193.76
+  },
+  "355": {
+   "population_2022": 151238,
+   "area_km2": 355.53
+  },
+  "357": {
+   "population_2022": 145887,
+   "area_km2": 214.39
+  },
+  "358": {
+   "population_2022": 155469,
+   "area_km2": 245.42
+  },
+  "359": {
+   "population_2022": 193206,
+   "area_km2": 140.12
+  },
+  "360": {
+   "population_2022": 363829,
+   "area_km2": 214.81
+  },
+  "365": {
+   "population_2022": 2311796,
+   "area_km2": 280.11
+  },
+  "366": {
+   "population_2022": 517135,
+   "area_km2": 307.41
+  },
+  "367": {
+   "population_2022": 1011063,
+   "area_km2": 166.87
+  },
+  "369": {
+   "population_2022": 250114,
+   "area_km2": 161.49
+  },
+  "370": {
+   "population_2022": 436018,
+   "area_km2": 218.07
+  },
+  "371": {
+   "population_2022": 293905,
+   "area_km2": 203.0
+  },
+  "372": {
+   "population_2022": 316473,
+   "area_km2": 180.19
+  },
+  "375": {
+   "population_2022": 215959,
+   "area_km2": 140.91
+  },
+  "376": {
+   "population_2022": 384534,
+   "area_km2": 322.34
+  },
+  "377": {
+   "population_2022": 128796,
+   "area_km2": 149.03
+  },
+  "379": {
+   "population_2022": 230031,
+   "area_km2": 229.0
+  },
+  "380": {
+   "population_2022": 172347,
+   "area_km2": 168.81
+  },
+  "381": {
+   "population_2022": 396772,
+   "area_km2": 283.14
+  },
+  "382": {
+   "population_2022": 357437,
+   "area_km2": 332.9
+  },
+  "383": {
+   "population_2022": 218330,
+   "area_km2": 204.28
+  },
+  "384": {
+   "population_2022": 245316,
+   "area_km2": 229.27
+  },
+  "385": {
+   "population_2022": 401160,
+   "area_km2": 389.61
+  },
+  "386": {
+   "population_2022": 228161,
+   "area_km2": 286.31
+  },
+  "387": {
+   "population_2022": 114482,
+   "area_km2": 128.53
+  },
+  "388": {
+   "population_2022": 243726,
+   "area_km2": 355.9
+  },
+  "389": {
+   "population_2022": 307528,
+   "area_km2": 308.36
+  },
+  "390": {
+   "population_2022": 567657,
+   "area_km2": 412.86
+  },
+  "391": {
+   "population_2022": 119631,
+   "area_km2": 127.87
+  },
+  "392": {
+   "population_2022": 268150,
+   "area_km2": 271.73
+  },
+  "393": {
+   "population_2022": 201511,
+   "area_km2": 261.29
+  },
+  "394": {
+   "population_2022": 222938,
+   "area_km2": 192.2
+  },
+  "395": {
+   "population_2022": 293857,
+   "area_km2": 215.3
+  },
+  "396": {
+   "population_2022": 70923,
+   "area_km2": 154.65
+  },
+  "397": {
+   "population_2022": 231997,
+   "area_km2": 230.73
+  },
+  "398": {
+   "population_2022": 186215,
+   "area_km2": 186.2
+  },
+  "399": {
+   "population_2022": 335366,
+   "area_km2": 347.08
+  },
+  "400": {
+   "population_2022": 267466,
+   "area_km2": 309.04
+  },
+  "401": {
+   "population_2022": 275282,
+   "area_km2": 349.47
+  },
+  "402": {
+   "population_2022": 141549,
+   "area_km2": 209.92
+  },
+  "403": {
+   "population_2022": 160180,
+   "area_km2": 189.12
+  },
+  "405": {
+   "population_2022": 356152,
+   "area_km2": 413.11
+  },
+  "406": {
+   "population_2022": 131413,
+   "area_km2": 148.67
+  },
+  "407": {
+   "population_2022": 184144,
+   "area_km2": 212.88
+  },
+  "408": {
+   "population_2022": 400648,
+   "area_km2": 395.04
+  },
+  "409": {
+   "population_2022": 171718,
+   "area_km2": 224.79
+  },
+  "411": {
+   "population_2022": 194569,
+   "area_km2": 228.49
+  },
+  "412": {
+   "population_2022": 549184,
+   "area_km2": 354.73
+  },
+  "413": {
+   "population_2022": 95972,
+   "area_km2": 99.92
+  },
+  "414": {
+   "population_2022": 197402,
+   "area_km2": 179.72
+  },
+  "415": {
+   "population_2022": 281554,
+   "area_km2": 353.98
+  },
+  "416": {
+   "population_2022": 323880,
+   "area_km2": 312.69
+  },
+  "417": {
+   "population_2022": 373470,
+   "area_km2": 263.83
+  },
+  "419": {
+   "population_2022": 264107,
+   "area_km2": 288.42
+  },
+  "420": {
+   "population_2022": 262576,
+   "area_km2": 246.85
+  },
+  "421": {
+   "population_2022": 251229,
+   "area_km2": 195.03
+  },
+  "423": {
+   "population_2022": 282630,
+   "area_km2": 216.36
+  },
+  "424": {
+   "population_2022": 316846,
+   "area_km2": 326.74
+  },
+  "425": {
+   "population_2022": 386801,
+   "area_km2": 303.51
+  },
+  "427": {
+   "population_2022": 523966,
+   "area_km2": 373.3
+  },
+  "428": {
+   "population_2022": 313628,
+   "area_km2": 230.12
+  },
+  "429": {
+   "population_2022": 499196,
+   "area_km2": 324.05
+  },
+  "430": {
+   "population_2022": 267438,
+   "area_km2": 185.24
+  },
+  "431": {
+   "population_2022": 289628,
+   "area_km2": 231.02
+  },
+  "432": {
+   "population_2022": 543144,
+   "area_km2": 460.42
+  },
+  "433": {
+   "population_2022": 482537,
+   "area_km2": 369.85
+  },
+  "435": {
+   "population_2022": 656792,
+   "area_km2": 654.95
+  },
+  "437": {
+   "population_2022": 244078,
+   "area_km2": 287.59
+  },
+  "438": {
+   "population_2022": 159516,
+   "area_km2": 201.07
+  },
+  "439": {
+   "population_2022": 208350,
+   "area_km2": 284.13
+  },
+  "440": {
+   "population_2022": 178675,
+   "area_km2": 137.9
+  },
+  "441": {
+   "population_2022": 286730,
+   "area_km2": 269.67
+  },
+  "444": {
+   "population_2022": 538723,
+   "area_km2": 515.62
+  },
+  "446": {
+   "population_2022": 239689,
+   "area_km2": 147.65
+  },
+  "447": {
+   "population_2022": 326622,
+   "area_km2": 266.85
+  },
+  "448": {
+   "population_2022": 361408,
+   "area_km2": 276.43
+  },
+  "449": {
+   "population_2022": 444699,
+   "area_km2": 417.56
+  },
+  "450": {
+   "population_2022": 255548,
+   "area_km2": 236.26
+  },
+  "452": {
+   "population_2022": 203060,
+   "area_km2": 166.64
+  },
+  "453": {
+   "population_2022": 440152,
+   "area_km2": 458.48
+  },
+  "454": {
+   "population_2022": 131715,
+   "area_km2": 224.96
+  },
+  "455": {
+   "population_2022": 227513,
+   "area_km2": 197.03
+  },
+  "457": {
+   "population_2022": 563865,
+   "area_km2": 372.89
+  },
+  "458": {
+   "population_2022": 271933,
+   "area_km2": 327.6
+  },
+  "461": {
+   "population_2022": 178148,
+   "area_km2": 242.07
+  },
+  "462": {
+   "population_2022": 495917,
+   "area_km2": 398.7
+  },
+  "463": {
+   "population_2022": 491483,
+   "area_km2": 338.45
+  },
+  "464": {
+   "population_2022": 583981,
+   "area_km2": 444.05
+  },
+  "465": {
+   "population_2022": 460389,
+   "area_km2": 314.7
+  },
+  "466": {
+   "population_2022": 998422,
+   "area_km2": 380.72
+  },
+  "467": {
+   "population_2022": 217467,
+   "area_km2": 252.23
+  },
+  "468": {
+   "population_2022": 351001,
+   "area_km2": 319.01
+  },
+  "469": {
+   "population_2022": 316539,
+   "area_km2": 357.61
+  },
+  "470": {
+   "population_2022": 357353,
+   "area_km2": 276.74
+  },
+  "471": {
+   "population_2022": 275000,
+   "area_km2": 166.66
+  },
+  "473": {
+   "population_2022": 421279,
+   "area_km2": 326.37
+  },
+  "474": {
+   "population_2022": 337308,
+   "area_km2": 313.68
+  },
+  "475": {
+   "population_2022": 668243,
+   "area_km2": 508.8
+  },
+  "476": {
+   "population_2022": 354521,
+   "area_km2": 258.32
+  },
+  "477": {
+   "population_2022": 319758,
+   "area_km2": 353.31
+  },
+  "479": {
+   "population_2022": 343194,
+   "area_km2": 263.5
+  },
+  "480": {
+   "population_2022": 285999,
+   "area_km2": 225.39
+  },
+  "482": {
+   "population_2022": 182211,
+   "area_km2": 221.5
+  },
+  "484": {
+   "population_2022": 316976,
+   "area_km2": 303.6
+  },
+  "485": {
+   "population_2022": 144831,
+   "area_km2": 195.0
+  },
+  "486": {
+   "population_2022": 149878,
+   "area_km2": 225.85
+  },
+  "487": {
+   "population_2022": 96345,
+   "area_km2": 297.64
+  },
+  "488": {
+   "population_2022": 271348,
+   "area_km2": 377.41
+  },
+  "490": {
+   "population_2022": 332398,
+   "area_km2": 308.03
+  },
+  "491": {
+   "population_2022": 421964,
+   "area_km2": 340.35
+  },
+  "492": {
+   "population_2022": 149566,
+   "area_km2": 119.66
+  },
+  "493": {
+   "population_2022": 96237,
+   "area_km2": 221.0
+  },
+  "494": {
+   "population_2022": 75172,
+   "area_km2": 76.08
+  },
+  "35": {
+   "population_2022": 66313,
+   "area_km2": 339.28
+  },
+  "44": {
+   "population_2022": 301310,
+   "area_km2": 380.95
+  },
+  "53": {
+   "population_2022": 405497,
+   "area_km2": 235.81
+  },
+  "75": {
+   "population_2022": 328220,
+   "area_km2": 258.87
+  },
+  "133": {
+   "population_2022": 400456,
+   "area_km2": 314.92
+  },
+  "135": {
+   "population_2022": 197713,
+   "area_km2": 197.89
+  },
+  "185": {
+   "population_2022": 305495,
+   "area_km2": 333.78
+  },
+  "190": {
+   "population_2022": 248437,
+   "area_km2": 284.91
+  },
+  "200": {
+   "population_2022": 482981,
+   "area_km2": 468.76
+  },
+  "203": {
+   "population_2022": 184245,
+   "area_km2": 175.15
+  },
+  "221": {
+   "population_2022": 107423,
+   "area_km2": 131.62
+  },
+  "227": {
+   "population_2022": 308504,
+   "area_km2": 310.19
+  },
+  "244": {
+   "population_2022": 70786,
+   "area_km2": 79.56
+  },
+  "275": {
+   "population_2022": 192350,
+   "area_km2": 296.75
+  },
+  "317": {
+   "population_2022": 310956,
+   "area_km2": 214.63
+  },
+  "321": {
+   "population_2022": 855263,
+   "area_km2": 462.94
+  },
+  "368": {
+   "population_2022": 348807,
+   "area_km2": 244.8
+  },
+  "404": {
+   "population_2022": 254036,
+   "area_km2": 314.68
+  },
+  "418": {
+   "population_2022": 277024,
+   "area_km2": 253.24
+  },
+  "436": {
+   "population_2022": 265159,
+   "area_km2": 353.99
+  },
+  "451": {
+   "population_2022": 186682,
+   "area_km2": 156.61
+  },
+  "483": {
+   "population_2022": 242457,
+   "area_km2": 293.42
+  }
+ }
+}

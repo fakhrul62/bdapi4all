@@ -10,7 +10,55 @@ const sources = [
     name: "Health facilities",
     source: "DGHS Facility Registry public report",
     cadence: "Manual snapshot import; source checked time is returned with each record.",
-    note: "Directory fields only; contact details are excluded. Imports remain unverified. The registry report does not state a reuse license, so confirm permission before public redistribution.",
+    note: "27,901 directory records; contact details are excluded and records remain unverified. The registry report does not state a reuse licence; records will be removed if DGHS objects.",
+  },
+  {
+    name: "Census 2022",
+    source: "BBS Population and Housing Census 2022 (division, district and upazila tables)",
+    cadence: "Static until the next census.",
+    note: "Division and district figures reconcile with each other; upazila figures add up to the district total in 28 of 31 fully covered districts (the rest contain city corporations).",
+  },
+  {
+    name: "Boundaries and reverse geocoding",
+    source: "geoBoundaries: BBS and OCHA ROAP (CC BY 3.0 IGO); divisions CC0",
+    cadence: "Static; updated when new boundaries are published.",
+    note: "Simplified GeoJSON for divisions, districts and upazilas, keyed to API ids.",
+  },
+  {
+    name: "Official river list",
+    source: "Ministry of Water Resources, 14 April 2025 (1,415 rivers)",
+    cadence: "Re-imported when the ministry publishes a revision.",
+    note: "Decoded exactly from the PDF's embedded font glyphs (no OCR); every division and district validated.",
+  },
+  {
+    name: "Commodity prices",
+    source: "Department of Agricultural Marketing weekly Dhaka retail price report",
+    cadence: "Imported every Wednesday by GitHub Actions.",
+    note: "33 items with week, month and year comparisons; each row's percentage changes are checked against its prices.",
+  },
+  {
+    name: "Banks and routing numbers",
+    source: "Bangladesh Bank BEFTN routing list (2021 snapshot, Apache-2.0 compilation)",
+    cadence: "Static snapshot.",
+    note: "10,032 branches of 59 banks. Confirm routing numbers with the bank before a transfer.",
+  },
+  {
+    name: "Stock prices",
+    source: "Dhaka Stock Exchange latest share price page",
+    cadence: "Read at most every 15 minutes.",
+    note: "About 385 instruments. Not investment advice.",
+  },
+  {
+    name: "Transport, civic and education lists",
+    source: "OurAirports (public domain), GeoNames post offices (CC BY 4.0), Wikipedia (CC BY-SA: constituencies, election results, universities, railway stations), clockplot (MIT: train timetable)",
+    cadence: "Refreshed when sources change.",
+    note: "Each response's meta carries its source and licence.",
+  },
+  {
+    name: "Weather, air quality and fuel",
+    source: "Open-Meteo (CC BY 4.0); Energy and Mineral Resources Division notices",
+    cadence: "Weather every 30 minutes; fuel prices monthly.",
+    note: "Weather and air quality are model output, not BMD or DoE readings.",
   },
   {
     name: "Prayer times",
@@ -63,11 +111,29 @@ const transparency = [
   },
 ];
 
-export const metadata = { title: "Data Sources" };
+export const metadata = { title: "Data Sources", description: "Where every BDApi4All dataset comes from, its licence and how often it is updated." };
+
+/** schema.org Dataset markup so search engines can list the datasets. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  name: "BDApi4All",
+  description: "Free, open REST API of Bangladesh data.",
+  url: "https://bdapi4all.vercel.app",
+  dataset: sources.map((source) => ({
+    "@type": "Dataset",
+    name: `Bangladesh ${source.name}`,
+    description: `${source.note} Source: ${source.source}.`,
+    isAccessibleForFree: true,
+    spatialCoverage: { "@type": "Place", name: "Bangladesh" },
+    distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://bdapi4all.vercel.app/api/v1" },
+  })),
+};
 
 export default function SourcesPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <h1 className="font-heading text-4xl font-extrabold tracking-tight">Data Sources</h1>
       <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
         Source transparency matters for developer trust. This page explains where each dataset comes from and how it is maintained.

@@ -1101,6 +1101,19 @@ const coreEndpointDefinitions: EndpointDefinition[] = [
     sampleResponse: [{ date: "2026-12-01", price_bdt: 50 }],
     recipes: ["Charts"],
   },
+  {
+    slug: "changes",
+    group: "Operations",
+    title: "Data Changes Feed",
+    method: "GET",
+    path: "/changes",
+    summary: "Recent data updates: new price reports, exchange rates, holiday lists, enrichment runs.",
+    description: "Poll this, or subscribe to the Atom feed at /changes.atom, to learn when a dataset changes instead of re-downloading it.",
+    cacheTtl: "15 minutes",
+    parameters: [],
+    sampleResponse: [{ id: "commodity-prices:2026-12-15", dataset: "commodity-prices", title: "Commodity prices for 2026-12-15", updated: "2026-12-15T00:00:00.000Z" }],
+    recipes: ["Sync jobs", "Notifications via feed readers or automation tools"],
+  },
 ];
 
 export const endpointDefinitions: EndpointDefinition[] = [

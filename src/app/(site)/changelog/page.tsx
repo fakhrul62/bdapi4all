@@ -3,6 +3,21 @@ export const metadata = { title: "Changelog" };
 export default function ChangelogPage() {
   const releases = [
     {
+      version: "v1.4.0",
+      date: "December 21, 2026",
+      title: "Official river list, commodity prices and more datasets",
+      description: "New official and open datasets, a page for every district, SDKs for more languages and a feed of data changes.",
+      features: [
+        "Official list of 1,415 rivers (Ministry of Water Resources) and weekly Dhaka commodity prices (DAM)",
+        "Banks and routing numbers, DSE share prices, election results, post offices, train timetable, railway stations",
+        "2022 census population for 432 upazilas",
+        "A page for each of the 64 districts; JSON-LD on the sources page",
+        "Go, PHP and Dart (Flutter) SDKs; starter templates for Next.js, Flutter and Laravel",
+        "Data changes feed (/api/v1/changes and /changes.atom) and a deprecation policy",
+      ],
+      fixes: ["Nilphamari and Jhenaidah 2022 populations corrected (a typo and a 2011 figure in the source table)"],
+    },
+    {
       version: "v1.3.0",
       date: "December 21, 2026",
       title: "Faster, more reliable, and real data",

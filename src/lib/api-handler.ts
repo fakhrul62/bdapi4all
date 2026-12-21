@@ -43,6 +43,12 @@ export async function handleApi<T>(
 
   const finish = (response: Response) => {
     const responseTimeMs = Date.now() - startedAt;
+    // ?apikey= is deprecated (keys leak into logs and Referer headers); see /deprecation.
+    if (new URL(request.url).searchParams.has("apikey")) {
+      response.headers.set("Deprecation", "@1767225600"); // 2026-01-01
+      response.headers.set("Sunset", "Wed, 30 Jun 2027 00:00:00 GMT");
+      response.headers.set("Link", '</deprecation>; rel="deprecation"; type="text/html"');
+    }
     response.headers.set("X-Response-Time", `${responseTimeMs}ms`);
     scheduleAfter(() => recordUsage({ endpoint: pathname, ip, responseTimeMs, statusCode: response.status, apiKeyId }));
     return response;
