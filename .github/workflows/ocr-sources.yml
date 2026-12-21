@@ -1,0 +1,45 @@
+name: OCR source documents
+
+# Some official sources are only published as scanned or badly encoded PDFs. This job
+# OCRs them with Tesseract (Bengali + English) and uploads the word boxes as artifacts.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/ocr/**'
+      - '.github/workflows/ocr-sources.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install Tesseract and Poppler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ben poppler-utils
+
+      - name: OCR the official river list (Ministry of Water Resources)
+        run: |
+          curl -fsSL -o rivers.pdf "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mowr/2024/12/162c13abd36f4d2da4b794679c81062a.pdf"
+          bash scripts/ocr/ocr-pdf.sh rivers.pdf ocr/rivers
+
+      - name: OCR the latest TCB daily price sheet
+        run: |
+          url=$(curl -fsSL -A "Mozilla/5.0" "https://tcb.gov.bd/pages/daily-rmps" | grep -oE 'https://[^"]+\.pdf' | head -1)
+          echo "TCB sheet: $url"
+          echo "$url" > tcb-url.txt
+          curl -fsSL -o tcb.pdf "$url"
+          bash scripts/ocr/ocr-pdf.sh tcb.pdf ocr/tcb
+          mv tcb-url.txt ocr/tcb/
+
+      - name: Upload OCR output
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ocr-output
+          path: ocr/
+          retention-days: 7
