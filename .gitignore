@@ -55,3 +55,6 @@ server-error.log
 packages/cli/dist/
 packages/ts-sdk/dist/
 data-dump/
+
+.vercel
+.env*

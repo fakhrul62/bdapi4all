@@ -19,6 +19,10 @@ No API key is required for normal use.
 - Bengali digit conversion and basic transliteration tools
 - Search experiences for Bangladesh people, books, places, rivers, foods, spices, and culture
 - Local encyclopedia pages for districts, heritage, sports, literature, and notable people
+- Maps: boundary GeoJSON for divisions, districts and upazilas, and reverse geocoding from GPS
+- Bangla (Bongabdo) and Hijri dates, numbers and taka amounts in words (English and Bengali)
+- Weather and air quality by district; fuel prices; airports, universities and parliamentary constituencies
+- Drop-in website widgets and an MCP server for AI assistants (see /integrations)
 
 ## Main Links
 
