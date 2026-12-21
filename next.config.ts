@@ -39,6 +39,9 @@ const nextConfig: NextConfig = {
   /* The reverse-geocode route reads its boundary index from disk at runtime. */
   outputFileTracingIncludes: {
     "/api/v1/reverse-geocode": ["./data/geo/boundary-index.json"],
+    "/api/v1/banks": ["./data/reference/bank-branches.json"],
+    "/api/v1/bank-branches": ["./data/reference/bank-branches.json"],
+    "/api/v1/bank-branches/[routing]": ["./data/reference/bank-branches.json"],
   },
 
   async headers() {

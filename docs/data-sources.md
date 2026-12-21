@@ -11,14 +11,16 @@ BDApi4All aggregates public information about Bangladesh from primary and curate
 | [Wikipedia](https://en.wikipedia.org) | Encyclopedia | Encyclopedia categories (rivers, foods, people, sports, etc.) | Imported via MediaWiki API; always flagged `verified: false` until source-backed |
 | [Bangladesh Bank](https://www.bb.org.bd) | Government | Exchange rates | Daily reference rates via official publications |
 | Bangladesh Post Office | Government | Postcodes | 4-digit postal code directory |
-| [DGHS Facility Registry](https://hrm.dghs.gov.bd/index.php/public/facility-registry) | Government registry | Health facilities | Imported as unverified directory records; facility contacts are excluded. The public report does not state a reuse license, so confirm permission for redistribution before publishing imported data. |
+| [DGHS Facility Registry](https://hrm.dghs.gov.bd/index.php/public/facility-registry) | Government registry | Health facilities (27,901 imported 2026-12-21) | Unverified directory records with source attribution; facility contacts are excluded. The public report states no reuse licence: imported at the project owner's direction. Remove on request from DGHS. |
 | BBS Population and Housing Census 2022 | Government | Division and district area and population (`data/census-2022.json`) | Retrieved via Wikipedia tables citing BBS; `verified: false` until checked against the BBS PDF tables |
 | [geoBoundaries](https://www.geoboundaries.org) (BBS, OCHA ROAP) | Open data, CC BY 3.0 IGO (divisions CC0) | Boundary GeoJSON, reverse geocoding, upazila coordinates | Attribution required: "BBS, OCHA ROAP via geoBoundaries" |
 | Ministry of Public Administration gazette | Government | Public holidays (`data/holidays-<year>.json`) | Moon-dependent dates are flagged and may move by a day |
 | Energy and Mineral Resources Division | Government | Fuel prices (`data/reference/fuel-prices.json`) | Monthly notice; update the file each month |
 | [Open-Meteo](https://open-meteo.com) | Open data, CC BY 4.0 | Weather forecasts and modelled air quality | Model output, not official BMD warnings or DoE station readings |
 | [OurAirports](https://ourairports.com) | Public domain | Airports | IATA/ICAO codes and coordinates |
-| Wikipedia (CC BY-SA 4.0) | Encyclopedia | Parliamentary constituencies, universities | Attribution and share-alike apply to these lists |
+| Wikipedia (CC BY-SA 4.0) | Encyclopedia | Parliamentary constituencies, universities, election results (2018/2024/2026), railway stations, 54 extra rivers | Attribution and share-alike apply to these lists |
+| Bangladesh Bank BEFTN routing list via [sbsatter/bangladesh-bank-branch-info](https://github.com/sbsatter/bangladesh-bank-branch-info) | Apache-2.0 compilation | Banks, branches and routing numbers (`data/reference/bank-branches.json`) | 2021 snapshot; confirm routing numbers with the bank |
+| [Dhaka Stock Exchange](https://www.dse.com.bd/markets/latest-share-price) | Exchange website (robots.txt allows) | Latest share prices | Read at most every 15 minutes; not investment advice |
 | [DPP / IMED](https://imed.portal.gov.bd) | Government | Development projects (future) | Planning & implementation tracking |
 
 ## How Verification Works
@@ -60,3 +62,11 @@ Every job records its last run in the `system_jobs` table; `GET /api/v1/health?d
 ## Contributing Data
 
 Open a **Data Correction / Addition** issue using the template. Include the record, the corrected value, and a reliable source link. Verified records with citations are preferred.
+
+## Not available as open data (checked 2026-12-21)
+
+- **Complete post-office list:** Bangladesh Post's postcode API (ekdak.com) requires credentials.
+- **Commodity prices:** TCB publishes scanned-image PDFs; DAM's daily report is a CSRF-protected form.
+- **Schools (EIIN):** BANBEIS search runs on an internal API that its robots.txt disallows.
+- **Train timetables:** Bangladesh Railway publishes no open timetable data.
+- **Official river list (NRCC, 1,008 rivers):** not published in a machine-readable form.

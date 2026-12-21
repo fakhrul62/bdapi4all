@@ -3,6 +3,8 @@ import airports from "../../data/reference/airports.json";
 import constituencies from "../../data/reference/constituencies.json";
 import fuelPrices from "../../data/reference/fuel-prices.json";
 import universities from "../../data/reference/universities.json";
+import electionResults from "../../data/reference/election-results.json";
+import railwayStations from "../../data/reference/railway-stations.json";
 import { errorResponse } from "@/lib/response";
 
 /**
@@ -30,12 +32,18 @@ export const referenceDatasets: Record<string, Definition> = {
   constituencies: { data: constituencies as Dataset, searchFields: ["name", "district", "area"], filters: ["district"] },
   universities: { data: universities as Dataset, searchFields: ["name", "acronym", "location"], filters: ["type", "division", "category", "acronym"] },
   "fuel-prices": { data: fuelPrices as Dataset, searchFields: ["fuel", "name_en"], filters: ["fuel"] },
+  "railway-stations": { data: railwayStations as Dataset, searchFields: ["name", "district"], filters: ["district", "division", "status", "junction"] },
+  "election-results": { data: electionResults as unknown as Dataset, searchFields: ["constituency", "district", "winner.candidate", "runner_up.candidate"], filters: ["election_year", "district", "constituency_number", "constituency", "winner.party"] },
 };
 
 const pagingSchema = z.object({
   page: z.coerce.number().int().min(1).max(1000).default(1),
   limit: z.coerce.number().int().min(1).max(500).default(100),
 });
+
+function read(record: Record<string, unknown>, field: string): unknown {
+  return field.split(".").reduce<unknown>((value, key) => (value && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined), record);
+}
 
 export function queryReference(name: string, url: URL) {
   const definition = referenceDatasets[name];
@@ -45,12 +53,13 @@ export function queryReference(name: string, url: URL) {
 
   let records = definition.data.records;
   for (const filter of definition.filters) {
-    const value = url.searchParams.get(filter);
+    // Dotted filters (winner.party) are also accepted by their last part (?party=BNP).
+    const value = url.searchParams.get(filter) ?? (filter.includes(".") ? url.searchParams.get(filter.split(".").pop()!) : null);
     if (value === null || value === "") continue;
-    records = records.filter((record) => String(record[filter] ?? "").toLowerCase() === value.trim().toLowerCase());
+    records = records.filter((record) => String(read(record, filter) ?? "").toLowerCase() === value.trim().toLowerCase());
   }
   if (q) {
-    records = records.filter((record) => definition.searchFields.some((field) => String(record[field] ?? "").toLowerCase().includes(q)));
+    records = records.filter((record) => definition.searchFields.some((field) => String(read(record, field) ?? "").toLowerCase().includes(q)));
   }
 
   const total = records.length;
