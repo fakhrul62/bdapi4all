@@ -1067,6 +1067,40 @@ const coreEndpointDefinitions: EndpointDefinition[] = [
     sampleResponse: { serial: 1, name_bn: "অডাশিমুহা", districts: ["Kishoreganj"], length_km: 9.7 },
     recipes: ["Detail pages"],
   },
+  {
+    slug: "commodity-prices",
+    group: "Economy",
+    title: "Commodity Prices (Dhaka retail)",
+    method: "GET",
+    path: "/commodity-prices",
+    summary: "Weekly retail prices of rice, flour, lentils, oil, onion, fish, chicken, eggs, sugar and vegetables in Dhaka.",
+    description: "Average of four Dhaka markets from the Department of Agricultural Marketing's weekly report, with week, month and year comparisons. Defaults to the latest report; pass date for the report on or before that day.",
+    cacheTtl: "1 hour",
+    parameters: [
+      { name: "date", label: "Date", type: "string", location: "query", required: false, description: "YYYY-MM-DD: report on or before this date.", example: "2026-12-01" },
+      { name: "item", label: "Item", type: "string", location: "query", required: false, description: "Item key, e.g. rice-coarse, onion-local, eggs-farm.", example: "rice-coarse" },
+      { name: "q", label: "Search", type: "string", location: "query", required: false, description: "Search English or Bengali names.", example: "rice" },
+    ],
+    sampleResponse: [{ item: "rice-coarse", name_en: "Rice (coarse)", name_bn: "চাল (মোটা)", unit_en: "per kg", price_bdt: 50, last_week_bdt: 51, change_vs_last_week_percent: -1.96 }],
+    recipes: ["Price trackers", "Inflation dashboards"],
+  },
+  {
+    slug: "commodity-price-history",
+    group: "Economy",
+    title: "Commodity Price History",
+    method: "GET",
+    path: "/commodity-prices/history",
+    summary: "Weekly price series for one item.",
+    description: "Use the item key from /commodity-prices. History starts July 2026 and grows every week.",
+    cacheTtl: "1 hour",
+    parameters: [
+      { name: "item", label: "Item", type: "string", location: "query", required: true, description: "Item key.", example: "onion-local" },
+      { name: "from", label: "From", type: "string", location: "query", required: false, description: "Start date YYYY-MM-DD.", example: "2026-08-01" },
+      { name: "to", label: "To", type: "string", location: "query", required: false, description: "End date YYYY-MM-DD.", example: "2026-12-31" },
+    ],
+    sampleResponse: [{ date: "2026-12-01", price_bdt: 50 }],
+    recipes: ["Charts"],
+  },
 ];
 
 export const endpointDefinitions: EndpointDefinition[] = [

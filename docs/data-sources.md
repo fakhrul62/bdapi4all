@@ -23,6 +23,7 @@ BDApi4All aggregates public information about Bangladesh from primary and curate
 | [GeoNames](https://www.geonames.org) | CC BY 4.0 | Post offices and postcodes (`data/reference/post-offices.json`) | 1,349 offices with approximate coordinates |
 | [clockplot](https://github.com/mahmudstat/clockplot) `brintcity` | MIT | Intercity train timetable (`data/reference/trains.json`) | 84 express services; confirm current times on eticket.railway.gov.bd |
 | [Ministry of Water Resources](https://mowr.gov.bd/pages/files/694031d3a31054345f0d1641) | Government publication | Official river list, 1,415 rivers (`data/reference/river-registry.json`) | Decoded from the PDF's embedded Nikosh glyphs with `scripts/rivers/` (not OCR); all divisions and districts validated |
+| [Department of Agricultural Marketing](https://dam.gov.bd) | Government publication | Weekly Dhaka retail commodity prices (`commodity_prices` table) | Decoded from DAM's weekly PDFs with `scripts/prices/`; refreshed every Wednesday by `.github/workflows/commodity-prices.yml` |
 | [Dhaka Stock Exchange](https://www.dse.com.bd/markets/latest-share-price) | Exchange website (robots.txt allows) | Latest share prices | Read at most every 15 minutes; not investment advice |
 | [DPP / IMED](https://imed.portal.gov.bd) | Government | Development projects (future) | Planning & implementation tracking |
 
@@ -68,7 +69,6 @@ Open a **Data Correction / Addition** issue using the template. Include the reco
 
 ## Not available as open data (checked 2026-12-21)
 
-- **Commodity prices:** TCB publishes scanned-image PDFs; DAM's daily report is a CSRF-protected form.
 - **Schools (EIIN):** BANBEIS search runs on an internal API that its robots.txt disallows.
 - **Train timetables (official, all services):** Bangladesh Railway publishes no open timetable data; the API carries an 84-train intercity compilation instead.
 

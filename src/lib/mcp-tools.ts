@@ -108,6 +108,13 @@ export const mcpTools: McpTool[] = [
     query: (args) => (args.code ? {} : pick("sort")(args)),
   },
   {
+    name: "commodity_prices",
+    description: "Weekly Dhaka retail prices (rice, flour, lentils, oil, onion, fish, chicken, eggs, sugar, vegetables) from the Department of Agricultural Marketing. Pass item for one item, or history=true with item for its weekly series.",
+    inputSchema: { type: "object", properties: { item: str("Item key, e.g. rice-coarse"), q: str("Search names"), history: { type: "boolean" } }, additionalProperties: false },
+    path: (args) => (args.history ? "/commodity-prices/history" : "/commodity-prices"),
+    query: pick("item", "q"),
+  },
+  {
     name: "get_record",
     description: "Fetch one record by category and id, e.g. category=rivers id=1. Use after search_bangladesh.",
     inputSchema: { type: "object", properties: { category: str("Category slug from a search result"), id: int("Record id") }, required: ["category", "id"], additionalProperties: false },
