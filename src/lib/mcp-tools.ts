@@ -88,9 +88,9 @@ export const mcpTools: McpTool[] = [
   },
   {
     name: "reference_data",
-    description: "Look up a reference dataset: airports, constituencies (300 parliament seats), universities, fuel-prices (taka per litre), election-results (2018/2024/2026 by seat), railway-stations, post-offices (postcodes), or trains (timetable).",
-    inputSchema: { type: "object", properties: { dataset: { type: "string", enum: ["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations", "post-offices", "trains"] }, q: str("Optional search text"), district: str("District name"), type: str("Universities: public/private; airports: large/medium/small"), election_year: int("Election results: 2018, 2024 or 2026") }, required: ["dataset"], additionalProperties: false },
-    path: (args) => `/${["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations", "post-offices", "trains"].includes(String(args.dataset)) ? String(args.dataset) : "airports"}`,
+    description: "Look up a reference dataset: airports, constituencies (300 parliament seats), universities, fuel-prices (taka per litre), election-results (2018/2024/2026 by seat), railway-stations, post-offices (postcodes), trains (timetable), or river-registry (official list of 1,415 rivers).",
+    inputSchema: { type: "object", properties: { dataset: { type: "string", enum: ["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations", "post-offices", "trains", "river-registry"] }, q: str("Optional search text"), district: str("District name"), type: str("Universities: public/private; airports: large/medium/small"), election_year: int("Election results: 2018, 2024 or 2026") }, required: ["dataset"], additionalProperties: false },
+    path: (args) => `/${["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations", "post-offices", "trains", "river-registry"].includes(String(args.dataset)) ? String(args.dataset) : "airports"}`,
     query: pick("q", "district", "type", "election_year"),
   },
   {
@@ -106,6 +106,13 @@ export const mcpTools: McpTool[] = [
     inputSchema: { type: "object", properties: { code: str("DSE trading code"), sort: str("code, ltp, -ltp, change_percent, -change_percent") }, additionalProperties: false },
     path: (args) => (args.code ? `/stocks/${encodeURIComponent(String(args.code))}` : "/stocks"),
     query: (args) => (args.code ? {} : pick("sort")(args)),
+  },
+  {
+    name: "commodity_prices",
+    description: "Weekly Dhaka retail prices (rice, flour, lentils, oil, onion, fish, chicken, eggs, sugar, vegetables) from the Department of Agricultural Marketing. Pass item for one item, or history=true with item for its weekly series.",
+    inputSchema: { type: "object", properties: { item: str("Item key, e.g. rice-coarse"), q: str("Search names"), history: { type: "boolean" } }, additionalProperties: false },
+    path: (args) => (args.history ? "/commodity-prices/history" : "/commodity-prices"),
+    query: pick("item", "q"),
   },
   {
     name: "get_record",

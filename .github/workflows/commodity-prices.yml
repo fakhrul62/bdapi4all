@@ -1,0 +1,53 @@
+name: Commodity prices
+
+# Imports the Department of Agricultural Marketing's weekly Dhaka retail price reports.
+on:
+  schedule:
+    - cron: '20 9 * * 3'   # Wednesdays 09:20 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commodity-prices
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          npm ci && npx prisma generate
+          pip install --quiet pypdf==6.21.2 fonttools==4.68.0
+
+      - name: Download the Nikosh font (pinned by checksum)
+        run: |
+          curl -fsSL -o /tmp/Nikosh.ttf "https://raw.githubusercontent.com/sonnetdp/nikosh/HEAD/fonts/Nikosh.ttf"
+          echo "fcebcd9cae1a833a62ae32787dbe03e71df2bc76b4dbc07c1d51cab461bdd4c  /tmp/Nikosh.ttf" | sha256sum -c -
+
+      - name: Parse the latest reports
+        run: python scripts/prices/fetch_dam.py /tmp/Nikosh.ttf /tmp/reports.json 4
+
+      - name: Configure Supabase certificate authority
+        run: |
+          curl --fail --silent --show-error https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt -o /tmp/database-ca.crt
+          { echo 'DATABASE_CA_CERT<<DATABASE_CERTIFICATE'; cat /tmp/database-ca.crt; echo; echo 'DATABASE_CERTIFICATE'; } >> "$GITHUB_ENV"
+
+      - name: Import into the database
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: npx tsx scripts/prices/import-commodity-prices.ts /tmp/reports.json
