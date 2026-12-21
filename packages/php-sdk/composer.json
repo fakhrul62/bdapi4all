@@ -1,0 +1,8 @@
+{
+  "name": "bdapi4all/sdk",
+  "description": "PHP client for BDApi4All, the free Bangladesh REST API",
+  "type": "library",
+  "license": "MIT",
+  "require": { "php": ">=8.1", "ext-json": "*" },
+  "autoload": { "psr-4": { "BdApi4All\\": "src/" } }
+}

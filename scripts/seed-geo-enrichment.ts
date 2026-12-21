@@ -5,7 +5,7 @@
  * An earlier version of this script generated these numbers from a formula
  * (area = 1500 + id * 10, ...) and marked them verified. This version:
  * - writes only figures that exist in the data file,
- * - clears the generated values everywhere else (including every upazila),
+ * - clears the generated values everywhere else (upazilas: scripts/import-upazila-census.ts),
  * - never sets verified=true; a person checks the figures and sets that.
  *
  * Usage: npx tsx scripts/seed-geo-enrichment.ts [--dry-run]
@@ -69,11 +69,7 @@ async function main() {
   }
 
   await prisma.$transaction(updates, { timeout: 120_000, maxWait: 20_000 });
-  // Upazila figures were all generated; clear them until real per-upazila data is imported.
-  const upazilas = await prisma.upazila.updateMany({
-    data: { area: null, population: null, headquarters: null, verified: false },
-  });
-  console.log(`Updated ${divisions.length} divisions and ${districts.length} districts; cleared generated values on ${upazilas.count} upazilas.`);
+  console.log(`Updated ${divisions.length} divisions and ${districts.length} districts. Upazila figures: npx tsx scripts/import-upazila-census.ts`);
 }
 
 main()

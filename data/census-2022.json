@@ -4,7 +4,7 @@
     "dataset": "Population and Housing Census 2022",
     "retrieved_via": "https://en.wikipedia.org/wiki/Districts_of_Bangladesh and https://en.wikipedia.org/wiki/Divisions_of_Bangladesh (tables citing BBS)",
     "retrieved_at": "2026-12-20",
-    "notes": "Population is the census enumerated count. Area is in square kilometres. Values are not yet checked against the BBS PDF tables, so records stay verified=false."
+    "notes": "Population is the census enumerated count. Area is in square kilometres. Values are not yet checked against the BBS PDF tables, so records stay verified=false. Nilphamari and Jhenaidah were corrected on 2026-12-21 against the district pages (the list table had a typo and a 2011 figure)."
   },
   "divisions": [
     {
@@ -240,7 +240,7 @@
     {
       "name_en": "Jhenaidah",
       "area_km2": 1965.0,
-      "population_2022": 1771304
+      "population_2022": 2005849
     },
     {
       "name_en": "Bagerhat",
@@ -325,7 +325,7 @@
     {
       "name_en": "Nilphamari",
       "area_km2": 1547.0,
-      "population_2022": 3092567
+      "population_2022": 2092568
     },
     {
       "name_en": "Dinajpur",

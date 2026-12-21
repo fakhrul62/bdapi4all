@@ -57,3 +57,12 @@ bdapi fixtures
 bdapi fixture divisions
 bdapi mock divisions
 ```
+
+## Go, PHP and Dart (Flutter)
+
+- Go: `packages/go-sdk` (`client.Get(ctx, "/districts", query, &out)`, `Paginate`)
+- PHP 8.1+ / Laravel: `packages/php-sdk` (`$client->get('/districts')`, `paginate()`)
+- Dart / Flutter: `packages/dart-sdk` (`client.get('/divisions')`, `paginate()` stream)
+
+All of them send an optional `X-API-Key`, retry only 429 and 5xx responses (honouring
+`Retry-After`), and raise a typed error for API errors.

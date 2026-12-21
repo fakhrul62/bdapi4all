@@ -30,7 +30,7 @@ for (let attempt = 0; attempt < 30; attempt++) {
   await new Promise((resolve) => setTimeout(resolve, 1000));
 }
 
-for (const path of ["/", "/docs", "/playground", "/dashboard", "/status", "/openapi.json", "/robots.txt", "/sitemap.xml", "/llms.txt", "/.well-known/security.txt", "/api/v1", "/api/v1/health", "/api/data/area", "/api/v1/divisions", "/api/v1/export?category=divisions&format=csv"]) {
+for (const path of ["/", "/docs", "/playground", "/dashboard", "/status", "/openapi.json", "/robots.txt", "/sitemap.xml", "/llms.txt", "/.well-known/security.txt", "/api/v1", "/api/v1/health", "/districts", "/deprecation", "/changes.atom", "/api/v1/changes", "/api/data/area", "/api/v1/divisions", "/api/v1/export?category=divisions&format=csv"]) {
   await check(`GET ${path} is 200`, async () => assert.equal((await get(path)).status, 200));
 }
 
@@ -111,6 +111,14 @@ if (productionData) {
     const body = await (await get("/api/v1/districts?limit=100")).json();
     const rangamati = body.data.find((district) => district.name_en === "Rangamati");
     assert.equal(rangamati.area, 6116);
+  });
+  await check("district pages render real data", async () => {
+    const html = await (await get("/districts/rangamati")).text();
+    assert.match(html, /6,116/);
+  });
+  await check("upazila census figures are loaded", async () => {
+    const body = await (await get("/api/v1/upazilas?district_id=47&limit=100")).json();
+    assert.ok(body.data.some((upazila) => upazila.population > 0));
   });
   await check("next year's holidays are published", async () => {
     const year = new Date().getUTCFullYear() + (new Date().getUTCMonth() === 11 ? 1 : 0);
