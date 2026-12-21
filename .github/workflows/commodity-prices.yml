@@ -35,7 +35,7 @@ jobs:
       - name: Download the Nikosh font (pinned by checksum)
         run: |
           curl -fsSL -o /tmp/Nikosh.ttf "https://raw.githubusercontent.com/sonnetdp/nikosh/HEAD/fonts/Nikosh.ttf"
-          echo "fcebcd9cae1a833a62ae32787dbe03e71df2bc76b4dbc07c1d51cab461bdd4c  /tmp/Nikosh.ttf" | sha256sum -c -
+          echo "fcebcd9cae1a833a62ae32787dbe03e71df2bc76b4dbc07c1d51cab461bdd4ca  /tmp/Nikosh.ttf" | sha256sum -c -
 
       - name: Parse the latest reports
         run: python scripts/prices/fetch_dam.py /tmp/Nikosh.ttf /tmp/reports.json 4
