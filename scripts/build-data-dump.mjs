@@ -58,6 +58,11 @@ for (const category of categories) {
   manifest.datasets.push({ category, rows: json.rows });
   console.log(`${category}: ${json.rows} rows`);
 }
+for (const dataset of ["airports", "constituencies", "universities", "fuel-prices"]) {
+  const body = await (await get(`${base}/api/v1/${dataset}?limit=500`)).json();
+  await writeFile(path.join(out, "json", `${dataset}.json`), JSON.stringify({ source: body.meta?.source, records: body.data }, null, 1));
+  manifest.datasets.push({ category: dataset, rows: body.data.length });
+}
 for (const level of ["divisions", "districts", "upazilas"]) {
   await writeFile(path.join(out, "geo", `${level}.geojson`), await (await get(`${base}/geo/${level}.geojson`)).text());
 }

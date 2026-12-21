@@ -1,0 +1,17 @@
+{
+  "dataset": "fuel-prices",
+  "title": "Retail fuel prices in Bangladesh (taka per litre)",
+  "source": {
+    "name": "Energy and Mineral Resources Division notifications, as reported by BSS, bdnews24, The Business Standard and Dhaka Tribune",
+    "url": "https://www.bssnews.net/others/451775",
+    "licence": "Government notice (facts)",
+    "retrieved_at": "2026-12-21"
+  },
+  "notes": "Prices are set monthly by the Energy and Mineral Resources Division. Update this file when the next notice is published (usually on the last day of the month).",
+  "records": [
+    { "id": 1, "fuel": "diesel", "name_en": "Diesel", "name_bn": "ডিজেল", "price_bdt_per_litre": 135, "effective_from": "2026-09-20", "confirmed_through": "2026-12-31", "previous_price": 115 },
+    { "id": 2, "fuel": "octane", "name_en": "Octane", "name_bn": "অকটেন", "price_bdt_per_litre": 165, "effective_from": "2026-09-20", "confirmed_through": "2026-12-31", "previous_price": 145 },
+    { "id": 3, "fuel": "petrol", "name_en": "Petrol", "name_bn": "পেট্রোল", "price_bdt_per_litre": 160, "effective_from": "2026-09-20", "confirmed_through": "2026-12-31", "previous_price": 140 },
+    { "id": 4, "fuel": "kerosene", "name_en": "Kerosene", "name_bn": "কেরোসিন", "price_bdt_per_litre": 155, "effective_from": "2026-09-20", "confirmed_through": "2026-12-31", "previous_price": 135 }
+  ]
+}

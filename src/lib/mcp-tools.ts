@@ -87,6 +87,13 @@ export const mcpTools: McpTool[] = [
     query: pick("district_id"),
   },
   {
+    name: "reference_data",
+    description: "Look up a reference dataset: airports, constituencies (300 parliament seats), universities, or fuel-prices (taka per litre).",
+    inputSchema: { type: "object", properties: { dataset: { type: "string", enum: ["airports", "constituencies", "universities", "fuel-prices"] }, q: str("Optional search text"), district: str("Constituencies: district name"), type: str("Universities: public/private; airports: large/medium/small") }, required: ["dataset"], additionalProperties: false },
+    path: (args) => `/${["airports", "constituencies", "universities", "fuel-prices"].includes(String(args.dataset)) ? String(args.dataset) : "airports"}`,
+    query: pick("q", "district", "type"),
+  },
+  {
     name: "get_record",
     description: "Fetch one record by category and id, e.g. category=rivers id=1. Use after search_bangladesh.",
     inputSchema: { type: "object", properties: { category: str("Category slug from a search result"), id: int("Record id") }, required: ["category", "id"], additionalProperties: false },
