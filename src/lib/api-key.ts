@@ -1,4 +1,4 @@
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { prisma } from "@/lib/db";
 
 export const API_KEY_PREFIX = "bdapi_";
@@ -10,8 +10,19 @@ export type IssuedApiKey = {
   rateLimit: number;
 };
 
-function hashApiKey(key: string) {
-  return createHash("sha256").update(key).digest("hex");
+/**
+ * Keys are stored as a scrypt digest (memory-hard), so a leaked database does not
+ * expose usable keys. The salt is fixed per deployment (API_KEY_SALT) because the
+ * digest is also the lookup index. Verification results are cached for a minute,
+ * so the cost is paid once per key per instance, not per request.
+ */
+const SCRYPT_PARAMS = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
+
+export function hashApiKey(key: string): Promise<string> {
+  const salt = process.env.API_KEY_SALT ?? "bdapi4all-api-keys-v2";
+  return new Promise((resolve, reject) => {
+    scrypt(key, salt, 32, SCRYPT_PARAMS, (error, derived) => (error ? reject(error) : resolve(derived.toString("hex"))));
+  });
 }
 
 export function extractApiKey(request: Request): string | null {
@@ -38,7 +49,7 @@ export async function checkApiKey(request: Request): Promise<ApiKeyCheck> {
   const raw = extractApiKey(request);
   if (!raw) return { status: "none" };
 
-  const digest = hashApiKey(raw);
+  const digest = await hashApiKey(raw);
   const cached = keyCache.get(digest);
   if (cached && cached.expiresAt > Date.now()) return cached.value;
 
@@ -77,7 +88,7 @@ export async function issueApiKey(name: string, rateLimit = 100): Promise<Issued
   const key = `${API_KEY_PREFIX}${randomBytes(24).toString("base64url")}`;
   const record = await prisma.apiKey.create({
     data: {
-      key_hash: hashApiKey(key),
+      key_hash: await hashApiKey(key),
       name,
       rate_limit: rateLimit,
     },
@@ -93,7 +104,7 @@ export function forgetCachedApiKeys() {
 export async function revokeApiKey(key: string) {
   forgetCachedApiKeys();
   return prisma.apiKey.update({
-    where: { key_hash: hashApiKey(key) },
+    where: { key_hash: await hashApiKey(key) },
     data: { status: "revoked" },
   });
 }
@@ -124,8 +135,8 @@ export function apiKeyDigest(key: string) {
   return hashApiKey(key);
 }
 
-export function apiKeyMatches(raw: string, expected: string) {
-  const a = Buffer.from(hashApiKey(raw));
+export async function apiKeyMatches(raw: string, expected: string) {
+  const a = Buffer.from(await hashApiKey(raw));
   const b = Buffer.from(expected);
   return a.length === b.length && timingSafeEqual(a, b);
 }

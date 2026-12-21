@@ -15,7 +15,8 @@ const ROW = /href="\/company\/([A-Z0-9&.-]+)"><span[^>]*>\1<\/span><span[^>]*>([
 export function parseQuotes(html: string): Quote[] {
   const quotes = new Map<string, Quote>();
   for (const match of html.matchAll(ROW)) {
-    const numbers = match[4].replace(/<!--[\s\S]*?-->/g, "").match(/[\d,.]+/g) ?? [];
+    // Comment markers in the markup contain no digits, so reading numbers directly is enough.
+    const numbers = match[4].match(/\d[\d,]*(?:\.\d+)?/g) ?? [];
     const direction = match[3] === "up" ? "up" : match[3] === "down" ? "down" : "flat";
     const sign = direction === "down" ? -1 : 1;
     const value = (text: string | undefined) => Number((text ?? "0").replace(/,/g, ""));
