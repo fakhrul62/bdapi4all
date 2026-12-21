@@ -11,7 +11,7 @@ const prisma = new PrismaClient({ adapter });
 
 const fullHolidays = [
   { date: "2026-02-21", name_en: "Language Martyrs' Day (International Mother Language Day)", name_bn: "শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস", type: "national" },
-  { date: "2026-03-17", name_en: "Sheikh Mujibur Rahman's Birthday & Children's Day", name_bn: "জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমানের জন্মবার্ষিকী ও জাতীয় শিশু দিবস", type: "national" },
+  { date: "2026-03-18", name_en: "Public holiday (executive order, between Shab-e-Qadr and Eid-ul-Fitr)", name_bn: "সাধারণ ছুটি (নির্বাহী আদেশ)", type: "national" },
   { date: "2026-03-26", name_en: "Independence & National Day", name_bn: "স্বাধীনতা ও জাতীয় দিবস", type: "national" },
   { date: "2026-03-27", name_en: "Shab-e-Qadr", name_bn: "শবে কদর", type: "religious" },
   { date: "2026-03-29", name_en: "Jumatul Wida", name_bn: "জুমাতুল বিদা", type: "religious" },
@@ -26,7 +26,6 @@ const fullHolidays = [
   { date: "2026-06-08", name_en: "Eid-ul-Adha (Day 2)", name_bn: "ঈদুল আজহা (দ্বিতীয় দিন)", type: "religious" },
   { date: "2026-07-06", name_en: "Holy Ashura (10th Muharram)", name_bn: "পবিত্র আশুরা", type: "religious" },
   { date: "2026-08-05", name_en: "National Revolution & Freedom Day (July Uprising Day)", name_bn: "জাতীয় বিপ্লব ও সংহতি দিবস / ছাত্র-জনতার অভ্যুত্থান দিবস", type: "national" },
-  { date: "2026-08-15", name_en: "National Mourning Day", name_bn: "জাতীয় শোক দিবস", type: "national" },
   { date: "2026-09-04", name_en: "Janmashtami", name_bn: "জন্মাষ্টমী", type: "religious" },
   { date: "2026-09-15", name_en: "Eid-e-Miladunnabi", name_bn: "ঈদে মিলাদুন্নবী (সা:)", type: "religious" },
   { date: "2026-10-19", name_en: "Durga Puja (Maha Nabami)", name_bn: "দুর্গাপূজা (মহা নবমী)", type: "religious" },

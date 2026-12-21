@@ -51,3 +51,10 @@ next-env.d.ts
 
 server-error.log
 .commandcode/
+
+packages/cli/dist/
+packages/ts-sdk/dist/
+data-dump/
+
+.vercel
+.env*

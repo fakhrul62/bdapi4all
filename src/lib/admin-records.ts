@@ -1,3 +1,4 @@
+import { currentAdminName } from "@/lib/admin-auth";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { encyclopediaCategories, getEncyclopediaCategory } from "@/lib/encyclopedia";
@@ -31,12 +32,13 @@ async function logAdminActivity(args: {
   details?: Record<string, unknown>;
 }) {
   try {
+    const actor = await currentAdminName();
     await activityDelegate().create({
       data: {
         action: args.action,
         category: args.category,
         record_id: args.recordId,
-        details: args.details ?? {},
+        details: { ...(args.details ?? {}), actor },
       },
     });
   } catch {

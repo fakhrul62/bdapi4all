@@ -12,6 +12,13 @@ BDApi4All aggregates public information about Bangladesh from primary and curate
 | [Bangladesh Bank](https://www.bb.org.bd) | Government | Exchange rates | Daily reference rates via official publications |
 | Bangladesh Post Office | Government | Postcodes | 4-digit postal code directory |
 | [DGHS Facility Registry](https://hrm.dghs.gov.bd/index.php/public/facility-registry) | Government registry | Health facilities | Imported as unverified directory records; facility contacts are excluded. The public report does not state a reuse license, so confirm permission for redistribution before publishing imported data. |
+| BBS Population and Housing Census 2022 | Government | Division and district area and population (`data/census-2022.json`) | Retrieved via Wikipedia tables citing BBS; `verified: false` until checked against the BBS PDF tables |
+| [geoBoundaries](https://www.geoboundaries.org) (BBS, OCHA ROAP) | Open data, CC BY 3.0 IGO (divisions CC0) | Boundary GeoJSON, reverse geocoding, upazila coordinates | Attribution required: "BBS, OCHA ROAP via geoBoundaries" |
+| Ministry of Public Administration gazette | Government | Public holidays (`data/holidays-<year>.json`) | Moon-dependent dates are flagged and may move by a day |
+| Energy and Mineral Resources Division | Government | Fuel prices (`data/reference/fuel-prices.json`) | Monthly notice; update the file each month |
+| [Open-Meteo](https://open-meteo.com) | Open data, CC BY 4.0 | Weather forecasts and modelled air quality | Model output, not official BMD warnings or DoE station readings |
+| [OurAirports](https://ourairports.com) | Public domain | Airports | IATA/ICAO codes and coordinates |
+| Wikipedia (CC BY-SA 4.0) | Encyclopedia | Parliamentary constituencies, universities | Attribution and share-alike apply to these lists |
 | [DPP / IMED](https://imed.portal.gov.bd) | Government | Development projects (future) | Planning & implementation tracking |
 
 ## How Verification Works
@@ -36,9 +43,19 @@ Auto-imported Wikipedia records are intentionally not verified. They are useful 
 
 | Job | Schedule | Command / Endpoint |
 | --- | -------- | ------------------ |
-| Encyclopedia enrichment | daily 02:00 UTC | `/api/cron/encyclopedia-enrichment` |
+| Database keep-alive | daily 04:17 UTC (Vercel) and every 8 hours (GitHub) | `/api/cron/keepalive`, `.github/workflows/keepalive.yml` |
 | Data quality check | daily 01:30 UTC | `/api/cron/data-quality` |
+| Encyclopedia enrichment | daily 02:00 UTC | `/api/cron/encyclopedia-enrichment` |
 | Exchange rates | daily 06:00 UTC | `/api/cron/exchange-rates` |
+| Maintenance (log retention) | Sundays 03:45 UTC | `/api/cron/maintenance` |
+| Data snapshot release | Mondays 06:15 UTC | `.github/workflows/data-snapshot.yml` |
+
+Every job records its last run in the `system_jobs` table; `GET /api/v1/health?deep=1` reports failed or stale jobs.
+
+## Yearly and monthly updates
+
+- **Holidays:** when the gazette for next year is published (usually November), add `data/holidays-<year>.json` and run `npm run data:seed-holidays <year>`. The deep health check warns from November if next year is missing.
+- **Fuel prices:** update `data/reference/fuel-prices.json` after each monthly notice.
 
 ## Contributing Data
 

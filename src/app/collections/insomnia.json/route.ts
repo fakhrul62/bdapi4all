@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { API_BASE_URL, buildUrl, endpointDefinitions } from "@/lib/developer-content";
 
 export function GET() {

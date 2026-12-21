@@ -2,7 +2,7 @@ name: Data Enrichment
 
 on:
   schedule:
-    - cron: '0 2 * * *'   # daily 02:00 UTC
+    - cron: '30 4 * * *'   # daily 04:30 UTC (after the Vercel 02:00 enrichment cron finishes)
   workflow_dispatch:
 
 permissions:

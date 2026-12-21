@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const groups = [
-  { title: "Build", links: [["Documentation", "/docs"], ["API Explorer", "/playground"], ["Cookbook", "/cookbook"], ["Collections", "/collections"]] },
+  { title: "Build", links: [["Documentation", "/docs"], ["API Explorer", "/playground"], ["Cookbook", "/cookbook"], ["Collections", "/collections"], ["Integrations", "/integrations"]] },
   { title: "Explore", links: [["Data Browser", "/data"], ["Developer Tools", "/tools"], ["Data Sources", "/sources"], ["Rate Limits", "/limits"]] },
   { title: "Project", links: [["API Status", "/status"], ["Changelog", "/changelog"], ["Roadmap", "/roadmap"], ["GitHub", "https://github.com/fakhrul62/bdapi4all"]] },
 ];

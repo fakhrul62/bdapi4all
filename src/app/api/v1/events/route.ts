@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { requireAdminResponse } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,8 +13,16 @@ const ENRICHMENT_QUERY = `
   LIMIT 5
 `;
 
-export async function GET() {
+/** Admin-only live feed. Short-lived (60s) so it never pins a serverless function for long. */
+export const maxDuration = 70;
+
+export async function GET(request: Request) {
+  const unauthorized = await requireAdminResponse(request);
+  if (unauthorized) return unauthorized;
+
   const encoder = new TextEncoder();
+  let heartbeat: ReturnType<typeof setInterval> | undefined;
+  let closer: ReturnType<typeof setTimeout> | undefined;
 
   const stream = new ReadableStream({
     async start(controller) {
@@ -77,22 +86,23 @@ export async function GET() {
         // enrichment_runs table may not exist in all environments
       }
 
-      const heartbeat = setInterval(() => {
+      heartbeat = setInterval(() => {
         send("heartbeat", { timestamp: new Date().toISOString() });
       }, 15000);
 
-      setTimeout(() => {
+      closer = setTimeout(() => {
         clearInterval(heartbeat);
         try {
           controller.close();
         } catch {
           // already closed
         }
-      }, 5 * 60 * 1000);
+      }, 60 * 1000);
     },
 
     cancel() {
-      // cleanup happens via the timeout or client disconnect
+      clearInterval(heartbeat);
+      clearTimeout(closer);
     },
   });
 
@@ -101,7 +111,6 @@ export async function GET() {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache, no-transform",
       Connection: "keep-alive",
-      "Access-Control-Allow-Origin": "*",
     },
   });
 }

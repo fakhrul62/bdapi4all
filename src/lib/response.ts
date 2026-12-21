@@ -1,9 +1,15 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
 export type ApiErrorCode =
   | "BAD_REQUEST"
+  | "INVALID_API_KEY"
+  | "INVALID_CATEGORY"
   | "INVALID_PARAMETER"
+  | "MISSING_SEARCH_QUERY"
+  | "METHOD_NOT_ALLOWED"
+  | "RECORD_NOT_FOUND"
+  | "UNAUTHORIZED"
   | "MISSING_PARAMETER"
   | "NOT_FOUND"
   | "RATE_LIMITED"
@@ -28,6 +34,20 @@ type ApiResponseInit = ResponseInit & {
 const API_VERSION = "v1";
 const DOCS_BASE_URL = "https://bdapi4all.vercel.app/docs";
 
+/** Weak validator for a JSON body; identical payloads produce identical ETags. */
+export function weakEtag(body: string) {
+  return `W/"${createHash("sha1").update(body).digest("base64url").slice(0, 27)}"`;
+}
+
+export function etagMatches(request: Request, etag: string) {
+  const header = request.headers.get("if-none-match");
+  if (!header) return false;
+  return header.split(",").some((candidate) => {
+    const value = candidate.trim();
+    return value === "*" || value === etag || value.replace(/^W\//, "") === etag.replace(/^W\//, "");
+  });
+}
+
 export function createRequestId(request?: Request) {
   return request?.headers.get("x-request-id") || randomUUID();
 }
@@ -36,8 +56,10 @@ export function baseHeaders(init?: ApiResponseInit) {
   const headers = new Headers(init?.headers);
   headers.set("Access-Control-Allow-Origin", "*");
   headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key, X-Request-ID");
-  headers.set("Access-Control-Expose-Headers", "X-Request-ID, X-RateLimit-Remaining, X-Response-Time, Retry-After, Content-Disposition");
+  headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key, X-Request-ID, If-None-Match");
+  headers.set("Access-Control-Max-Age", "86400");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Access-Control-Expose-Headers", "X-Request-ID, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-Response-Time, Retry-After, Content-Disposition, ETag, Deprecation, Sunset, Link, X-Truncated, X-Total-Returned");
   headers.set("X-Response-Time", `${init?.responseTimeMs ?? 0}ms`);
   if (init?.rateLimitRemaining !== undefined) {
     headers.set("X-RateLimit-Remaining", String(init.rateLimitRemaining));

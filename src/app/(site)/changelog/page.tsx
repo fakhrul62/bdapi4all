@@ -2,6 +2,30 @@ export const metadata = { title: "Changelog" };
 
 export default function ChangelogPage() {
   const releases = [
+    {
+      version: "v1.3.0",
+      date: "December 21, 2026",
+      title: "Faster, more reliable, and real data",
+      description: "Public responses are now served from the CDN, search is ranked, census figures are real, and new datasets and integrations are available.",
+      features: [
+        "CDN caching with ETag/304 for public data; cached responses do not use your rate limit",
+        "Ranked, typo-tolerant search across every dataset, including geography",
+        "BBS 2022 census area and population for divisions and districts; upazila coordinates",
+        "2027 public holidays with general/executive-order category and moon-sighting flags",
+        "New: Bangla (Bongabdo) and Hijri calendar, number-to-words, taka in words, vehicle plate validator",
+        "New: weather and air quality per district, reverse geocoding, boundary GeoJSON",
+        "New: self-serve API keys, embeddable widgets, an MCP server for AI assistants, weekly data snapshots",
+        "?lang=bn|en adds localized name/title/description fields; GraphQL over GET is cacheable",
+        "SDKs 1.1 with API keys, pagination helpers and smarter retries",
+      ],
+      fixes: [
+        "Invalid parameters return 400 (was 422); an invalid API key returns 401 instead of being ignored",
+        "Removed generated area and population figures that were not real census data",
+        "Prayer times and holidays use the Dhaka date (they were a day behind between 00:00 and 06:00)",
+        "Export pages through large datasets in a stable order and reports truncation",
+        "The event stream is admin-only; validators are never cached by shared caches",
+      ],
+    },
     { version: "Portal update", date: "October 12, 2026", title: "A clearer, more useful developer portal", description: "Improved navigation, mobile layouts, documentation search, and live request workflows.", features: ["Mobile navigation and active page links", "Searchable documentation with direct links to the selected endpoint in the playground", "Copy feedback, request cancellation, loading states, and geography pagination"], fixes: ["Corrected stale homepage counts and removed simulated live status claims", "Added proper not-found pages for unknown documentation URLs"] },
     {
       version: "v1.2.0",

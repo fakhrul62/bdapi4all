@@ -5,8 +5,9 @@ import { detectOperator } from "@/lib/mobile";
 import { errorResponse, optionsResponse } from "@/lib/response";
 import {
   isValidBdMobile,
-  isValidNid,
+  describeNid,
   isValidPostcode,
+  parseVehiclePlate,
   isValidTin,
   normalizeMobileNumber,
   parseSearchParams,
@@ -19,16 +20,17 @@ const schemas = {
   tin: z.object({ tin: z.string().trim().min(1) }),
   mobile: z.object({ number: z.string().trim().min(1) }),
   postcode: z.object({ postcode: z.string().trim().min(1) }),
+  vehicle: z.object({ plate: z.string().trim().min(1).max(60) }),
 };
 
 export async function GET(request: Request, ctx: RouteContext<"/api/v1/validate/[type]">) {
   return handleApi(request, async () => {
     const { type } = await ctx.params;
 
-    if (!["nid", "tin", "mobile", "postcode"].includes(type)) {
+    if (!["nid", "tin", "mobile", "postcode", "vehicle"].includes(type)) {
       throw errorResponse(
         "NOT_FOUND",
-        "Supported validators are nid, tin, mobile, and postcode.",
+        "Supported validators are nid, tin, mobile, postcode, and vehicle.",
         404,
         { docsPath: "/docs/validators" },
       );
@@ -40,16 +42,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/v1/validate/
       async () => {
         if (type === "nid") {
           const query = parseSearchParams(request, schemas.nid);
-          return {
-            nid: query.nid,
-            valid: isValidNid(query.nid),
-            format:
-              query.nid.length === 10
-                ? "smart-card"
-                : query.nid.length === 13 || query.nid.length === 17
-                  ? "legacy"
-                  : "unknown",
-          };
+          return { nid: query.nid, ...describeNid(query.nid), note: "Format check only: it does not confirm the number was issued." };
         }
 
         if (type === "tin") {
@@ -72,6 +65,11 @@ export async function GET(request: Request, ctx: RouteContext<"/api/v1/validate/
           };
         }
 
+        if (type === "vehicle") {
+          const query = parseSearchParams(request, schemas.vehicle);
+          return { plate: query.plate, ...parseVehiclePlate(query.plate) };
+        }
+
         const query = parseSearchParams(request, schemas.postcode);
         return {
           postcode: query.postcode,
@@ -83,7 +81,8 @@ export async function GET(request: Request, ctx: RouteContext<"/api/v1/validate/
 
     return {
       data,
-      cacheControl: "public, s-maxage=600, stale-while-revalidate=300",
+      // Inputs can be personal identifiers: never store them in shared caches.
+      cacheControl: "private, no-store",
     };
   });
 }

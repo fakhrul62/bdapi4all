@@ -841,11 +841,18 @@ model HealthFacility {
 }
 
 model Holiday {
-  id      Int      @id @default(autoincrement())
-  date    DateTime
-  name_en String
-  name_bn String
-  type    String
+  id             Int      @id @default(autoincrement())
+  date           DateTime
+  name_en        String
+  name_bn        String
+  type           String
+  /// general | executive_order | optional
+  category       String?
+  /// True when the date can move by a day after moon sighting.
+  moon_dependent Boolean  @default(false)
+  /// Set when the holiday applies only to some districts.
+  region         String?
+  source         String?
 
   @@index([date])
   @@map("holidays")
@@ -941,4 +948,20 @@ model DataQualityIssue {
   @@index([issue_type])
   @@index([resolved])
   @@map("data_quality_issues")
+}
+
+/// Scheduled-job leases and run history. Also the keep-alive heartbeat row that stops
+/// a free-tier database from being paused for inactivity.
+model SystemJob {
+  name             String    @id
+  locked_until     DateTime?
+  last_started_at  DateTime?
+  last_finished_at DateTime?
+  last_status      String?
+  last_error       String?
+  last_duration_ms Int?
+  run_count        Int       @default(0)
+  updated_at       DateTime  @default(now()) @updatedAt
+
+  @@map("system_jobs")
 }

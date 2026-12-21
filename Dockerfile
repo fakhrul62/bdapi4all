@@ -22,7 +22,8 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG NEXT_PUBLIC_API_BASE_URL=https://bdapi4all.vercel.app/api/v1
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
-RUN npm run build
+# public/ may be empty (and so absent from git); the runtime stage copies it.
+RUN mkdir -p public && npm run build
 
 # Production runtime stage
 FROM base AS runner
@@ -40,6 +41,9 @@ COPY --from=builder --chown=nextjs:nodejs /src/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /src/public ./public
 
 USER nextjs
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -qO- "http://127.0.0.1:${PORT:-3000}/api/v1/health" >/dev/null || exit 1
 
 EXPOSE 3000
 ENV PORT=3000

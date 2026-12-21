@@ -1,0 +1,2204 @@
+{
+ "dataset": "constituencies",
+ "title": "Jatiya Sangsad (parliament) constituencies",
+ "source": {
+  "name": "Wikipedia: List of constituencies of the Jatiya Sangsad (based on Election Commission delimitation)",
+  "url": "https://en.wikipedia.org/wiki/List_of_constituencies_of_the_Jatiya_Sangsad",
+  "licence": "CC BY-SA 4.0",
+  "retrieved_at": "2026-12-21"
+ },
+ "notes": "Boundaries change with each Election Commission delimitation; voters_2018 is the 2018 electoral roll where Wikipedia lists it.",
+ "records": [
+  {
+   "id": 1,
+   "number": 1,
+   "name": "Panchagarh-1",
+   "district": "Panchagarh",
+   "area": "Panchagarh Sadar Upazila, Tetulia Upazila and Atwari Upazila"
+  },
+  {
+   "id": 2,
+   "number": 2,
+   "name": "Panchagarh-2",
+   "district": "Panchagarh",
+   "area": "Debiganj Upazila and Boda Upazila"
+  },
+  {
+   "id": 3,
+   "number": 3,
+   "name": "Thakurgaon-1",
+   "district": "Thakurgaon",
+   "area": "Thakurgaon Sadar Upazila, Ruhia Upazila and Bhully Upazila"
+  },
+  {
+   "id": 4,
+   "number": 4,
+   "name": "Thakurgaon-2",
+   "district": "Thakurgaon",
+   "area": "Baliadangi Upazila, Haripur Upazila and two union parishads of Ranisankail Upazila: Dharmaghar, and Kashipur"
+  },
+  {
+   "id": 5,
+   "number": 5,
+   "name": "Thakurgaon-3",
+   "district": "Thakurgaon",
+   "area": "Pirganj Upazila and Ranisankail Upazila excluding Dharmagarh Union, Kashipur Union"
+  },
+  {
+   "id": 6,
+   "number": 6,
+   "name": "Dinajpur-1",
+   "district": "Dinajpur",
+   "area": "Birganj Upazila and Kaharole Upazila"
+  },
+  {
+   "id": 7,
+   "number": 7,
+   "name": "Dinajpur-2",
+   "district": "Dinajpur",
+   "area": "Biral Upazila and Bochaganj Upazila"
+  },
+  {
+   "id": 8,
+   "number": 8,
+   "name": "Dinajpur-3",
+   "district": "Dinajpur",
+   "area": "Dinajpur Sadar Upazila"
+  },
+  {
+   "id": 9,
+   "number": 9,
+   "name": "Dinajpur-4",
+   "district": "Dinajpur",
+   "area": "Chirirbandar Upazila and Khansama Upazila"
+  },
+  {
+   "id": 10,
+   "number": 10,
+   "name": "Dinajpur-5",
+   "district": "Dinajpur",
+   "area": "Fulbari Upazila and Parbatipur Upazila"
+  },
+  {
+   "id": 11,
+   "number": 11,
+   "name": "Dinajpur-6",
+   "district": "Dinajpur",
+   "area": "Nawabganj Upazila, Birampur Upazila, Hakimpur Upazila and Ghoraghat Upazila"
+  },
+  {
+   "id": 12,
+   "number": 12,
+   "name": "Nilphamari-1",
+   "district": "Nilphamari",
+   "area": "Dimla Upazila and Domar Upazila"
+  },
+  {
+   "id": 13,
+   "number": 13,
+   "name": "Nilphamari-2",
+   "district": "Nilphamari",
+   "area": "Nilphamari Sadar Upazila"
+  },
+  {
+   "id": 14,
+   "number": 14,
+   "name": "Nilphamari-3",
+   "district": "Nilphamari",
+   "area": "Jaldhaka Upazila"
+  },
+  {
+   "id": 15,
+   "number": 15,
+   "name": "Nilphamari-4",
+   "district": "Nilphamari",
+   "area": "Saidpur Upazila Kishoreganj Upazila"
+  },
+  {
+   "id": 16,
+   "number": 16,
+   "name": "Lalmonirhat-1",
+   "district": "Lalmonirhat",
+   "area": "Patgram Upazila and Hatibandha Upazila"
+  },
+  {
+   "id": 17,
+   "number": 17,
+   "name": "Lalmonirhat-2",
+   "district": "Lalmonirhat",
+   "area": "Aditmari Upazila and Kaliganj Upazila"
+  },
+  {
+   "id": 18,
+   "number": 18,
+   "name": "Lalmonirhat-3",
+   "district": "Lalmonirhat",
+   "area": "Lalmonirhat Sadar Upazila"
+  },
+  {
+   "id": 19,
+   "number": 19,
+   "name": "Rangpur-1",
+   "district": "Rangpur",
+   "area": "Gangachhara Upazila and Wards 1-8 of Rangpur City Corporation"
+  },
+  {
+   "id": 20,
+   "number": 20,
+   "name": "Rangpur-2",
+   "district": "Rangpur",
+   "area": "Badarganj Upazila and Taraganj Upazila"
+  },
+  {
+   "id": 21,
+   "number": 21,
+   "name": "Rangpur-3",
+   "district": "Rangpur",
+   "area": "Rangpur Sadar Upazila and Wards 9-33 of Rangpur City Corporation"
+  },
+  {
+   "id": 22,
+   "number": 22,
+   "name": "Rangpur-4",
+   "district": "Rangpur",
+   "area": "Kaunia Upazila and Pirgachha Upazila"
+  },
+  {
+   "id": 23,
+   "number": 23,
+   "name": "Rangpur-5",
+   "district": "Rangpur",
+   "area": "Mithapukur Upazila"
+  },
+  {
+   "id": 24,
+   "number": 24,
+   "name": "Rangpur-6",
+   "district": "Rangpur",
+   "area": "Pirganj Upazila"
+  },
+  {
+   "id": 25,
+   "number": 25,
+   "name": "Kurigram-1",
+   "district": "Kurigram",
+   "area": "Bhurungamari Upazila and Nageshwari Upazila"
+  },
+  {
+   "id": 26,
+   "number": 26,
+   "name": "Kurigram-2",
+   "district": "Kurigram",
+   "area": "Kurigram Sadar Upazila, Rajarhat Upazila and Phulbari Upazila, Kurigram"
+  },
+  {
+   "id": 27,
+   "number": 27,
+   "name": "Kurigram-3",
+   "district": "Kurigram",
+   "area": "part of Ulipur Upazila and part of Chilmari Upazila"
+  },
+  {
+   "id": 28,
+   "number": 28,
+   "name": "Kurigram-4",
+   "district": "Kurigram",
+   "area": "Raomari Upazila, Char Rajibpur Upazila, part of Chilmari Upazila and part of Ulipur Upazila"
+  },
+  {
+   "id": 29,
+   "number": 29,
+   "name": "Gaibandha-1",
+   "district": "Gaibandha",
+   "area": "Sundarganj Upazila"
+  },
+  {
+   "id": 30,
+   "number": 30,
+   "name": "Gaibandha-2",
+   "district": "Gaibandha",
+   "area": "Gaibandha Sadar Upazila"
+  },
+  {
+   "id": 31,
+   "number": 31,
+   "name": "Gaibandha-3",
+   "district": "Gaibandha",
+   "area": "Palashbari Upazila and Sadullapur Upazila"
+  },
+  {
+   "id": 32,
+   "number": 32,
+   "name": "Gaibandha-4",
+   "district": "Gaibandha",
+   "area": "Gobindaganj Upazila"
+  },
+  {
+   "id": 33,
+   "number": 33,
+   "name": "Gaibandha-5",
+   "district": "Gaibandha",
+   "area": "Sughatta Upazila and Phulchhari Upazila"
+  },
+  {
+   "id": 34,
+   "number": 34,
+   "name": "Joypurhat-1",
+   "district": "Joypurhat",
+   "area": "Joypurhat Sadar Upazila and Panchbibi Upazila"
+  },
+  {
+   "id": 35,
+   "number": 35,
+   "name": "Joypurhat-2",
+   "district": "Joypurhat",
+   "area": "Akkelpur Upazila, Kalai Upazila and Khetlal Upazila"
+  },
+  {
+   "id": 36,
+   "number": 36,
+   "name": "Bogra-1",
+   "district": "Bogra",
+   "area": "Sariakandi Upazila and Sonatala Upazila"
+  },
+  {
+   "id": 37,
+   "number": 37,
+   "name": "Bogra-2",
+   "district": "Bogra",
+   "area": "Shibganj Upazila and Mokamtola Upazila"
+  },
+  {
+   "id": 38,
+   "number": 38,
+   "name": "Bogra-3",
+   "district": "Bogra",
+   "area": "Adamdighi Upazila and Dhupchanchia Upazila"
+  },
+  {
+   "id": 39,
+   "number": 39,
+   "name": "Bogra-4",
+   "district": "Bogra",
+   "area": "Kahaloo Upazila and Nandigram Upazila"
+  },
+  {
+   "id": 40,
+   "number": 40,
+   "name": "Bogra-5",
+   "district": "Bogra",
+   "area": "Sherpur Upazila and Dhunat"
+  },
+  {
+   "id": 41,
+   "number": 41,
+   "name": "Bogra-6",
+   "district": "Bogra",
+   "area": "Bogra Sadar Upazila"
+  },
+  {
+   "id": 42,
+   "number": 42,
+   "name": "Bogra-7",
+   "district": "Bogra",
+   "area": "Gabtali Upazila and Shajahanpur Upazila"
+  },
+  {
+   "id": 43,
+   "number": 43,
+   "name": "Chapai Nawabganj-1",
+   "district": "Chapai Nawabganj",
+   "area": "Shibganj Upazila"
+  },
+  {
+   "id": 44,
+   "number": 44,
+   "name": "Chapai Nawabganj-2",
+   "district": "Chapai Nawabganj",
+   "area": "Bholahat Upazila, Gomastapur Upazila and Nachole Upazila"
+  },
+  {
+   "id": 45,
+   "number": 45,
+   "name": "Chapai Nawabganj-3",
+   "district": "Chapai Nawabganj",
+   "area": "Chapai Nawabganj Sadar Upazila"
+  },
+  {
+   "id": 46,
+   "number": 46,
+   "name": "Naogaon-1",
+   "district": "Naogaon",
+   "area": "Sapahar Upazila, Porsha Upazila and Niamatpur Upazila"
+  },
+  {
+   "id": 47,
+   "number": 47,
+   "name": "Naogaon-2",
+   "district": "Naogaon",
+   "area": "Patnitala Upazila and Dhamoirhat Upazila"
+  },
+  {
+   "id": 48,
+   "number": 48,
+   "name": "Naogaon-3",
+   "district": "Naogaon",
+   "area": "Mohadevpur Upazila and Badalgachhi Upazila"
+  },
+  {
+   "id": 49,
+   "number": 49,
+   "name": "Naogaon-4",
+   "district": "Naogaon",
+   "area": "Manda Upazila"
+  },
+  {
+   "id": 50,
+   "number": 50,
+   "name": "Naogaon-5",
+   "district": "Naogaon",
+   "area": "Naogaon Sadar Upazila"
+  },
+  {
+   "id": 51,
+   "number": 51,
+   "name": "Naogaon-6",
+   "district": "Naogaon",
+   "area": "Raninagar Upazila and Atrai Upazila"
+  },
+  {
+   "id": 52,
+   "number": 52,
+   "name": "Rajshahi-1",
+   "district": "Rajshahi",
+   "area": "Tanore Upazila and Godagari Upazila"
+  },
+  {
+   "id": 53,
+   "number": 53,
+   "name": "Rajshahi-2",
+   "district": "Rajshahi",
+   "area": "Rajshahi City Corporation"
+  },
+  {
+   "id": 54,
+   "number": 54,
+   "name": "Rajshahi-3",
+   "district": "Rajshahi",
+   "area": "Mohanpur Upazila and Paba Upazila"
+  },
+  {
+   "id": 55,
+   "number": 55,
+   "name": "Rajshahi-4",
+   "district": "Rajshahi",
+   "area": "Bagmara Upazila"
+  },
+  {
+   "id": 56,
+   "number": 56,
+   "name": "Rajshahi-5",
+   "district": "Rajshahi",
+   "area": "Durgapur Upazila and Puthia Upazila"
+  },
+  {
+   "id": 57,
+   "number": 57,
+   "name": "Rajshahi-6",
+   "district": "Rajshahi",
+   "area": "Charghat Upazila and Bagha Upazila"
+  },
+  {
+   "id": 58,
+   "number": 58,
+   "name": "Natore-1",
+   "district": "Natore",
+   "area": "Bagatipara Upazila and Lalpur Upazila"
+  },
+  {
+   "id": 59,
+   "number": 59,
+   "name": "Natore-2",
+   "district": "Natore",
+   "area": "Natore Sadar Upazila and Naldanga Upazila"
+  },
+  {
+   "id": 60,
+   "number": 60,
+   "name": "Natore-3",
+   "district": "Natore",
+   "area": "Singra Upazila"
+  },
+  {
+   "id": 61,
+   "number": 61,
+   "name": "Natore-4",
+   "district": "Natore",
+   "area": "Baraigram Upazila and Gurudaspur Upazila"
+  },
+  {
+   "id": 62,
+   "number": 62,
+   "name": "Sirajganj-1",
+   "district": "Sirajganj",
+   "area": "Kazipur Upazila and five union parishads of Sirajganj Sadar Upazila: Bagbati, Bohuli, Mechhra, Ratankandi and Chhongachha"
+  },
+  {
+   "id": 63,
+   "number": 63,
+   "name": "Sirajganj-2",
+   "district": "Sirajganj",
+   "area": "Kamarkhanda Upazila, Sirajganj Municipality and five union parishads of Sirajganj Sadar Upazila: Kalia Haripur, Kawakhola, Khokshabari, Soydabad and Shialkol"
+  },
+  {
+   "id": 64,
+   "number": 64,
+   "name": "Sirajganj-3",
+   "district": "Sirajganj",
+   "area": "Raiganj Upazila and Tarash Upazila"
+  },
+  {
+   "id": 65,
+   "number": 65,
+   "name": "Sirajganj-4",
+   "district": "Sirajganj",
+   "area": "Ullahpara Upazila"
+  },
+  {
+   "id": 66,
+   "number": 66,
+   "name": "Sirajganj-5",
+   "district": "Sirajganj",
+   "area": "Belkuchi Upazila and Chauhali Upazila"
+  },
+  {
+   "id": 67,
+   "number": 67,
+   "name": "Sirajganj-6",
+   "district": "Sirajganj",
+   "area": "Shahjadpur Upazila"
+  },
+  {
+   "id": 68,
+   "number": 68,
+   "name": "Pabna-1",
+   "district": "Pabna",
+   "area": "Santhia Upazila, Bera Municipality and four union parishads of Bera Upazila: Chakla, Haturia Nakalia, Kytola and Nutan Bharenga"
+  },
+  {
+   "id": 69,
+   "number": 69,
+   "name": "Pabna-2",
+   "district": "Pabna",
+   "area": "Sujanagar Upazila and the five southernmost union parishads of Bera Upazila: Dhalar Char, Jatsakhni, Masundia, Puran Bharenga and Ruppur"
+  },
+  {
+   "id": 70,
+   "number": 70,
+   "name": "Pabna-3",
+   "district": "Pabna",
+   "area": "Bhangura Upazila, Chatmohar Upazila and Faridpur Upazila"
+  },
+  {
+   "id": 71,
+   "number": 71,
+   "name": "Pabna-4",
+   "district": "Pabna",
+   "area": "Atgharia Upazila and Ishwardi Upazila"
+  },
+  {
+   "id": 72,
+   "number": 72,
+   "name": "Pabna-5",
+   "district": "Pabna",
+   "area": "Pabna Sadar Upazila"
+  },
+  {
+   "id": 73,
+   "number": 73,
+   "name": "Meherpur-1",
+   "district": "Meherpur",
+   "area": "Meherpur Sadar Upazila and Mujibnagar Upazila"
+  },
+  {
+   "id": 74,
+   "number": 74,
+   "name": "Meherpur-2",
+   "district": "Meherpur",
+   "area": "Gangni Upazila"
+  },
+  {
+   "id": 75,
+   "number": 75,
+   "name": "Kushtia-1",
+   "district": "Kushtia",
+   "area": "Daulatpur Upazila"
+  },
+  {
+   "id": 76,
+   "number": 76,
+   "name": "Kushtia-2",
+   "district": "Kushtia",
+   "area": "Mirpur Upazila and Bheramara Upazila"
+  },
+  {
+   "id": 77,
+   "number": 77,
+   "name": "Kushtia-3",
+   "district": "Kushtia",
+   "area": "Kushtia Sadar Upazila"
+  },
+  {
+   "id": 78,
+   "number": 78,
+   "name": "Kushtia-4",
+   "district": "Kushtia",
+   "area": "Khoksa Upazila and Kumarkhali Upazila"
+  },
+  {
+   "id": 79,
+   "number": 79,
+   "name": "Chuadanga-1",
+   "district": "Chuadanga",
+   "area": "Alamdanga Upazila, and all but two unions of Chuadanga Sadar Upazila: Begumpur and Titudaha"
+  },
+  {
+   "id": 80,
+   "number": 80,
+   "name": "Chuadanga-2",
+   "district": "Chuadanga",
+   "area": "Two unions of Chuadanga Sadar Upazila: Begumpur and Titudaha, Damurhuda Upazila and Jibannagar Upazila"
+  },
+  {
+   "id": 81,
+   "number": 81,
+   "name": "Jhenaidah-1",
+   "district": "Jhenaidah",
+   "area": "Shailkupa Upazila"
+  },
+  {
+   "id": 82,
+   "number": 82,
+   "name": "Jhenaidah-2",
+   "district": "Jhenaidah",
+   "area": "Harinakunda Upazila and all but four union parishads of Jhenaidah Sadar Upazila: Fursandi, Ghorshal, Moharajpur, and Naldanga"
+  },
+  {
+   "id": 83,
+   "number": 83,
+   "name": "Jhenaidah-3",
+   "district": "Jhenaidah",
+   "area": "Maheshpur Upazila, and Kotchandpur Upazila"
+  },
+  {
+   "id": 84,
+   "number": 84,
+   "name": "Jhenaidah-4",
+   "district": "Jhenaidah",
+   "area": "Kaliganj Upazila and four union parishads of Jhenaidah Sadar Upazila: Fursandi, Ghorshal, Moharajpur, and Naldanga"
+  },
+  {
+   "id": 85,
+   "number": 85,
+   "name": "Jessore-1",
+   "district": "Jessore",
+   "area": "Sharsha Upazila"
+  },
+  {
+   "id": 86,
+   "number": 86,
+   "name": "Jessore-2",
+   "district": "Jessore",
+   "area": "Chaugachha Upazila, and Jhikargachha Upazila"
+  },
+  {
+   "id": 87,
+   "number": 87,
+   "name": "Jessore-3",
+   "district": "Jessore",
+   "area": "All union parishads of Jessore Sadar Upazila except Basundia"
+  },
+  {
+   "id": 88,
+   "number": 88,
+   "name": "Jessore-4",
+   "district": "Jessore",
+   "area": "Bagherpara Upazila, Abhaynagar Upazila and one union parishad of Jessore Sadar Upazila: Basundia"
+  },
+  {
+   "id": 89,
+   "number": 89,
+   "name": "Jessore-5",
+   "district": "Jessore",
+   "area": "Manirampur Upazila"
+  },
+  {
+   "id": 90,
+   "number": 90,
+   "name": "Jessore-6",
+   "district": "Jessore",
+   "area": "Keshabpur Upazila"
+  },
+  {
+   "id": 91,
+   "number": 91,
+   "name": "Magura-1",
+   "district": "Magura",
+   "area": "Sreepur Upazila, Magura Sadar Upazila (not include Shotrujitpur Union, Gopalgram Union, Kuciamora Union, Berilpur Union)."
+  },
+  {
+   "id": 92,
+   "number": 92,
+   "name": "Magura-2",
+   "district": "Magura",
+   "area": "Mohammadpur Upazila, Shatrujitpur Union, Gopalgram Union, Kuciamora Union, Berilpur Union"
+  },
+  {
+   "id": 93,
+   "number": 93,
+   "name": "Narail-1",
+   "district": "Narail",
+   "area": "Kalia Upazila and five union parishads of Narail Sadar Upazila: Bhadrabila, Bichhali, Kalora, Shaikhati and Singasolpur"
+  },
+  {
+   "id": 94,
+   "number": 94,
+   "name": "Narail-2",
+   "district": "Narail",
+   "area": "Lohagara Upazila and eight union parishads of Narail Sadar Upazila:Auria, Banshgram, Chandibarpur, Habakhali, Maij Para, Mulia, Sahabad and Tularampur"
+  },
+  {
+   "id": 95,
+   "number": 95,
+   "name": "Bagerhat-1",
+   "district": "Bagerhat",
+   "area": "Fakirhat Upazilla, Mollahat Upazilla, and Chitalmari Upazilla"
+  },
+  {
+   "id": 96,
+   "number": 96,
+   "name": "Bagerhat-2",
+   "district": "Bagerhat",
+   "area": "Bagerhat Sadar Upazilla and Kachua Upazilla"
+  },
+  {
+   "id": 97,
+   "number": 97,
+   "name": "Bagerhat-3",
+   "district": "Bagerhat",
+   "area": "Mongla Upazila, Rampal Upazila and Port of Mongla"
+  },
+  {
+   "id": 98,
+   "number": 98,
+   "name": "Bagerhat-4",
+   "district": "Bagerhat",
+   "area": "Morrelganj Upazila and Sarankhola Upazila"
+  },
+  {
+   "id": 99,
+   "number": 99,
+   "name": "Khulna-1",
+   "district": "Khulna",
+   "area": "Dacope Upazila and Batiaghata Upazila"
+  },
+  {
+   "id": 100,
+   "number": 100,
+   "name": "Khulna-2",
+   "district": "Khulna",
+   "area": "16 wards of Khulna City Corporation"
+  },
+  {
+   "id": 101,
+   "number": 101,
+   "name": "Khulna-3",
+   "district": "Khulna",
+   "area": "15 wards of Khulna City Corporation and two Union Parishad of Dighalia Upazila"
+  },
+  {
+   "id": 102,
+   "number": 102,
+   "name": "Khulna-4",
+   "district": "Khulna",
+   "area": "Rupsha Upazila, Terokhada Upazila, Barakpur, Dighalia, Gazirhat and Shenhati union parishads of Dighalia Upazila."
+  },
+  {
+   "id": 103,
+   "number": 103,
+   "name": "Khulna-5",
+   "district": "Khulna",
+   "area": "Dumuria Upazila, Phultala Upazila, Khan Jahan Ali Thana, Gilatala Cantonment, and Atra Gilatala Union"
+  },
+  {
+   "id": 104,
+   "number": 104,
+   "name": "Khulna-6",
+   "district": "Khulna",
+   "area": "Koyra Upazila and Paikgachha Upazila"
+  },
+  {
+   "id": 105,
+   "number": 105,
+   "name": "Satkhira-1",
+   "district": "Satkhira",
+   "area": "Kalaroa Upazila and Tala Upazila"
+  },
+  {
+   "id": 106,
+   "number": 106,
+   "name": "Satkhira-2",
+   "district": "Satkhira",
+   "area": "Satkhira Sadar Upazila"
+  },
+  {
+   "id": 107,
+   "number": 107,
+   "name": "Satkhira-3",
+   "district": "Satkhira",
+   "area": "Assasuni, Debhata upazilas and the four northernmost union parishads of Kaliganj Upazila: Bhara Simla, Champaphul, Nalta and Tarali"
+  },
+  {
+   "id": 108,
+   "number": 108,
+   "name": "Satkhira-4",
+   "district": "Satkhira",
+   "area": "Shyamnagar Upazila and all but the four northernmost union parishads of Kaliganj Upazila: Bhara Simla, Champaphul, Nalta, and Tarali"
+  },
+  {
+   "id": 109,
+   "number": 109,
+   "name": "Barguna-1",
+   "district": "Barguna",
+   "area": "Barguna Sadar Upazila, Amtali Upazila and Taltali Upazila",
+   "voters_2018": 414402
+  },
+  {
+   "id": 110,
+   "number": 110,
+   "name": "Barguna-2",
+   "district": "Barguna",
+   "area": "Bamna Upazila, Patharghata Upazila and Betagi Upazila",
+   "voters_2018": 268366
+  },
+  {
+   "id": 111,
+   "number": 111,
+   "name": "Patuakhali-1",
+   "district": "Patuakhali",
+   "area": "Patuakhali Sadar Upazila, Mirzaganj Upazila and Dumki Upazila",
+   "voters_2018": 393474
+  },
+  {
+   "id": 112,
+   "number": 112,
+   "name": "Patuakhali-2",
+   "district": "Patuakhali",
+   "area": "Bauphal Upazila",
+   "voters_2018": 251873
+  },
+  {
+   "id": 113,
+   "number": 113,
+   "name": "Patuakhali-3",
+   "district": "Patuakhali",
+   "area": "Dashmina Upazila, Galachipa Upazila",
+   "voters_2018": 298675
+  },
+  {
+   "id": 114,
+   "number": 114,
+   "name": "Patuakhali-4",
+   "district": "Patuakhali",
+   "area": "Kalapara Upazila, Rangabali Upazila",
+   "voters_2018": 249035
+  },
+  {
+   "id": 115,
+   "number": 115,
+   "name": "Bhola-1",
+   "district": "Bhola",
+   "area": "Bhola Sadar Upazila",
+   "voters_2018": 310048
+  },
+  {
+   "id": 116,
+   "number": 116,
+   "name": "Bhola-2",
+   "district": "Bhola",
+   "area": "Burhanuddin Upazila and Daulatkhan Upazila",
+   "voters_2018": 297221
+  },
+  {
+   "id": 117,
+   "number": 117,
+   "name": "Bhola-3",
+   "district": "Bhola",
+   "area": "Lalmohan Upazila and Tazumuddin Upazila",
+   "voters_2018": 293604
+  },
+  {
+   "id": 118,
+   "number": 118,
+   "name": "Bhola-4",
+   "district": "Bhola",
+   "area": "Char Fasson Upazila and Manpura Upazila",
+   "voters_2018": 372948
+  },
+  {
+   "id": 119,
+   "number": 119,
+   "name": "Barisal-1",
+   "district": "Barisal",
+   "area": "Agailjhara Upazila and Gaurnadi Upazila",
+   "voters_2018": 258034
+  },
+  {
+   "id": 120,
+   "number": 120,
+   "name": "Barisal-2",
+   "district": "Barisal",
+   "area": "Banaripara Upazila and Wazirpur Upazila",
+   "voters_2018": 302644
+  },
+  {
+   "id": 121,
+   "number": 121,
+   "name": "Barisal-3",
+   "district": "Barisal",
+   "area": "Babuganj Upazila and Muladi Upazila",
+   "voters_2018": 254024
+  },
+  {
+   "id": 122,
+   "number": 122,
+   "name": "Barisal-4",
+   "district": "Barisal",
+   "area": "Hizla Upazila and Mehendiganj Upazila",
+   "voters_2018": 323573
+  },
+  {
+   "id": 123,
+   "number": 123,
+   "name": "Barisal-5",
+   "district": "Barisal",
+   "area": "Barishal City Corporation and Barisal Sadar Upazila",
+   "voters_2018": 397514
+  },
+  {
+   "id": 124,
+   "number": 124,
+   "name": "Barisal-6",
+   "district": "Barisal",
+   "area": "Bakerganj Upazila",
+   "voters_2018": 245840
+  },
+  {
+   "id": 125,
+   "number": 125,
+   "name": "Jhalokati-1",
+   "district": "Jhalokati",
+   "area": "Rajapur Upazila and Kathalia Upazila",
+   "voters_2018": 178888
+  },
+  {
+   "id": 126,
+   "number": 126,
+   "name": "Jhalokati-2",
+   "district": "Jhalokati",
+   "area": "Jhalokati Sadar Upazila and Nalchity Upazila",
+   "voters_2018": 290404
+  },
+  {
+   "id": 127,
+   "number": 127,
+   "name": "Pirojpur-1",
+   "district": "Pirojpur",
+   "area": "Pirojpur Sadar Upazila, Nazirpur Upazila and Nesarabad (Swarupkati) Upazila",
+   "voters_2018": 419106
+  },
+  {
+   "id": 128,
+   "number": 128,
+   "name": "Pirojpur-2",
+   "district": "Pirojpur",
+   "area": "Bhandaria Upazila, Kawkhali Upazila, Pirojpur and Zianagar Upazila",
+   "voters_2018": 220535
+  },
+  {
+   "id": 129,
+   "number": 129,
+   "name": "Pirojpur-3",
+   "district": "Pirojpur",
+   "area": "Mathbaria Upazila",
+   "voters_2018": 189862
+  },
+  {
+   "id": 130,
+   "number": 130,
+   "name": "Tangail-1",
+   "district": "Tangail",
+   "area": "Dhanbari Upazila & Madhupur Upazila",
+   "voters_2018": 364991
+  },
+  {
+   "id": 131,
+   "number": 131,
+   "name": "Tangail-2",
+   "district": "Tangail",
+   "area": "Bhuapur Upazila & Gopalpur Upazila",
+   "voters_2018": 348670
+  },
+  {
+   "id": 132,
+   "number": 132,
+   "name": "Tangail-3",
+   "district": "Tangail",
+   "area": "Ghatail Upazila",
+   "voters_2018": 318546
+  },
+  {
+   "id": 133,
+   "number": 133,
+   "name": "Tangail-4",
+   "district": "Tangail",
+   "area": "Kalihati Upazila",
+   "voters_2018": 311088
+  },
+  {
+   "id": 134,
+   "number": 134,
+   "name": "Tangail-5",
+   "district": "Tangail",
+   "area": "Tangail Sadar Upazila",
+   "voters_2018": 380338
+  },
+  {
+   "id": 135,
+   "number": 135,
+   "name": "Tangail-6",
+   "district": "Tangail",
+   "area": "Delduar Upazila and Nagarpur Upazila.",
+   "voters_2018": 390446
+  },
+  {
+   "id": 136,
+   "number": 136,
+   "name": "Tangail-7",
+   "district": "Tangail",
+   "area": "Mirzapur Upazila",
+   "voters_2018": 322673
+  },
+  {
+   "id": 137,
+   "number": 137,
+   "name": "Tangail-8",
+   "district": "Tangail",
+   "area": "Basail Upazila & Sakhipur Upazila",
+   "voters_2018": 346646
+  },
+  {
+   "id": 138,
+   "number": 138,
+   "name": "Jamalpur-1",
+   "district": "Jamalpur",
+   "area": "Baksiganj Upazila and Dewanganj Upazila"
+  },
+  {
+   "id": 139,
+   "number": 139,
+   "name": "Jamalpur-2",
+   "district": "Jamalpur",
+   "area": "Islampur Upazila"
+  },
+  {
+   "id": 140,
+   "number": 140,
+   "name": "Jamalpur-3",
+   "district": "Jamalpur",
+   "area": "Madarganj Upazila and Melandaha Upazila"
+  },
+  {
+   "id": 141,
+   "number": 141,
+   "name": "Jamalpur-4",
+   "district": "Jamalpur",
+   "area": "Sarishabari Upazila"
+  },
+  {
+   "id": 142,
+   "number": 142,
+   "name": "Jamalpur-5",
+   "district": "Jamalpur",
+   "area": "Jamalpur Sadar Upazila"
+  },
+  {
+   "id": 143,
+   "number": 143,
+   "name": "Sherpur-1",
+   "district": "Sherpur",
+   "area": "Sherpur Sadar Upazila"
+  },
+  {
+   "id": 144,
+   "number": 144,
+   "name": "Sherpur-2",
+   "district": "Sherpur",
+   "area": "Nakla Upazila and Nalitabari Upazila"
+  },
+  {
+   "id": 145,
+   "number": 145,
+   "name": "Sherpur-3",
+   "district": "Sherpur",
+   "area": "Sreebardi Upazila and Jhenaigati Upazila"
+  },
+  {
+   "id": 146,
+   "number": 146,
+   "name": "Mymensingh-1",
+   "district": "Mymensingh",
+   "area": "Haluaghat Upazila and Dhobaura Upazila"
+  },
+  {
+   "id": 147,
+   "number": 147,
+   "name": "Mymensingh-2",
+   "district": "Mymensingh",
+   "area": "Phulpur Upazila and Tarakanda Upazila"
+  },
+  {
+   "id": 148,
+   "number": 148,
+   "name": "Mymensingh-3",
+   "district": "Mymensingh",
+   "area": "Gauripur Upazila"
+  },
+  {
+   "id": 149,
+   "number": 149,
+   "name": "Mymensingh-4",
+   "district": "Mymensingh",
+   "area": "Mymensingh Sadar Upazila and Mymensingh City Corporation"
+  },
+  {
+   "id": 150,
+   "number": 150,
+   "name": "Mymensingh-5",
+   "district": "Mymensingh",
+   "area": "Muktagachha Upazila"
+  },
+  {
+   "id": 151,
+   "number": 151,
+   "name": "Mymensingh-6",
+   "district": "Mymensingh",
+   "area": "Fulbaria Upazila"
+  },
+  {
+   "id": 152,
+   "number": 152,
+   "name": "Mymensingh-7",
+   "district": "Mymensingh",
+   "area": "Trishal Upazila"
+  },
+  {
+   "id": 153,
+   "number": 153,
+   "name": "Mymensingh-8",
+   "district": "Mymensingh",
+   "area": "Ishwarganj Upazila"
+  },
+  {
+   "id": 154,
+   "number": 154,
+   "name": "Mymensingh-9",
+   "district": "Mymensingh",
+   "area": "Nandail Upazila"
+  },
+  {
+   "id": 155,
+   "number": 155,
+   "name": "Mymensingh-10",
+   "district": "Mymensingh",
+   "area": "Gaffargaon Upazila and South Gafargaon Upazila"
+  },
+  {
+   "id": 156,
+   "number": 156,
+   "name": "Mymensingh-11",
+   "district": "Mymensingh",
+   "area": "Bhaluka Upazila"
+  },
+  {
+   "id": 157,
+   "number": 157,
+   "name": "Netrokona-1",
+   "district": "Netrokona",
+   "area": "Kalmakanda Upazila and Durgapur Upazila"
+  },
+  {
+   "id": 158,
+   "number": 158,
+   "name": "Netrokona-2",
+   "district": "Netrokona",
+   "area": "Netrokona Sadar Upazila and Barhatta Upazila"
+  },
+  {
+   "id": 159,
+   "number": 159,
+   "name": "Netrokona-3",
+   "district": "Netrokona",
+   "area": "Atpara Upazila and Kendua Upazila"
+  },
+  {
+   "id": 160,
+   "number": 160,
+   "name": "Netrokona-4",
+   "district": "Netrokona",
+   "area": "Khaliajuri Upazila, Madan Upazila and Mohanganj Upazila"
+  },
+  {
+   "id": 161,
+   "number": 161,
+   "name": "Netrokona-5",
+   "district": "Netrokona",
+   "area": "Purbadhala Upazila"
+  },
+  {
+   "id": 162,
+   "number": 162,
+   "name": "Kishoreganj-1",
+   "district": "Kishoreganj",
+   "area": "Hossainpur Upazila and Kishoreganj Sadar Upazila",
+   "voters_2018": 430193
+  },
+  {
+   "id": 163,
+   "number": 163,
+   "name": "Kishoreganj-2",
+   "district": "Kishoreganj",
+   "area": "Katiadi Upazila and Pakundia Upazila",
+   "voters_2018": 417420
+  },
+  {
+   "id": 164,
+   "number": 164,
+   "name": "Kishoreganj-3",
+   "district": "Kishoreganj",
+   "area": "Tarail Upazila and Karimganj Upazila",
+   "voters_2018": 347209
+  },
+  {
+   "id": 165,
+   "number": 165,
+   "name": "Kishoreganj-4",
+   "district": "Kishoreganj",
+   "area": "Austagram Upazila, Itna Upazila and Mithamain Upazila",
+   "voters_2018": 320246
+  },
+  {
+   "id": 166,
+   "number": 166,
+   "name": "Kishoreganj-5",
+   "district": "Kishoreganj",
+   "area": "Bajitpur Upazila and Nikli Upazila",
+   "voters_2018": 278708
+  },
+  {
+   "id": 167,
+   "number": 167,
+   "name": "Kishoreganj-6",
+   "district": "Kishoreganj",
+   "area": "Bhairab Upazila and Kuliarchar Upazila",
+   "voters_2018": 332651
+  },
+  {
+   "id": 168,
+   "number": 168,
+   "name": "Manikganj-1",
+   "district": "Manikganj",
+   "area": "Daulatpur, Ghior Upazila and Shivalaya Upazila",
+   "voters_2018": 384610
+  },
+  {
+   "id": 169,
+   "number": 169,
+   "name": "Manikganj-2",
+   "district": "Manikganj",
+   "area": "Harirampur Upazila, Singair Upazila and Three union from Manikganj Sadar Upazila",
+   "voters_2018": 406245
+  },
+  {
+   "id": 170,
+   "number": 170,
+   "name": "Manikganj-3",
+   "district": "Manikganj",
+   "area": "Saturia Upazila and all but three Union of Manikganj Sadar Upazila",
+   "voters_2018": 319722
+  },
+  {
+   "id": 171,
+   "number": 171,
+   "name": "Munshiganj-1",
+   "district": "Munshiganj",
+   "area": "Sirajdikhan Upazila & Sreenagar Upazila",
+   "voters_2018": 440532
+  },
+  {
+   "id": 172,
+   "number": 172,
+   "name": "Munshiganj-2",
+   "district": "Munshiganj",
+   "area": "Louhajang Upazila & Tongibari Upazila",
+   "voters_2018": 305987
+  },
+  {
+   "id": 173,
+   "number": 173,
+   "name": "Munshiganj-3",
+   "district": "Munshiganj",
+   "area": "Munshiganj Sadar Upazila & Gazaria Upazila",
+   "voters_2018": 416681
+  },
+  {
+   "id": 174,
+   "number": 174,
+   "name": "Dhaka-1",
+   "district": "Dhaka",
+   "area": "Dohar Upazila and Nawabganj Upazila",
+   "voters_2018": 440287
+  },
+  {
+   "id": 175,
+   "number": 175,
+   "name": "Dhaka-2",
+   "district": "Dhaka",
+   "area": "3 wards (55-57) of DSCC, 7 unions of Keraniganj Upazila and 3 unions of Savar Upazila.",
+   "voters_2018": 494346
+  },
+  {
+   "id": 176,
+   "number": 176,
+   "name": "Dhaka-3",
+   "district": "Dhaka",
+   "area": "5 unions of Keraniganj Upazila",
+   "voters_2018": 311617
+  },
+  {
+   "id": 177,
+   "number": 177,
+   "name": "Dhaka-4",
+   "district": "Dhaka",
+   "area": "5 wards(47, 51-54) of DSCC and 1 unions of Shyampur Thana",
+   "voters_2018": 245813
+  },
+  {
+   "id": 178,
+   "number": 178,
+   "name": "Dhaka-5",
+   "district": "Dhaka",
+   "area": "14 wards (48-50, 60-70) of DSCC and 4 union parishads.",
+   "voters_2018": 450608
+  },
+  {
+   "id": 179,
+   "number": 179,
+   "name": "Dhaka-6",
+   "district": "Dhaka",
+   "area": "11 wards (34, 37-46) of DSCC",
+   "voters_2018": 269315
+  },
+  {
+   "id": 180,
+   "number": 180,
+   "name": "Dhaka-7",
+   "district": "Dhaka",
+   "area": "13 wards (23-36) of DSCC",
+   "voters_2018": 328181
+  },
+  {
+   "id": 181,
+   "number": 181,
+   "name": "Dhaka-8",
+   "district": "Dhaka",
+   "area": "9 wards (8-13, 19-21) of DSCC",
+   "voters_2018": 264664
+  },
+  {
+   "id": 182,
+   "number": 182,
+   "name": "Dhaka-9",
+   "district": "Dhaka",
+   "area": "7 wards (1-7) of DSCC and 3 union parishads.",
+   "voters_2018": 425501
+  },
+  {
+   "id": 183,
+   "number": 183,
+   "name": "Dhaka-10",
+   "district": "Dhaka",
+   "area": "6 wards (14-18, 22) of DSCC",
+   "voters_2018": 313744
+  },
+  {
+   "id": 184,
+   "number": 184,
+   "name": "Dhaka-11",
+   "district": "Dhaka",
+   "area": "9 wards of DNCC.",
+   "voters_2018": 415455
+  },
+  {
+   "id": 185,
+   "number": 185,
+   "name": "Dhaka-12",
+   "district": "Dhaka",
+   "area": "6 wards of DNCC",
+   "voters_2018": 339840
+  },
+  {
+   "id": 186,
+   "number": 186,
+   "name": "Dhaka-13",
+   "district": "Dhaka",
+   "area": "7 wards of DNCC",
+   "voters_2018": 372775
+  },
+  {
+   "id": 187,
+   "number": 187,
+   "name": "Dhaka-14",
+   "district": "Dhaka",
+   "area": "6 wards of DNCC and 1 union of Savar Upazila: Kaundia",
+   "voters_2018": 406444
+  },
+  {
+   "id": 188,
+   "number": 188,
+   "name": "Dhaka-15",
+   "district": "Dhaka",
+   "area": "4 wards of DNCC",
+   "voters_2018": 340480
+  },
+  {
+   "id": 189,
+   "number": 189,
+   "name": "Dhaka-16",
+   "district": "Dhaka",
+   "area": "4 wards of DNCC",
+   "voters_2018": 374154
+  },
+  {
+   "id": 190,
+   "number": 190,
+   "name": "Dhaka-17",
+   "district": "Dhaka",
+   "area": "4 wards of DNCC and Dhaka Cantonment",
+   "voters_2018": 313875
+  },
+  {
+   "id": 191,
+   "number": 191,
+   "name": "Dhaka-18",
+   "district": "Dhaka",
+   "area": "14 wards of DNCC",
+   "voters_2018": 555773
+  },
+  {
+   "id": 192,
+   "number": 192,
+   "name": "Dhaka-19",
+   "district": "Dhaka",
+   "area": "Savar Upazila except Kaundia Union",
+   "voters_2018": 746947
+  },
+  {
+   "id": 193,
+   "number": 193,
+   "name": "Dhaka-20",
+   "district": "Dhaka",
+   "area": "Dhamrai Upazila",
+   "voters_2018": 320223
+  },
+  {
+   "id": 194,
+   "number": 194,
+   "name": "Gazipur-1",
+   "district": "Gazipur",
+   "area": "Kaliakair Upazila and Gazipur City Corporation ward 1-18.",
+   "voters_2018": 664519
+  },
+  {
+   "id": 195,
+   "number": 195,
+   "name": "Gazipur-2",
+   "district": "Gazipur",
+   "area": "Rajendrapur Cantonment and Gazipur City Corporation ward 19-32.",
+   "voters_2018": 745734
+  },
+  {
+   "id": 196,
+   "number": 196,
+   "name": "Gazipur-3",
+   "district": "Gazipur",
+   "area": "Sreepur Upazila, Gazipur and three Union of Gazipur Sadar Upazila",
+   "voters_2018": 436667
+  },
+  {
+   "id": 197,
+   "number": 197,
+   "name": "Gazipur-4",
+   "district": "Gazipur",
+   "area": "Kapasia Upazila",
+   "voters_2018": 267394
+  },
+  {
+   "id": 198,
+   "number": 198,
+   "name": "Gazipur-5",
+   "district": "Gazipur",
+   "area": "Kaliganj Upazila, One union from Gazipur Sadar Upazila and Gazipur City Corporation Ward 40-42",
+   "voters_2018": 302555
+  },
+  {
+   "id": 199,
+   "number": 199,
+   "name": "Narsingdi-1",
+   "district": "Narsingdi",
+   "area": "part of Narsingdi Sadar Upazila",
+   "voters_2018": 380095
+  },
+  {
+   "id": 200,
+   "number": 200,
+   "name": "Narsingdi-2",
+   "district": "Narsingdi",
+   "area": "Palash Upazila and part of Narsingdi Sadar Upazila",
+   "voters_2018": 234373
+  },
+  {
+   "id": 201,
+   "number": 201,
+   "name": "Narsingdi-3",
+   "district": "Narsingdi",
+   "area": "Shibpur Upazila",
+   "voters_2018": 224610
+  },
+  {
+   "id": 202,
+   "number": 202,
+   "name": "Narsingdi-4",
+   "district": "Narsingdi",
+   "area": "Monohardi Upazila and Belabo Upazila",
+   "voters_2018": 341742
+  },
+  {
+   "id": 203,
+   "number": 203,
+   "name": "Narsingdi-5",
+   "district": "Narsingdi",
+   "area": "Raipura Upazila",
+   "voters_2018": 371536
+  },
+  {
+   "id": 204,
+   "number": 204,
+   "name": "Narayanganj-1",
+   "district": "Narayanganj",
+   "area": "Rupganj Upazila",
+   "voters_2018": 349791
+  },
+  {
+   "id": 205,
+   "number": 205,
+   "name": "Narayanganj-2",
+   "district": "Narayanganj",
+   "area": "Araihazar Upazila",
+   "voters_2018": 283867
+  },
+  {
+   "id": 206,
+   "number": 206,
+   "name": "Narayanganj-3",
+   "district": "Narayanganj",
+   "area": "Sonargaon Upazila",
+   "voters_2018": 303872
+  },
+  {
+   "id": 207,
+   "number": 207,
+   "name": "Narayanganj-4",
+   "district": "Narayanganj",
+   "area": "Fatullah Thana and Siddhirganj Thana",
+   "voters_2018": 651099
+  },
+  {
+   "id": 208,
+   "number": 208,
+   "name": "Narayanganj-5",
+   "district": "Narayanganj",
+   "area": "Part of Narayanganj Sadar Upazila and Bandar Upazila",
+   "voters_2018": 445616
+  },
+  {
+   "id": 209,
+   "number": 209,
+   "name": "Rajbari-1",
+   "district": "Rajbari",
+   "area": "Rajbari Sadar Upazila and Goalanda Upazila",
+   "voters_2018": 346619
+  },
+  {
+   "id": 210,
+   "number": 210,
+   "name": "Rajbari-2",
+   "district": "Rajbari",
+   "area": "Baliakandi Upazila and Pangsha Upazila",
+   "voters_2018": 462473
+  },
+  {
+   "id": 211,
+   "number": 211,
+   "name": "Faridpur-1",
+   "district": "Faridpur",
+   "area": "Alfadanga Upazila, Boalmari Upazila & Madhukhali Upazila",
+   "voters_2018": 410501
+  },
+  {
+   "id": 212,
+   "number": 212,
+   "name": "Faridpur-2",
+   "district": "Faridpur",
+   "area": "Nagarkanda Upazila, Saltha Upazila and One union from Sadarpur Upazila",
+   "voters_2018": 287370
+  },
+  {
+   "id": 213,
+   "number": 213,
+   "name": "Faridpur-3",
+   "district": "Faridpur",
+   "area": "Faridpur Sadar Upazila",
+   "voters_2018": 353469
+  },
+  {
+   "id": 214,
+   "number": 214,
+   "name": "Faridpur-4",
+   "district": "Faridpur",
+   "area": "Bhanga Upazila, Charbhadrasan Upazila and all but one of Sadarpur Upazila",
+   "voters_2018": 370695
+  },
+  {
+   "id": 215,
+   "number": 215,
+   "name": "Gopalganj-1",
+   "district": "Gopalganj",
+   "area": "Muksudpur Upazila and Seven Union from Kashiani Upazila",
+   "voters_2018": 321450
+  },
+  {
+   "id": 216,
+   "number": 216,
+   "name": "Gopalganj-2",
+   "district": "Gopalganj",
+   "area": "Gopalganj Sadar Upazila and Seven Union from Kashiani Upazila",
+   "voters_2018": 311822
+  },
+  {
+   "id": 217,
+   "number": 217,
+   "name": "Gopalganj-3",
+   "district": "Gopalganj",
+   "area": "Kotalipara Upazila & Tungipara Upazila",
+   "voters_2018": 246685
+  },
+  {
+   "id": 218,
+   "number": 218,
+   "name": "Madaripur-1",
+   "district": "Madaripur",
+   "area": "Shibchar Upazila",
+   "voters_2018": 245095
+  },
+  {
+   "id": 219,
+   "number": 219,
+   "name": "Madaripur-2",
+   "district": "Madaripur",
+   "area": "Rajoir Upazila Madaripur Municipality and ten union from Madaripur Sadar Upazila",
+   "voters_2018": 347230
+  },
+  {
+   "id": 220,
+   "number": 220,
+   "name": "Madaripur-3",
+   "district": "Madaripur",
+   "area": "Kalkini Upazila and five union of Madaripur Sadar Upazila",
+   "voters_2018": 297955
+  },
+  {
+   "id": 221,
+   "number": 221,
+   "name": "Shariatpur-1",
+   "district": "Shariatpur",
+   "area": "Shariatpur Sadar Upazila and Zajira Upazila",
+   "voters_2018": 296018
+  },
+  {
+   "id": 222,
+   "number": 222,
+   "name": "Shariatpur-2",
+   "district": "Shariatpur",
+   "area": "Naria Upazila and Shakhipur Thana",
+   "voters_2018": 310343
+  },
+  {
+   "id": 223,
+   "number": 223,
+   "name": "Shariatpur-3",
+   "district": "Shariatpur",
+   "area": "Gosairhat Upazila, Damudya Upazila, Bhedarganj Thana",
+   "voters_2018": 255295
+  },
+  {
+   "id": 224,
+   "number": 224,
+   "name": "Sunamganj-1",
+   "district": "Sunamganj",
+   "area": "Dharampasha Upazila, Tahirpur Upazila, Jamalganj Upazila and Madhyanagar Upazila"
+  },
+  {
+   "id": 225,
+   "number": 225,
+   "name": "Sunamganj-2",
+   "district": "Sunamganj",
+   "area": "Derai Upazila and Shalla Upazila"
+  },
+  {
+   "id": 226,
+   "number": 226,
+   "name": "Sunamganj-3",
+   "district": "Sunamganj",
+   "area": "Jagannathpur Upazila and Shantiganj Upazila"
+  },
+  {
+   "id": 227,
+   "number": 227,
+   "name": "Sunamganj-4",
+   "district": "Sunamganj",
+   "area": "Bishwamvarpur Upazila and Sunamganj Sadar Upazila"
+  },
+  {
+   "id": 228,
+   "number": 228,
+   "name": "Sunamganj-5",
+   "district": "Sunamganj",
+   "area": "Chhatak Upazila and Dowarabazar Upazila"
+  },
+  {
+   "id": 229,
+   "number": 229,
+   "name": "Sylhet-1",
+   "district": "Sylhet",
+   "area": "36 wards of SCC and Sylhet Sadar Upazila"
+  },
+  {
+   "id": 230,
+   "number": 230,
+   "name": "Sylhet-2",
+   "district": "Sylhet",
+   "area": "Bishwanath Upazila, Osmani Nagar Upazila and Balaganj Upazila"
+  },
+  {
+   "id": 231,
+   "number": 231,
+   "name": "Sylhet-3",
+   "district": "Sylhet",
+   "area": "6 wards of SCC, Dakshin Surma Upazila and Fenchuganj Upazila"
+  },
+  {
+   "id": 232,
+   "number": 232,
+   "name": "Sylhet-4",
+   "district": "Sylhet",
+   "area": "Gowainghat Upazila, Jaintiapur Upazila and Companiganj Upazila"
+  },
+  {
+   "id": 233,
+   "number": 233,
+   "name": "Sylhet-5",
+   "district": "Sylhet",
+   "area": "Kanaighat Upazila and Zakiganj Upazila"
+  },
+  {
+   "id": 234,
+   "number": 234,
+   "name": "Sylhet-6",
+   "district": "Sylhet",
+   "area": "Beanibazar Upazila and Golapganj Upazila"
+  },
+  {
+   "id": 235,
+   "number": 235,
+   "name": "Moulvibazar-1",
+   "district": "Moulvibazar",
+   "area": "Barlekha Upazila and Juri Upazila"
+  },
+  {
+   "id": 236,
+   "number": 236,
+   "name": "Moulvibazar-2",
+   "district": "Moulvibazar",
+   "area": "Kulaura Upazila"
+  },
+  {
+   "id": 237,
+   "number": 237,
+   "name": "Moulvibazar-3",
+   "district": "Moulvibazar",
+   "area": "Moulvibazar Sadar Upazila and Rajnagar Upazila"
+  },
+  {
+   "id": 238,
+   "number": 238,
+   "name": "Moulvibazar-4",
+   "district": "Moulvibazar",
+   "area": "Sreemangal Upazila and Kamalganj Upazila"
+  },
+  {
+   "id": 239,
+   "number": 239,
+   "name": "Habiganj-1",
+   "district": "Habiganj",
+   "area": "Nabiganj Upazila and Bahubal Upazila"
+  },
+  {
+   "id": 240,
+   "number": 240,
+   "name": "Habiganj-2",
+   "district": "Habiganj",
+   "area": "Ajmiriganj Upazila and Baniyachong Upazila"
+  },
+  {
+   "id": 241,
+   "number": 241,
+   "name": "Habiganj-3",
+   "district": "Habiganj",
+   "area": "Habiganj Sadar Upazila and Lakhai Upazila"
+  },
+  {
+   "id": 242,
+   "number": 242,
+   "name": "Habiganj-4",
+   "district": "Habiganj",
+   "area": "Chunarughat Upazila and Madhabpur Upazila"
+  },
+  {
+   "id": 243,
+   "number": 243,
+   "name": "Brahmanbaria-1",
+   "district": "Brahmanbaria",
+   "area": "Nasirnagar Upazila"
+  },
+  {
+   "id": 244,
+   "number": 244,
+   "name": "Brahmanbaria-2",
+   "district": "Brahmanbaria",
+   "area": "Ashuganj Upazila and Sarail Upazila"
+  },
+  {
+   "id": 245,
+   "number": 245,
+   "name": "Brahmanbaria-3",
+   "district": "Brahmanbaria",
+   "area": "Brahmanbaria Sadar Upazila and Bijoynagar Upazila"
+  },
+  {
+   "id": 246,
+   "number": 246,
+   "name": "Brahmanbaria-4",
+   "district": "Brahmanbaria",
+   "area": "Akhaura Upazila and Kasba Upazila"
+  },
+  {
+   "id": 247,
+   "number": 247,
+   "name": "Brahmanbaria-5",
+   "district": "Brahmanbaria",
+   "area": "Nabinagar Upazila"
+  },
+  {
+   "id": 248,
+   "number": 248,
+   "name": "Brahmanbaria-6",
+   "district": "Brahmanbaria",
+   "area": "Bancharampur Upazila and part of Nabinagar Upazila"
+  },
+  {
+   "id": 249,
+   "number": 249,
+   "name": "Comilla-1",
+   "district": "Comilla",
+   "area": "Daudkandi Upazila and Meghna Upazila"
+  },
+  {
+   "id": 250,
+   "number": 250,
+   "name": "Comilla-2",
+   "district": "Comilla",
+   "area": "Homna Upazila and Titas Upazila"
+  },
+  {
+   "id": 251,
+   "number": 251,
+   "name": "Comilla-3",
+   "district": "Comilla",
+   "area": "Muradnagar Upazila and Bangra Upazila"
+  },
+  {
+   "id": 252,
+   "number": 252,
+   "name": "Comilla-4",
+   "district": "Comilla",
+   "area": "Debidwar Upazila"
+  },
+  {
+   "id": 253,
+   "number": 253,
+   "name": "Comilla-5",
+   "district": "Comilla",
+   "area": "Brahmanpara Upazila and Burichang Upazila"
+  },
+  {
+   "id": 254,
+   "number": 254,
+   "name": "Comilla-6",
+   "district": "Comilla",
+   "area": "Comilla City Corporation, Comilla Adarsha Sadar Upazila, Comilla Sadar Dakshin Upazila and Comilla Cantonment."
+  },
+  {
+   "id": 255,
+   "number": 255,
+   "name": "Comilla-7",
+   "district": "Comilla",
+   "area": "Chandina Upazila"
+  },
+  {
+   "id": 256,
+   "number": 256,
+   "name": "Comilla-8",
+   "district": "Comilla",
+   "area": "Barura Upazila"
+  },
+  {
+   "id": 257,
+   "number": 257,
+   "name": "Comilla-9",
+   "district": "Comilla",
+   "area": "Laksham and Monohorgonj"
+  },
+  {
+   "id": 258,
+   "number": 258,
+   "name": "Comilla-10",
+   "district": "Comilla",
+   "area": "Lalmai Upazilla and Nangalkot Upazilla"
+  },
+  {
+   "id": 259,
+   "number": 259,
+   "name": "Comilla-11",
+   "district": "Comilla",
+   "area": "Chauddagram Upazila"
+  },
+  {
+   "id": 260,
+   "number": 260,
+   "name": "Chandpur-1",
+   "district": "Chandpur",
+   "area": "Kachua Upazila"
+  },
+  {
+   "id": 261,
+   "number": 261,
+   "name": "Chandpur-2",
+   "district": "Chandpur",
+   "area": "Matlab Uttar Upazila and Matlab Dakshin Upazila"
+  },
+  {
+   "id": 262,
+   "number": 262,
+   "name": "Chandpur-3",
+   "district": "Chandpur",
+   "area": "Chandpur Sadar Upazila and Haimchar Upazila"
+  },
+  {
+   "id": 263,
+   "number": 263,
+   "name": "Chandpur-4",
+   "district": "Chandpur",
+   "area": "Faridganj Upazila"
+  },
+  {
+   "id": 264,
+   "number": 264,
+   "name": "Chandpur-5",
+   "district": "Chandpur",
+   "area": "Haziganj Upazila and Shahrasti Upazila"
+  },
+  {
+   "id": 265,
+   "number": 265,
+   "name": "Feni-1",
+   "district": "Feni",
+   "area": "Parshuram Upazila, Chhagalnaiya Upazila and Fulgazi Upazila"
+  },
+  {
+   "id": 266,
+   "number": 266,
+   "name": "Feni-2",
+   "district": "Feni",
+   "area": "Feni Sadar Upazila"
+  },
+  {
+   "id": 267,
+   "number": 267,
+   "name": "Feni-3",
+   "district": "Feni",
+   "area": "Sonagazi Upazila and Daganbhuiyan Upazila"
+  },
+  {
+   "id": 268,
+   "number": 268,
+   "name": "Noakhali-1",
+   "district": "Noakhali",
+   "area": "Chatkhil Upazila, Sonaimuri Upazila and four union parishads of Sonaimuri Upazila"
+  },
+  {
+   "id": 269,
+   "number": 269,
+   "name": "Noakhali-2",
+   "district": "Noakhali",
+   "area": "Senbagh Upazila and three union parishads of Sonaimuri Upazila"
+  },
+  {
+   "id": 270,
+   "number": 270,
+   "name": "Noakhali-3",
+   "district": "Noakhali",
+   "area": "Begumganj Upazila"
+  },
+  {
+   "id": 271,
+   "number": 271,
+   "name": "Noakhali-4",
+   "district": "Noakhali",
+   "area": "Subarnachar Upazila and Noakhali Sadar Upazila"
+  },
+  {
+   "id": 272,
+   "number": 272,
+   "name": "Noakhali-5",
+   "district": "Noakhali",
+   "area": "Companiganj Upazila and Kabirhat Upazila"
+  },
+  {
+   "id": 273,
+   "number": 273,
+   "name": "Noakhali-6",
+   "district": "Noakhali",
+   "area": "Hatiya Upazila"
+  },
+  {
+   "id": 274,
+   "number": 274,
+   "name": "Lakshmipur-1",
+   "district": "Lakshmipur",
+   "area": "Ramganj Upazila"
+  },
+  {
+   "id": 275,
+   "number": 275,
+   "name": "Lakshmipur-2",
+   "district": "Lakshmipur",
+   "area": "Raipur Upazila and seven union parishads of Lakshmipur Sadar Upazila and Basikpur Union of Chandraganj Upazila"
+  },
+  {
+   "id": 276,
+   "number": 276,
+   "name": "Lakshmipur-3",
+   "district": "Lakshmipur",
+   "area": "Other unions Lakshmipur Sadar Upazila and Chandraganj Upazila"
+  },
+  {
+   "id": 277,
+   "number": 277,
+   "name": "Lakshmipur-4",
+   "district": "Lakshmipur",
+   "area": "Kamalnagar Upazila and Ramgati Upazila."
+  },
+  {
+   "id": 278,
+   "number": 278,
+   "name": "Chittagong-1",
+   "district": "Chittagong",
+   "area": "Mirsharai Upazila"
+  },
+  {
+   "id": 279,
+   "number": 279,
+   "name": "Chittagong-2",
+   "district": "Chittagong",
+   "area": "Fatikchhari Upazila"
+  },
+  {
+   "id": 280,
+   "number": 280,
+   "name": "Chittagong-3",
+   "district": "Chittagong",
+   "area": "Sandwip Upazila"
+  },
+  {
+   "id": 281,
+   "number": 281,
+   "name": "Chittagong-4",
+   "district": "Chittagong",
+   "area": "Sitakunda Upazila and 2 wards of Chattogram City Corporation"
+  },
+  {
+   "id": 282,
+   "number": 282,
+   "name": "Chittagong-5",
+   "district": "Chittagong",
+   "area": "Hathazari Upazila and 2 wards of Chattogram City Corporation"
+  },
+  {
+   "id": 283,
+   "number": 283,
+   "name": "Chittagong-6",
+   "district": "Chittagong",
+   "area": "Raozan Upazila"
+  },
+  {
+   "id": 284,
+   "number": 284,
+   "name": "Chittagong-7",
+   "district": "Chittagong",
+   "area": "Rangunia Upazila and one Union Parishad of Boalkhali Upazila"
+  },
+  {
+   "id": 285,
+   "number": 285,
+   "name": "Chittagong-8",
+   "district": "Chittagong",
+   "area": "5 wards of Chattogram City Corporation and Boalkhali Upazila."
+  },
+  {
+   "id": 286,
+   "number": 286,
+   "name": "Chittagong-9",
+   "district": "Chittagong",
+   "area": "14 wards of Chattogram City Corporation."
+  },
+  {
+   "id": 287,
+   "number": 287,
+   "name": "Chittagong-10",
+   "district": "Chittagong",
+   "area": "8 wards of Chattogram City Corporation."
+  },
+  {
+   "id": 288,
+   "number": 288,
+   "name": "Chittagong-11",
+   "district": "Chittagong",
+   "area": "10 wards of Chattogram City Corporation."
+  },
+  {
+   "id": 289,
+   "number": 289,
+   "name": "Chittagong-12",
+   "district": "Chittagong",
+   "area": "Patiya Upazila"
+  },
+  {
+   "id": 290,
+   "number": 290,
+   "name": "Chittagong-13",
+   "district": "Chittagong",
+   "area": "Anwara Upazila and part of Patiya Upazila"
+  },
+  {
+   "id": 291,
+   "number": 291,
+   "name": "Chittagong-14",
+   "district": "Chittagong",
+   "area": "Chandanaish Upazila and six union parishads of Satkania Upazila"
+  },
+  {
+   "id": 292,
+   "number": 292,
+   "name": "Chittagong-15",
+   "district": "Chittagong",
+   "area": "Lohagara Upazila and six union parishads of Satkania Upazila"
+  },
+  {
+   "id": 293,
+   "number": 293,
+   "name": "Chittagong-16",
+   "district": "Chittagong",
+   "area": "Banshkhali Upazila"
+  },
+  {
+   "id": 294,
+   "number": 294,
+   "name": "Cox's Bazar-1",
+   "district": "Cox's Bazar",
+   "area": "Chakaria Upazila, Matamuhuri Upazila and Pekua Upazila"
+  },
+  {
+   "id": 295,
+   "number": 295,
+   "name": "Cox's Bazar-2",
+   "district": "Cox's Bazar",
+   "area": "Kutubdia Upazila and Maheshkhali Upazila"
+  },
+  {
+   "id": 296,
+   "number": 296,
+   "name": "Cox's Bazar-3",
+   "district": "Cox's Bazar",
+   "area": "Cox's Bazar Sadar Upazila, Eidgaon Upazila and Ramu Upazila"
+  },
+  {
+   "id": 297,
+   "number": 297,
+   "name": "Cox's Bazar-4",
+   "district": "Cox's Bazar",
+   "area": "Ukhia Upazila and Teknaf Upazila"
+  },
+  {
+   "id": 298,
+   "number": 298,
+   "name": "Khagrachari",
+   "district": "Khagrachari",
+   "area": "Khagrachari District"
+  },
+  {
+   "id": 299,
+   "number": 299,
+   "name": "Rangamati",
+   "district": "Rangamati",
+   "area": "Rangamati District"
+  },
+  {
+   "id": 300,
+   "number": 300,
+   "name": "Bandarban",
+   "district": "Bandarban",
+   "area": "Bandarban District"
+  }
+ ]
+}

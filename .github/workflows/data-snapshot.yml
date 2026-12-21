@@ -1,0 +1,45 @@
+name: Data snapshot
+
+# Weekly downloadable snapshot of every dataset (JSON, CSV, GeoJSON) as a GitHub
+# release, so people can use the data offline or load it into their own database.
+on:
+  schedule:
+    - cron: '15 6 * * 1'   # Mondays 06:15 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Download every dataset
+        env:
+          DUMP_BASE_URL: ${{ vars.API_BASE_URL || 'https://bdapi4all.vercel.app' }}
+        run: node scripts/build-data-dump.mjs
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="data-$(date -u +%Y-%m-%d)"
+          (cd data-dump && zip -qr ../bdapi4all-json.zip json manifest.json && zip -qr ../bdapi4all-csv.zip csv manifest.json && zip -qr ../bdapi4all-geojson.zip geo)
+          gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" bdapi4all-json.zip bdapi4all-csv.zip bdapi4all-geojson.zip \
+            --title "Data snapshot $(date -u +%Y-%m-%d)" \
+            --notes "Weekly snapshot of every BDApi4All dataset. Keep each dataset's attribution (see https://bdapi4all.vercel.app/sources). Boundaries: BBS / OCHA ROAP via geoBoundaries, CC BY 3.0 IGO." \
+            --latest=false

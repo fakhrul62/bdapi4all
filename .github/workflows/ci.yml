@@ -55,6 +55,9 @@ jobs:
       - name: Apply database migrations
         run: npx prisma migrate deploy
 
+      - name: Check migrations match the Prisma schema
+        run: npx prisma migrate status
+
       - name: Run security and API regression tests
         run: npm test
 
@@ -89,9 +92,12 @@ jobs:
       - name: Install and import packed TypeScript SDK
         run: |
           mkdir -p "$RUNNER_TEMP/sdk-consumer"
-          npm install --prefix "$RUNNER_TEMP/sdk-consumer" "$RUNNER_TEMP/bdapi4all-sdk-1.0.0.tgz" --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/sdk-consumer" "$RUNNER_TEMP"/bdapi4all-sdk-*.tgz --ignore-scripts
           cd "$RUNNER_TEMP/sdk-consumer"
           node --input-type=module -e "import { BdApiClient } from '@bdapi4all/sdk'; new BdApiClient();"
+
+      - name: Compile the CLI
+        run: npx tsc -p packages/cli/tsconfig.json && node packages/cli/dist/cli.js help > /dev/null
 
       - name: Run Type Check
         run: npm run typecheck
@@ -110,3 +116,13 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           node scripts/smoke-test.mjs
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build the production image
+        run: docker build --tag bdapi4all:ci .

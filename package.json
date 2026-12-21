@@ -29,7 +29,12 @@
     "data:seed-postcodes": "tsx scripts/seed-postcodes.ts",
     "data:download-health-facilities": "python scripts/download-health-facilities.py",
     "data:import-health-facilities": "tsx scripts/import-health-facilities.ts",
-    "data:repair": "tsx scripts/repair-data.ts"
+    "data:repair": "tsx scripts/repair-data.ts",
+    "data:seed-holidays": "tsx scripts/seed-holidays.ts",
+    "data:census": "tsx scripts/seed-geo-enrichment.ts",
+    "vercel-build": "node scripts/vercel-build.mjs",
+    "db:migrate": "prisma migrate deploy",
+    "smoke": "node scripts/smoke-test.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -44,12 +49,11 @@
     "@upstash/ratelimit": "^2.2.0",
     "@upstash/redis": "^1.34.3",
     "adhan": "^4.4.6",
-    "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "graphql": "17.0.2",
     "lucide-react": "^1.68.0",
-    "next": "16.4.5",
+    "next": "16.5.3",
     "next-themes": "^0.4.6",
     "pg": "^8.23.1",
     "react": "19.3.1",
@@ -65,7 +69,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.5.3",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prisma": "^7.10.1",
@@ -78,7 +82,11 @@
     "mysql2": "3.24.5",
     "@next/eslint-plugin-next": {
       "fast-glob": "npm:tinyglobby@0.2.15"
-    }
+    },
+    "cross-spawn": "7.1.2",
+    "effect": "3.22.6",
+    "semver": "7.8.6",
+    "minimatch@10": "11.0.19"
   },
   "engines": {
     "node": "24.x"

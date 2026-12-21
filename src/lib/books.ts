@@ -3,7 +3,7 @@ import { CACHE_TTL, withCache } from "@/lib/cache";
 import { prisma } from "@/lib/db";
 
 const paginationSchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
+  page: z.coerce.number().int().min(1).max(1000, "page must be at most 1000; narrow the query with filters instead.").default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 

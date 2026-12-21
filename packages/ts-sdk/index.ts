@@ -24,6 +24,8 @@ export type QueryParams = Record<string, string | number | boolean | undefined>;
 
 export type BdApiClientOptions = {
   baseUrl?: string;
+  /** Optional key for a higher rate limit. Sent as the X-API-Key header. */
+  apiKey?: string;
   timeout?: number;
   retries?: number;
   retryDelay?: number;
@@ -38,6 +40,7 @@ const DEFAULT_BASE_URL = "https://bdapi4all.vercel.app/api/v1";
 
 export class BdApiClient {
   private baseUrl: string;
+  private apiKey?: string;
   private timeout: number;
   private retries: number;
   private retryDelay: number;
@@ -47,7 +50,8 @@ export class BdApiClient {
   private cache = new Map<string, CacheEntry<unknown>>();
 
   constructor(options: BdApiClientOptions = {}) {
-    this.baseUrl = options.baseUrl ?? DEFAULT_BASE_URL;
+    this.baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
+    this.apiKey = options.apiKey;
     this.timeout = options.timeout ?? 10000;
     this.retries = options.retries ?? 3;
     this.retryDelay = options.retryDelay ?? 500;
@@ -98,10 +102,15 @@ export class BdApiClient {
   }
 
   private async request<T>(path: string, params?: QueryParams): Promise<T> {
+    return (await this.requestWithMeta<T>(path, params)).data;
+  }
+
+  /** Like the typed methods, but also returns `meta` (pagination and notes). */
+  async requestWithMeta<T>(path: string, params?: QueryParams): Promise<{ data: T; meta?: Record<string, unknown> }> {
     const cacheKey = this.getCacheKey(path, params);
 
     if (this.cacheEnabled) {
-      const cached = this.cache.get(cacheKey) as CacheEntry<T> | undefined;
+      const cached = this.cache.get(cacheKey) as CacheEntry<{ data: T; meta?: Record<string, unknown> }> | undefined;
       if (cached && cached.expires > Date.now()) {
         this.cache.delete(cacheKey);
         this.cache.set(cacheKey, cached);
@@ -113,45 +122,65 @@ export class BdApiClient {
     let lastError: Error | null = null;
 
     for (let attempt = 0; attempt <= this.retries; attempt++) {
+      let retryAfterMs: number | null = null;
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), this.timeout);
+        const headers: Record<string, string> = { Accept: "application/json" };
+        if (this.apiKey) headers["X-API-Key"] = this.apiKey;
 
-        const response = await fetch(this.buildUrl(path, params), {
-          signal: controller.signal,
-          headers: { Accept: "application/json" },
-        });
+        let response: Response;
+        try {
+          response = await fetch(this.buildUrl(path, params), { signal: controller.signal, headers });
+        } finally {
+          clearTimeout(timeoutId);
+        }
 
-        clearTimeout(timeoutId);
+        const payload = (await response.json().catch(() => null)) as ApiResponse<T> | null;
 
-        const payload: ApiResponse<T> = await response.json();
-
-        if (!payload.success) {
-          throw new BdApiError(
-            payload.error?.code ?? "UNKNOWN_ERROR",
-            payload.error?.message ?? "Unknown API error",
+        if (!response.ok || !payload?.success) {
+          const error = new BdApiError(
+            payload?.error?.code ?? `HTTP_${response.status}`,
+            payload?.error?.message ?? `Request failed with status ${response.status}`,
             response.status,
-            payload.error?.docs,
+            payload?.error?.docs,
           );
+          // Only rate limits and server errors are worth retrying; 4xx means the request is wrong.
+          if (response.status !== 429 && response.status < 500) throw error;
+          const retryAfter = Number(response.headers.get("retry-after"));
+          if (Number.isFinite(retryAfter) && retryAfter > 0) retryAfterMs = retryAfter * 1000;
+          lastError = error;
+        } else {
+          const value = { data: payload.data, meta: payload.meta };
+          if (this.cacheEnabled) {
+            this.rememberCacheEntry(cacheKey, { value, expires: Date.now() + this.cacheTtl });
+          }
+          return value;
         }
-
-        if (this.cacheEnabled) {
-          this.rememberCacheEntry(cacheKey, {
-            value: payload.data,
-            expires: Date.now() + this.cacheTtl,
-          });
-        }
-
-        return payload.data;
       } catch (error) {
+        if (error instanceof BdApiError && error.status !== 429 && error.status < 500) throw error;
         lastError = error instanceof Error ? error : new Error(String(error));
-        if (attempt < this.retries) {
-          await this.sleep(this.retryDelay * Math.pow(2, attempt));
-        }
+      }
+
+      if (attempt < this.retries) {
+        await this.sleep(retryAfterMs ?? this.retryDelay * Math.pow(2, attempt));
       }
     }
 
     throw lastError ?? new Error("Request failed");
+  }
+
+  /**
+   * Iterate every item of a paginated list, fetching pages lazily.
+   * for await (const district of client.paginate("/districts")) { ... }
+   */
+  async *paginate<T = unknown>(path: string, params: QueryParams = {}, pageSize = 100): AsyncGenerator<T> {
+    for (let page = 1; page <= 1000; page++) {
+      const { data, meta } = await this.requestWithMeta<T[]>(path, { ...params, page, limit: pageSize });
+      for (const item of data) yield item;
+      const pagination = meta?.pagination as { total_pages?: number } | undefined;
+      if (!data.length || !pagination?.total_pages || page >= pagination.total_pages) return;
+    }
   }
 
   clearCache(): void {
@@ -234,8 +263,9 @@ export class BdApiClient {
     return this.request<unknown[]>("/mobile/operators");
   }
 
-  async validate(type: string, value: string) {
-    return this.request<unknown>(`/validate/${type}`, { [type]: value });
+  async validate(type: "nid" | "tin" | "mobile" | "postcode", value: string) {
+    // The mobile validator's parameter is named `number`; the others match the type.
+    return this.request<unknown>(`/validate/${type}`, { [type === "mobile" ? "number" : type]: value });
   }
 
   async toBengali(text: string) {
@@ -264,6 +294,10 @@ export class BdApiClient {
 
   async searchEncyclopedia(category: string, q: string, params?: QueryParams) {
     return this.request<unknown>(`/${category}/search`, { q, ...params });
+  }
+
+  async getHealth() {
+    return this.request<unknown>("/health");
   }
 
   async getFixtures() {

@@ -20,13 +20,17 @@ async function main() {
   const count = await prisma.division.count();
   if (count > 0) {
     console.log(`Seeding skipped: ${count} divisions already present.`);
-    return;
+  } else {
+    for (const division of divisions) {
+      await prisma.division.create({ data: division });
+    }
+    console.log(`Seeded ${divisions.length} divisions.`);
   }
 
-  for (const division of divisions) {
-    await prisma.division.create({ data: division });
-  }
-  console.log(`Seeded ${divisions.length} divisions.`);
+  // The search index is a materialized view: rebuild it so /search sees the seed.
+  await prisma.$executeRawUnsafe("REFRESH MATERIALIZED VIEW search_index").catch((error) => {
+    console.warn(`Search index not refreshed: ${error.message}`);
+  });
 }
 
 main()
