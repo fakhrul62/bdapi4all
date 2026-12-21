@@ -38,7 +38,10 @@ jobs:
           echo "fcebcd9cae1a833a62ae32787dbe03e71df2bc76b4dbc07c1d51cab461bdd4ca  /tmp/Nikosh.ttf" | sha256sum -c -
 
       - name: Parse the latest reports
-        run: python scripts/prices/fetch_dam.py /tmp/Nikosh.ttf /tmp/reports.json 4
+        run: |
+          # dam.gov.bd omits its intermediate certificate; complete the chain (still verified).
+          export SSL_CERT_FILE=$(bash scripts/prices/complete-chain.sh dam.gov.bd)
+          python scripts/prices/fetch_dam.py /tmp/Nikosh.ttf /tmp/reports.json 4
 
       - name: Configure Supabase certificate authority
         run: |
