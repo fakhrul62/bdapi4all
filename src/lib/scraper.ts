@@ -12,8 +12,7 @@ function decodeEntities(text: string) {
 
 /** Text of every <td> in every <tr>. Enough for Bangladesh Bank's plain rate table. */
 export function tableRows(html: string) {
-  const body = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "");
-  return [...body.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
+  return [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
     [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) =>
       // Text only (never rendered as HTML): drop tags, then any stray angle brackets.
       decodeEntities(cell[1].replace(/<[^>]*>/g, " ")).replace(/[<>]/g, " ").replace(/\s+/g, " ").trim(),

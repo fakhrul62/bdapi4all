@@ -75,12 +75,10 @@ export function pickFields<T>(item: T, fields?: string[]): Partial<T> {
   if (!fields?.length || item === null || typeof item !== "object") return item as Partial<T>;
 
   const source = item as Record<string, unknown>;
-  return fields.reduce<Record<string, unknown>>((selected, field) => {
-    if (Object.prototype.hasOwnProperty.call(source, field)) {
-      selected[field] = source[field];
-    }
-    return selected;
-  }, {}) as Partial<T>;
+  // Only copy fields that exist on the record; requested names never create new keys.
+  return Object.fromEntries(
+    Object.entries(source).filter(([key]) => fields.includes(key)),
+  ) as Partial<T>;
 }
 
 export function projectItems<T>(items: T[], fields?: string[]) {

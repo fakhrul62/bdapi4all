@@ -2,17 +2,14 @@ import { databaseConnectionOptions } from "../src/lib/db-config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { config } from "dotenv";
-import { randomBytes, createHash } from "node:crypto";
+import { randomBytes } from "node:crypto";
+import { hashApiKey } from "../src/lib/api-key";
 
 config({ path: ".env.local" });
 config();
 
 const adapter = new PrismaPg(databaseConnectionOptions());
 const prisma = new PrismaClient({ adapter });
-
-function hashApiKey(key: string) {
-  return createHash("sha256").update(key).digest("hex");
-}
 
 // Usage:
 //   npm run keys:issue -- --name "My App" [--rate-limit 1000]
@@ -35,7 +32,7 @@ async function main() {
 
     const key = `bdapi_${randomBytes(24).toString("base64url")}`;
     await prisma.apiKey.create({
-      data: { key_hash: hashApiKey(key), name, rate_limit: rateLimit },
+      data: { key_hash: await hashApiKey(key), name, rate_limit: rateLimit },
     });
     console.log("API key created:");
     console.log(`key: ${key}`);

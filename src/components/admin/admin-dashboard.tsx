@@ -362,7 +362,7 @@ export function AdminDashboard({ initialAuthenticated }: { initialAuthenticated:
             Enrich Selected
           </Button>
           <a
-            href={`/api/admin/records/export?category=${selectedCategory}&format=csv`}
+            href={`/api/admin/records/export?${new URLSearchParams({ category: selectedCategory, format: "csv" }).toString()}`}
             className={cn(buttonVariants({ variant: "outline" }), "gap-2")}
           >
             <Download className="h-4 w-4" />
