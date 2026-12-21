@@ -34,7 +34,7 @@ export function normalizeCacheKey(key: string) {
   const cleaned = key.replace(IGNORED_PARAMS, "$1").replace(/([:?])&+/g, "$1").replace(/&&+/g, "&").replace(/[:&?]+$/, "");
   const firstEquals = cleaned.indexOf("=");
   if (firstEquals === -1) {
-    return cleaned.length <= 200 ? cleaned : `h:${createHash("sha1").update(cleaned).digest("base64url")}`;
+    return cleaned.length <= 200 ? cleaned : `h:${createHash("sha256").update(cleaned).digest("base64url")}`;
   }
   // The namespace ends at the last ':' (or '?') before the first query pair.
   const boundary = Math.max(cleaned.lastIndexOf(":", firstEquals), cleaned.lastIndexOf("?", firstEquals));
@@ -42,7 +42,7 @@ export function normalizeCacheKey(key: string) {
   const query = cleaned.slice(boundary + 1);
   // Sort pairs so ?a=1&b=2 and ?b=2&a=1 share one entry, then hash to bound key size.
   const sorted = query.split("&").filter(Boolean).sort().join("&");
-  return `${namespace}q:${createHash("sha1").update(sorted).digest("base64url")}`;
+  return `${namespace}q:${createHash("sha256").update(sorted).digest("base64url")}`;
 }
 
 async function currentGeneration() {

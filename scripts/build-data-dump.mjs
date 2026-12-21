@@ -45,7 +45,9 @@ await mkdir(path.join(out, "csv"), { recursive: true });
 await mkdir(path.join(out, "geo"), { recursive: true });
 
 const graph = await (await get(`${base}/api/v1/graphql?query=${encodeURIComponent("{ encyclopediaCategories { slug } }")}`)).json();
-const categories = ["divisions", "districts", "upazilas", "unions", "holidays", ...graph.data.encyclopediaCategories.map((c) => c.slug)];
+// Category slugs become file names: accept only plain slugs from the API.
+const categories = ["divisions", "districts", "upazilas", "unions", "holidays", ...graph.data.encyclopediaCategories.map((c) => c.slug)]
+  .filter((slug) => typeof slug === "string" && /^[a-z0-9-]{1,60}$/.test(slug));
 const manifest = { source: base, generated_at: new Date().toISOString(), licence_note: "Each dataset keeps the licence and attribution listed at /sources.", datasets: [] };
 
 for (const category of categories) {

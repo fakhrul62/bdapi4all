@@ -15,7 +15,8 @@ export function tableRows(html: string) {
   const body = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "");
   return [...body.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
     [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) =>
-      decodeEntities(cell[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim(),
+      // Text only (never rendered as HTML): drop tags, then any stray angle brackets.
+      decodeEntities(cell[1].replace(/<[^>]*>/g, " ")).replace(/[<>]/g, " ").replace(/\s+/g, " ").trim(),
     ),
   );
 }

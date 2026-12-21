@@ -15,7 +15,7 @@ function migrationUrl() {
   if (!raw) return raw;
   try {
     const url = new URL(raw);
-    if (url.hostname.endsWith("pooler.supabase.com") && url.port === "6543") {
+    if (url.hostname.endsWith(".pooler.supabase.com") && url.port === "6543") {
       url.port = "5432";
       url.searchParams.delete("pgbouncer");
       return url.toString();

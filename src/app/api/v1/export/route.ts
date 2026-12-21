@@ -93,7 +93,7 @@ export async function GET(request: Request) {
     throw errorResponse("MISSING_PARAMETER", "Parameter 'category' is required. Use ?category=<name>&format=<json|csv|xml>", 400, { docsPath: "/docs/export" });
   }
   if (!VALID_FORMATS.includes(format)) {
-    throw errorResponse("INVALID_PARAMETER", `Unsupported format '${format}'. Supported: ${VALID_FORMATS.join(", ")}`, 400, { docsPath: "/docs/export" });
+    throw errorResponse("INVALID_PARAMETER", `Unsupported format '${String(format).slice(0, 20).replace(/[^a-z0-9_-]/gi, "")}'. Supported: ${VALID_FORMATS.join(", ")}`, 400, { docsPath: "/docs/export" });
   }
   const { page, limit } = z.object({
     page: z.coerce.number().int().min(1).max(1000).default(1),
@@ -101,7 +101,8 @@ export async function GET(request: Request) {
   }).parse({ page: url.searchParams.get("page") ?? undefined, limit: url.searchParams.get("limit") ?? undefined });
 
   let records: Record<string, unknown>[] = [];
-  let rootName = category;
+  // Set only from the known-category tables below, never from the raw query value.
+  let rootName = "";
   // Stable order so pages never overlap; fetch one extra row to detect truncation.
   const query = { orderBy: { id: "asc" }, skip: (page - 1) * limit, take: limit + 1 };
 
@@ -111,13 +112,15 @@ export async function GET(request: Request) {
     records = await delegate.findMany(query);
     rootName = encCategory.slug;
   } else if (Object.hasOwn(GEO_MODELS, category)) {
-    const modelName = GEO_MODELS[category] as keyof typeof prisma;
+    rootName = Object.keys(GEO_MODELS).find((name) => name === category)!;
+    const modelName = GEO_MODELS[rootName] as keyof typeof prisma;
     const delegate = prisma[modelName] as unknown as { findMany: (args: unknown) => Promise<Record<string, unknown>[]> };
     records = await delegate.findMany(query);
   } else {
-    throw errorResponse("NOT_FOUND", `Category '${category}' not found. Available: divisions, districts, upazilas, unions, holidays, or any encyclopedia category.`, 404, { docsPath: "/docs/export" });
+    throw errorResponse("NOT_FOUND", `Category '${category.slice(0, 60).replace(/[^a-z0-9_-]/gi, "")}' not found. Available: divisions, districts, upazilas, unions, holidays, or any encyclopedia category.`, 404, { docsPath: "/docs/export" });
   }
 
+  const safeName = rootName.replace(/[^a-z0-9-]/g, "");
   const truncated = records.length > limit;
   if (truncated) records = records.slice(0, limit);
   const nextUrl = truncated
@@ -136,12 +139,12 @@ export async function GET(request: Request) {
         version: "v1",
         timestamp: new Date().toISOString(),
         data: records,
-        meta: { category, count: records.length, format: "json", page, limit, truncated, next: nextUrl },
+        meta: { category: safeName, count: records.length, format: "json", page, limit, truncated, next: nextUrl },
       },
       {
         headers: {
           ...pagingHeaders,
-          "Content-Disposition": `attachment; filename="${category}${page > 1 ? `-page-${page}` : ""}.json"`,
+          "Content-Disposition": `attachment; filename="${safeName}${page > 1 ? `-page-${page}` : ""}.json"`,
           "Cache-Control": EXPORT_CACHE,
         },
       },
@@ -153,17 +156,17 @@ export async function GET(request: Request) {
       headers: {
         ...pagingHeaders,
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="${category}${page > 1 ? `-page-${page}` : ""}.csv"`,
+        "Content-Disposition": `attachment; filename="${safeName}${page > 1 ? `-page-${page}` : ""}.csv"`,
         "Cache-Control": EXPORT_CACHE,
       },
     });
   }
 
-  return new Response(toXml(records, rootName), {
+  return new Response(toXml(records, safeName), {
     headers: {
       ...pagingHeaders,
       "Content-Type": "application/xml; charset=utf-8",
-      "Content-Disposition": `attachment; filename="${category}.xml"`,
+      "Content-Disposition": `attachment; filename="${safeName}${page > 1 ? `-page-${page}` : ""}.xml"`,
       "Cache-Control": EXPORT_CACHE,
     },
   });
