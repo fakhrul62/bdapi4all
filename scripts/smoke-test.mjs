@@ -67,7 +67,8 @@ await check("invalid input returns 400 with an error envelope", async () => {
 });
 
 await check("an unknown API key returns 401", async () => {
-  assert.equal((await get("/api/v1/divisions", { headers: { "X-API-Key": "bdapi_invalid_smoke_test_key" } })).status, 401);
+  // A non-cacheable endpoint, so the answer always comes from the server.
+  assert.equal((await get("/api/v1/validate/mobile?number=01711111111", { headers: { "X-API-Key": "bdapi_invalid_smoke_test_key" } })).status, 401);
 });
 
 await check("search works and paginates", async () => {

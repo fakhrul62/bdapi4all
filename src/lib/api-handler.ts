@@ -98,7 +98,8 @@ export async function handleApi<T>(
         ETag: etag,
         "CDN-Cache-Control": result.cacheControl,
         "Vercel-CDN-Cache-Control": result.cacheControl,
-        Vary: "Accept-Encoding",
+        // Keyed requests get their own cache entries, so invalid keys are still rejected.
+        Vary: "Accept-Encoding, X-API-Key",
       };
       if (etagMatches(request, etag)) {
         const notModified = new Response(null, {
