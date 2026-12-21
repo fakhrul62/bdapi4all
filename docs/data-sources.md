@@ -20,6 +20,8 @@ BDApi4All aggregates public information about Bangladesh from primary and curate
 | [OurAirports](https://ourairports.com) | Public domain | Airports | IATA/ICAO codes and coordinates |
 | Wikipedia (CC BY-SA 4.0) | Encyclopedia | Parliamentary constituencies, universities, election results (2018/2024/2026), railway stations, 54 extra rivers | Attribution and share-alike apply to these lists |
 | Bangladesh Bank BEFTN routing list via [sbsatter/bangladesh-bank-branch-info](https://github.com/sbsatter/bangladesh-bank-branch-info) | Apache-2.0 compilation | Banks, branches and routing numbers (`data/reference/bank-branches.json`) | 2021 snapshot; confirm routing numbers with the bank |
+| [GeoNames](https://www.geonames.org) | CC BY 4.0 | Post offices and postcodes (`data/reference/post-offices.json`) | 1,349 offices with approximate coordinates |
+| [clockplot](https://github.com/mahmudstat/clockplot) `brintcity` | MIT | Intercity train timetable (`data/reference/trains.json`) | 84 express services; confirm current times on eticket.railway.gov.bd |
 | [Dhaka Stock Exchange](https://www.dse.com.bd/markets/latest-share-price) | Exchange website (robots.txt allows) | Latest share prices | Read at most every 15 minutes; not investment advice |
 | [DPP / IMED](https://imed.portal.gov.bd) | Government | Development projects (future) | Planning & implementation tracking |
 
@@ -65,8 +67,7 @@ Open a **Data Correction / Addition** issue using the template. Include the reco
 
 ## Not available as open data (checked 2026-12-21)
 
-- **Complete post-office list:** Bangladesh Post's postcode API (ekdak.com) requires credentials.
 - **Commodity prices:** TCB publishes scanned-image PDFs; DAM's daily report is a CSRF-protected form.
 - **Schools (EIIN):** BANBEIS search runs on an internal API that its robots.txt disallows.
-- **Train timetables:** Bangladesh Railway publishes no open timetable data.
-- **Official river list (NRCC, 1,008 rivers):** not published in a machine-readable form.
+- **Train timetables (official, all services):** Bangladesh Railway publishes no open timetable data; the API carries an 84-train intercity compilation instead.
+- **Official river list:** the Ministry of Water Resources list (1,415 rivers, 14 April 2025) is a PDF whose Bengali text layer is corrupted by its font, so it needs OCR before import.
