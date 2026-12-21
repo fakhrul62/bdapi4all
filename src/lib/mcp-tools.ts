@@ -88,9 +88,9 @@ export const mcpTools: McpTool[] = [
   },
   {
     name: "reference_data",
-    description: "Look up a reference dataset: airports, constituencies (300 parliament seats), universities, fuel-prices (taka per litre), election-results (2018/2024/2026 by seat), or railway-stations.",
-    inputSchema: { type: "object", properties: { dataset: { type: "string", enum: ["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations"] }, q: str("Optional search text"), district: str("District name"), type: str("Universities: public/private; airports: large/medium/small"), election_year: int("Election results: 2018, 2024 or 2026") }, required: ["dataset"], additionalProperties: false },
-    path: (args) => `/${["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations"].includes(String(args.dataset)) ? String(args.dataset) : "airports"}`,
+    description: "Look up a reference dataset: airports, constituencies (300 parliament seats), universities, fuel-prices (taka per litre), election-results (2018/2024/2026 by seat), railway-stations, post-offices (postcodes), or trains (timetable).",
+    inputSchema: { type: "object", properties: { dataset: { type: "string", enum: ["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations", "post-offices", "trains"] }, q: str("Optional search text"), district: str("District name"), type: str("Universities: public/private; airports: large/medium/small"), election_year: int("Election results: 2018, 2024 or 2026") }, required: ["dataset"], additionalProperties: false },
+    path: (args) => `/${["airports", "constituencies", "universities", "fuel-prices", "election-results", "railway-stations", "post-offices", "trains"].includes(String(args.dataset)) ? String(args.dataset) : "airports"}`,
     query: pick("q", "district", "type", "election_year"),
   },
   {

@@ -5,6 +5,8 @@ import fuelPrices from "../../data/reference/fuel-prices.json";
 import universities from "../../data/reference/universities.json";
 import electionResults from "../../data/reference/election-results.json";
 import railwayStations from "../../data/reference/railway-stations.json";
+import postOffices from "../../data/reference/post-offices.json";
+import trains from "../../data/reference/trains.json";
 import { errorResponse } from "@/lib/response";
 
 /**
@@ -32,6 +34,8 @@ export const referenceDatasets: Record<string, Definition> = {
   constituencies: { data: constituencies as Dataset, searchFields: ["name", "district", "area"], filters: ["district"] },
   universities: { data: universities as Dataset, searchFields: ["name", "acronym", "location"], filters: ["type", "division", "category", "acronym"] },
   "fuel-prices": { data: fuelPrices as Dataset, searchFields: ["fuel", "name_en"], filters: ["fuel"] },
+  "post-offices": { data: postOffices as Dataset, searchFields: ["post_office", "thana", "district", "postcode"], filters: ["postcode", "district", "division", "thana", "office_type"] },
+  trains: { data: trains as Dataset, searchFields: ["name", "origin", "destination"], filters: ["origin", "destination", "off_day", "zone", "train_number"] },
   "railway-stations": { data: railwayStations as Dataset, searchFields: ["name", "district"], filters: ["district", "division", "status", "junction"] },
   "election-results": { data: electionResults as unknown as Dataset, searchFields: ["constituency", "district", "winner.candidate", "runner_up.candidate"], filters: ["election_year", "district", "constituency_number", "constituency", "winner.party"] },
 };
