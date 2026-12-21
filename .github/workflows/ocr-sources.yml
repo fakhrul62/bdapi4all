@@ -30,7 +30,8 @@ jobs:
 
       - name: OCR the latest TCB daily price sheet
         run: |
-          url=$(curl -fsSL -A "Mozilla/5.0" "https://tcb.gov.bd/pages/daily-rmps" | grep -oE 'https://[^"]+\.pdf' | head -1)
+          bundle=$(bash scripts/ocr/complete-chain.sh tcb.gov.bd)
+          url=$(curl -fsSL --cacert "$bundle" -A "Mozilla/5.0" "https://tcb.gov.bd/pages/daily-rmps" | grep -oE 'https://[^"]+\.pdf' | head -1)
           echo "TCB sheet: $url"
           echo "$url" > tcb-url.txt
           curl -fsSL -o tcb.pdf "$url"
