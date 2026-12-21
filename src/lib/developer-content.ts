@@ -1035,6 +1035,38 @@ const coreEndpointDefinitions: EndpointDefinition[] = [
     sampleResponse: { train_number: 701, name: "Subarna Express" },
     recipes: ["Detail pages"],
   },
+  {
+    slug: "river-registry",
+    group: "Nature",
+    title: "Official River List (1,415)",
+    method: "GET",
+    path: "/river-registry",
+    summary: "The government's official list of all 1,415 rivers, with districts, upazilas, source, outflow and length.",
+    description: "From the Ministry of Water Resources list dated 14 April 2025 (১লা বৈশাখ ১৪৩২). Names are in Bengali as published; divisions and districts are also given in English. Filter by divisions or districts (English or Bengali), or search with q.",
+    cacheTtl: "7 days",
+    parameters: [
+      { name: "districts", label: "District", type: "string", location: "query", required: false, description: "District name in English.", example: "Sylhet" },
+      { name: "divisions", label: "Division", type: "string", location: "query", required: false, description: "Division name in English.", example: "Khulna" },
+      { name: "q", label: "Search", type: "string", location: "query", required: false, description: "Search river, local name, district or upazila (Bengali or English).", example: "পদ্মা" },
+      { name: "page", label: "Page", type: "integer", location: "query", required: false, description: "Page number (default 1).", example: "1" },
+      { name: "limit", label: "Limit", type: "integer", location: "query", required: false, description: "Items per page, max 500.", example: "100" },
+    ],
+    sampleResponse: [{ serial: 2, name_bn: "অদের খাল", divisions: ["Chattogram"], districts: ["Brahmanbaria"], upazilas_bn: ["নবীনগর"], origin_bn: "সালদা", outflow_bn: "নবীনগর মেঘনা", length_km: 30 }],
+    recipes: ["River directories", "Environmental research"],
+  },
+  {
+    slug: "river-registry-by-serial",
+    group: "Nature",
+    title: "Single River (Official List)",
+    method: "GET",
+    path: "/river-registry/{id}",
+    summary: "One river by its serial number in the official list.",
+    description: "Serial numbers run from 1 to 1,415.",
+    cacheTtl: "7 days",
+    parameters: [{ name: "id", label: "Serial", type: "integer", location: "path", required: true, description: "Serial number.", example: "1" }],
+    sampleResponse: { serial: 1, name_bn: "অডাশিমুহা", districts: ["Kishoreganj"], length_km: 9.7 },
+    recipes: ["Detail pages"],
+  },
 ];
 
 export const endpointDefinitions: EndpointDefinition[] = [

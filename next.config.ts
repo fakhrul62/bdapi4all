@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
     "/api/v1/banks": ["./data/reference/bank-branches.json"],
     "/api/v1/bank-branches": ["./data/reference/bank-branches.json"],
     "/api/v1/bank-branches/[routing]": ["./data/reference/bank-branches.json"],
+    "/api/v1/river-registry": ["./data/reference/river-registry.json"],
+    "/api/v1/river-registry/[id]": ["./data/reference/river-registry.json"],
   },
 
   async headers() {

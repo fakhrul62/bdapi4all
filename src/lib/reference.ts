@@ -7,6 +7,8 @@ import electionResults from "../../data/reference/election-results.json";
 import railwayStations from "../../data/reference/railway-stations.json";
 import postOffices from "../../data/reference/post-offices.json";
 import trains from "../../data/reference/trains.json";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { errorResponse } from "@/lib/response";
 
 /**
@@ -49,8 +51,29 @@ function read(record: Record<string, unknown>, field: string): unknown {
   return field.split(".").reduce<unknown>((value, key) => (value && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined), record);
 }
 
-export function queryReference(name: string, url: URL) {
-  const definition = referenceDatasets[name];
+/** Large datasets stay out of the bundle and are read from disk once per instance. */
+const diskDatasets: Record<string, { file: string; searchFields: string[]; filters: string[] }> = {
+  "river-registry": { file: "river-registry.json", searchFields: ["name_bn", "local_names_bn", "districts", "districts_bn", "upazilas_bn"], filters: ["serial", "divisions", "districts", "districts_bn"] },
+};
+const diskCache = new Map<string, Promise<Definition>>();
+
+export function loadDiskDataset(name: string) {
+  const entry = diskDatasets[name];
+  if (!entry) throw errorResponse("NOT_FOUND", "Unknown dataset.", 404);
+  let loaded = diskCache.get(name);
+  if (!loaded) {
+    loaded = readFile(path.join(process.cwd(), "data", "reference", entry.file), "utf8").then((text) => ({
+      data: JSON.parse(text) as Dataset,
+      searchFields: entry.searchFields,
+      filters: entry.filters,
+    }));
+    diskCache.set(name, loaded);
+  }
+  return loaded;
+}
+
+export function queryReference(name: string, url: URL, loaded?: Definition) {
+  const definition = loaded ?? referenceDatasets[name];
   if (!definition) throw errorResponse("NOT_FOUND", "Unknown dataset.", 404);
   const { page, limit } = pagingSchema.parse({ page: url.searchParams.get("page") ?? undefined, limit: url.searchParams.get("limit") ?? undefined });
   const q = url.searchParams.get("q")?.trim().toLowerCase();
@@ -60,7 +83,11 @@ export function queryReference(name: string, url: URL) {
     // Dotted filters (winner.party) are also accepted by their last part (?party=BNP).
     const value = url.searchParams.get(filter) ?? (filter.includes(".") ? url.searchParams.get(filter.split(".").pop()!) : null);
     if (value === null || value === "") continue;
-    records = records.filter((record) => String(read(record, filter) ?? "").toLowerCase() === value.trim().toLowerCase());
+    const wanted = value.trim().toLowerCase();
+    records = records.filter((record) => {
+      const found = read(record, filter);
+      return Array.isArray(found) ? found.some((item) => String(item).toLowerCase() === wanted) : String(found ?? "").toLowerCase() === wanted;
+    });
   }
   if (q) {
     records = records.filter((record) => definition.searchFields.some((field) => String(read(record, field) ?? "").toLowerCase().includes(q)));
@@ -79,6 +106,6 @@ export function queryReference(name: string, url: URL) {
   };
 }
 
-export function findReference(name: string, id: number) {
-  return referenceDatasets[name]?.data.records.find((record) => record.id === id) ?? null;
+export function findReference(name: string, id: number, loaded?: Definition) {
+  return (loaded ?? referenceDatasets[name])?.data.records.find((record) => record.id === id) ?? null;
 }
