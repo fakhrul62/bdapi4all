@@ -1,4 +1,5 @@
 import { Ratelimit } from "@upstash/ratelimit";
+import { runInBackground } from "@/lib/background";
 import { redis } from "@/lib/redis";
 
 const fallbackWindow = new Map<string, { count: number; resetAt: number }>();
@@ -100,6 +101,37 @@ export async function checkKey(key: string, limit: number, windowMs = 60_000, we
   return memoryLimit(key, limit, windowMs, weight);
 }
 
+/** Callers Redis has reported as over their limit, until their window resets. */
+const blockedUntil = new Map<string, number>();
+
+/**
+ * Rate limit without making the caller wait for Redis. This instance's own count is
+ * checked immediately; the shared count is updated after the response, and once it
+ * reports the caller over the limit, every later request is refused here too. A burst
+ * spread over several instances can run slightly over, which is fine for public reads.
+ * Use `checkKey` where the limit must be exact (sign-in, issuing keys).
+ */
+export async function checkKeyFast(key: string, limit: number, windowMs = 60_000): Promise<LimitResult> {
+  const limiter = upstashLimiter(limit, windowMs);
+  const local = memoryLimit(`fast:${key}`, limit, windowMs);
+  if (!limiter) return local;
+
+  const now = Date.now();
+  const blocked = blockedUntil.get(key);
+  if (blocked && blocked > now) {
+    return { success: false, limit, remaining: 0, reset: blocked, retryAfter: Math.max(1, Math.ceil((blocked - now) / 1000)) };
+  }
+  if (blocked) blockedUntil.delete(key);
+
+  runInBackground(async () => {
+    const result = await limiter.limit(key);
+    if (result.success) return;
+    if (blockedUntil.size >= FALLBACK_MAX_KEYS) blockedUntil.delete(blockedUntil.keys().next().value!);
+    blockedUntil.set(key, result.reset);
+  });
+  return local;
+}
+
 function rememberFallbackKey(key: string, value: { count: number; resetAt: number }) {
   fallbackWindow.delete(key);
   if (fallbackWindow.size >= FALLBACK_MAX_KEYS) {
@@ -110,7 +142,7 @@ function rememberFallbackKey(key: string, value: { count: number; resetAt: numbe
 }
 
 export async function checkRateLimit(request: Request, limit = DEFAULT_RATE_LIMIT) {
-  return checkKey(`ip:${getClientIp(request)}`, limit);
+  return checkKeyFast(`ip:${getClientIp(request)}`, limit);
 }
 
 /** IETF draft RateLimit headers plus the legacy X-RateLimit-* names. */

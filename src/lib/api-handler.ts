@@ -1,9 +1,9 @@
-import { after } from "next/server";
 import { ZodError } from "zod";
-import { checkKey, checkRateLimit, DEFAULT_RATE_LIMIT, getClientIp, rateLimitHeaders, type LimitResult } from "@/lib/rate-limit";
+import { checkKeyFast, checkRateLimit, DEFAULT_RATE_LIMIT, getClientIp, rateLimitHeaders, type LimitResult } from "@/lib/rate-limit";
 import { baseHeaders, createRequestId, errorResponse, etagMatches, successResponse, weakEtag } from "@/lib/response";
 import { recordUsage } from "@/lib/usage-log";
 import { checkApiKey, touchApiKey } from "@/lib/api-key";
+import { runInBackground } from "@/lib/background";
 import { logger } from "@/lib/logger";
 import { localize, parseLang } from "@/lib/localize";
 
@@ -19,15 +19,6 @@ const BROWSER_MAX_AGE = 300;
 
 function isPublicCache(value: string | undefined): value is string {
   return Boolean(value && /^\s*public\b/i.test(value) && /s-maxage=\d+/i.test(value));
-}
-
-function scheduleAfter(task: () => Promise<unknown>) {
-  try {
-    after(task);
-  } catch {
-    // Outside a request scope (tests, scripts): run without blocking.
-    void task().catch(() => undefined);
-  }
 }
 
 export async function handleApi<T>(
@@ -50,7 +41,7 @@ export async function handleApi<T>(
       response.headers.set("Link", '</deprecation>; rel="deprecation"; type="text/html"');
     }
     response.headers.set("X-Response-Time", `${responseTimeMs}ms`);
-    scheduleAfter(() => recordUsage({ endpoint: pathname, ip, responseTimeMs, statusCode: response.status, apiKeyId }));
+    runInBackground(() => recordUsage({ endpoint: pathname, ip, responseTimeMs, statusCode: response.status, apiKeyId }));
     return response;
   };
 
@@ -67,13 +58,13 @@ export async function handleApi<T>(
     }
 
     limit = key.status === "valid"
-      ? await checkKey(`key:${key.apiKeyId}`, key.rateLimit)
+      ? await checkKeyFast(`key:${key.apiKeyId}`, key.rateLimit)
       : await checkRateLimit(request, DEFAULT_RATE_LIMIT);
 
     if (key.status === "valid") {
       apiKeyId = key.apiKeyId;
       const id = key.apiKeyId;
-      scheduleAfter(() => touchApiKey(id));
+      runInBackground(() => touchApiKey(id));
     }
 
     if (!limit.success) {

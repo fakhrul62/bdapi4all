@@ -50,7 +50,7 @@ export async function GET(request: Request) {
         },
         daily: days,
       };
-    });
+    }, { shared: true });
 
     return {
       data: { location, ...data },

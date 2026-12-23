@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { runInBackground } from "@/lib/background";
 import { redis } from "@/lib/redis";
 
 export const CACHE_TTL = {
@@ -13,11 +14,9 @@ export const CACHE_TTL = {
 } as const;
 
 /**
- * Two cache tiers:
- * 1. A small in-process LRU (free, survives while the serverless instance is warm).
- * 2. Upstash Redis, shared by every instance.
- * Keys are versioned by a global generation number, so any data write can invalidate
- * everything at once with `invalidateCache()`.
+ * Process memory is the main cache (bounded, survives while the instance is warm).
+ * Redis is only used for outside sources (`shared: true`) and to share a generation
+ * number, so a data write can invalidate every instance with `invalidateCache()`.
  */
 const MEMORY_MAX_ENTRIES = 500;
 const MEMORY_MAX_TTL_MS = 5 * 60_000;
@@ -45,15 +44,16 @@ export function normalizeCacheKey(key: string) {
   return `${namespace}q:${createHash("sha256").update(sorted).digest("base64url")}`;
 }
 
-async function currentGeneration() {
-  if (!redis) return "0";
+/** The last known generation. Refreshed in the background: requests never wait for Redis. */
+function currentGeneration() {
+  const client = redis;
   const now = Date.now();
-  if (now - generation.checkedAt < GENERATION_REFRESH_MS) return generation.value;
-  try {
-    const value = await redis.get<number | string>(GENERATION_KEY);
-    generation = { value: String(value ?? "0"), checkedAt: now };
-  } catch {
+  if (client && now - generation.checkedAt >= GENERATION_REFRESH_MS) {
     generation = { ...generation, checkedAt: now };
+    runInBackground(async () => {
+      const value = await client.get<number | string>(GENERATION_KEY);
+      generation = { value: String(value ?? "0"), checkedAt: Date.now() };
+    });
   }
   return generation.value;
 }
@@ -109,32 +109,42 @@ export async function setCached<T>(key: string, value: T, ttl: number) {
 /** In-flight loads, so concurrent misses for one key hit the database once. */
 const pending = new Map<string, Promise<unknown>>();
 
+/**
+ * Cache a value in process memory. The database sits next to the server (about 5 ms),
+ * while Redis can be a 200 ms round trip, so database reads skip Redis entirely.
+ * Pass `shared: true` for slow or rate-limited outside sources (weather, share prices),
+ * where one Redis read is far cheaper than fetching again on every instance.
+ */
 export async function withCache<T>(
   key: string,
   ttl: number,
   getFreshValue: () => Promise<T>,
+  { shared = false }: { shared?: boolean } = {},
 ) {
   if (ttl <= 0) return { data: await getFreshValue(), cacheStatus: "BYPASS" as const };
 
-  const versioned = `g${await currentGeneration()}:${normalizeCacheKey(key)}`;
+  // Our own data edits do not affect outside sources, so shared keys carry no generation.
+  const versioned = shared ? `ext:${normalizeCacheKey(key)}` : `g${currentGeneration()}:${normalizeCacheKey(key)}`;
   const fromMemory = memoryGet<T>(versioned);
   if (fromMemory !== null) return { data: fromMemory, cacheStatus: "HIT" as const };
 
-  const fromRedis = await getCached<T>(versioned);
-  if (fromRedis !== null && fromRedis !== undefined) {
-    memorySet(versioned, fromRedis, ttl);
-    return { data: fromRedis, cacheStatus: "HIT" as const };
-  }
-
   const inFlight = pending.get(versioned) as Promise<T> | undefined;
   if (inFlight) return { data: await inFlight, cacheStatus: "HIT" as const };
+
+  if (shared) {
+    const fromRedis = await getCached<T>(versioned);
+    if (fromRedis !== null && fromRedis !== undefined) {
+      memorySet(versioned, fromRedis, ttl);
+      return { data: fromRedis, cacheStatus: "HIT" as const };
+    }
+  }
 
   const load = getFreshValue();
   pending.set(versioned, load);
   try {
     const data = await load;
     memorySet(versioned, data, ttl);
-    await setCached(versioned, data, ttl);
+    if (shared) runInBackground(() => setCached(versioned, data, ttl));
     return { data, cacheStatus: "MISS" as const };
   } finally {
     pending.delete(versioned);

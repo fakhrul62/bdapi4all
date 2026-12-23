@@ -54,3 +54,25 @@ test("?lang adds localized fields without removing the originals", async () => {
   assert.equal(out[0].name_en, "Dhaka");
   assert.equal(out[0].division.name, "Dhaka");
 });
+
+test("the fast rate limiter enforces the limit per caller", async () => {
+  const { checkKeyFast } = await import("../src/lib/rate-limit");
+  const key = `fast-${crypto.randomUUID()}`;
+  for (let index = 0; index < 3; index += 1) assert.equal((await checkKeyFast(key, 3)).success, true);
+  const refused = await checkKeyFast(key, 3);
+  assert.equal(refused.success, false);
+  assert.ok(refused.retryAfter >= 1);
+  assert.equal((await checkKeyFast(`${key}-other`, 3)).success, true);
+});
+
+test("withCache loads once for concurrent and repeat calls", async () => {
+  const { withCache, invalidateCache } = await import("../src/lib/cache");
+  let loads = 0;
+  const load = () => withCache("test:once", 60, async () => { loads += 1; return { ok: true }; });
+  await Promise.all([load(), load(), load()]);
+  await load();
+  assert.equal(loads, 1);
+  await invalidateCache();
+  await load();
+  assert.equal(loads, 2);
+});

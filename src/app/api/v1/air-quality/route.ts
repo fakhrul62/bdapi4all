@@ -33,7 +33,7 @@ export async function GET(request: Request) {
           carbon_monoxide: current.carbon_monoxide ?? null,
         },
       };
-    });
+    }, { shared: true });
 
     return {
       data: { location, ...data },

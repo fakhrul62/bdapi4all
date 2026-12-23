@@ -41,6 +41,6 @@ export async function loadQuotes() {
     const quotes = parseQuotes(await response.text());
     if (quotes.length < 50) throw errorResponse("SERVICE_UNAVAILABLE", "DSE's page layout changed; prices could not be read.", 503);
     return { fetched_at: new Date().toISOString(), quotes };
-  });
+  }, { shared: true });
   return data;
 }
