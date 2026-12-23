@@ -1,0 +1,4 @@
+# Unix line endings everywhere, whatever the editor or OS.
+* text=auto eol=lf
+# Prisma records a checksum of each applied migration: never rewrite these files.
+prisma/migrations/** -text
